@@ -136,8 +136,8 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
         <button type="button" data-copy class={button}>
           Copy steps
         </button>
-        <button type="button" data-reset class={button}>
-          Reset
+        <button type="button" data-paste class={button}>
+          Paste steps
         </button>
       </div>
       <button type="button" data-publish class:list={[button, 'mt-2 w-full']}>
@@ -363,16 +363,34 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
       status.textContent = 'Step replaced. Push live to publish.';
     });
 
-    root
-      .querySelector<HTMLButtonElement>('[data-reset]')
-      ?.addEventListener('click', () => {
-        steps = structuredClone(defaultSteps);
-        previewAt = null;
-        setScenePreview(null);
-        save();
-        sync();
-        status.textContent = 'Back to the published steps.';
-      });
+    const paste = root.querySelector<HTMLButtonElement>('[data-paste]')!;
+    paste.addEventListener('click', async () => {
+      let text = '';
+      try {
+        text = await navigator.clipboard.readText();
+      } catch {
+        status.textContent = 'Allow clipboard access to paste steps.';
+        return;
+      }
+      let list: unknown;
+      try {
+        list = JSON.parse(text);
+      } catch {
+        status.textContent = 'Clipboard is not valid JSON. Nothing changed.';
+        return;
+      }
+      if (!valid(list)) {
+        status.textContent =
+          'Clipboard JSON is not a list of scene steps. Nothing changed.';
+        return;
+      }
+      steps = list;
+      previewAt = null;
+      setScenePreview(null);
+      save();
+      sync();
+      status.textContent = `Pasted ${list.length} steps. Push live to publish.`;
+    });
 
     const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
     copy.addEventListener('click', async () => {
