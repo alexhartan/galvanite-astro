@@ -78,6 +78,18 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
           <output class="text-right tabular-nums" />
         </label>
       ))}
+      <label class:list={[row, 'mt-1']}>
+        Opacity
+        <input
+          data-opacity
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          class="accent-white"
+        />
+        <output class="text-right tabular-nums" />
+      </label>
       <div class="mt-2 border-t border-white/15 pt-2">
         {starControls.map(({ key, label }) => (
           <label class:list={[row, 'mt-1']}>
@@ -163,6 +175,9 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
     const starInputs = [
       ...root.querySelectorAll<HTMLInputElement>('input[data-stars]'),
     ];
+    const opacityInput = root.querySelector<HTMLInputElement>(
+      'input[data-opacity]',
+    )!;
     const markers = root.querySelector<HTMLOListElement>('[data-markers]')!;
     const action = root.querySelector<HTMLButtonElement>('[data-step-action]')!;
     const replace = root.querySelector<HTMLButtonElement>(
@@ -192,6 +207,10 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
         (step) =>
           typeof step?.section === 'string' &&
           Number.isFinite(step.at) &&
+          (step.opacity === undefined ||
+            (Number.isFinite(step.opacity) &&
+              step.opacity >= 0 &&
+              step.opacity <= 100)) &&
           [step.pose, step.stars].every(
             (group) =>
               group && Object.values(group).every((v) => Number.isFinite(v)),
@@ -212,7 +231,11 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
     const current = () =>
       sorted().find(({ y }) => Math.abs(y - window.scrollY) < SNAP) ?? null;
 
-    const fill = (pose: CameraPose, stars: Stars) => {
+    const fill = (pose: CameraPose, stars: Stars, opacity = 100) => {
+      opacityInput.value = String(opacity);
+      opacityInput.nextElementSibling!.textContent = String(
+        Math.round(opacity),
+      );
       for (const input of poseInputs) {
         const value = pose[input.dataset.pose as keyof CameraPose];
         input.value = String(value);
@@ -231,7 +254,7 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
       const stars = {} as Stars;
       for (const input of starInputs)
         stars[input.dataset.stars as keyof Stars] = input.valueAsNumber;
-      return { pose, stars };
+      return { pose, stars, opacity: opacityInput.valueAsNumber };
     };
     const changed = () =>
       JSON.stringify(steps) !== JSON.stringify(defaultSteps);
@@ -285,7 +308,7 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
         const shot = active
           ? steps[active.index]!
           : poseAt(steps, window.scrollY);
-        fill(shot.pose, shot.stars);
+        fill(shot.pose, shot.stars, shot.opacity);
       }
       const order = active
         ? list.findIndex((p) => p.index === active.index)
@@ -300,9 +323,12 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
       renderMarkers();
     };
 
-    for (const input of [...poseInputs, ...starInputs]) {
+    for (const input of [...poseInputs, ...starInputs, opacityInput]) {
       input.addEventListener('input', () => {
-        input.nextElementSibling!.textContent = input.valueAsNumber.toFixed(2);
+        input.nextElementSibling!.textContent =
+          input === opacityInput
+            ? String(input.valueAsNumber)
+            : input.valueAsNumber.toFixed(2);
         previewAt = window.scrollY;
         setScenePreview(read());
         status.textContent = current()

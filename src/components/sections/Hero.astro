@@ -27,11 +27,13 @@ const {
   class="group from-space-950 to-space-900 fixed inset-0 bg-linear-to-br"
 >
   <div class="h-full overflow-hidden">
-    <canvas
-      data-hero-canvas
-      aria-hidden="true"
-      class="ease-out-soft absolute inset-0 size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100"
-    ></canvas>
+    <div data-scene-layer class="absolute inset-0">
+      <canvas
+        data-hero-canvas
+        aria-hidden="true"
+        class="ease-out-soft absolute inset-0 size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100"
+      ></canvas>
+    </div>
     <Container class="pointer-events-none absolute inset-0 z-10 group-data-scene:invisible">
       <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 w-px"></div>
     </Container>

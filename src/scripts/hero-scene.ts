@@ -39,6 +39,7 @@ export interface SceneStep {
   at: number;
   pose: CameraPose;
   stars: Stars;
+  opacity?: number;
 }
 
 export const defaultSteps = savedSteps as SceneStep[];
@@ -59,7 +60,7 @@ export function setHeroCamera(path: CameraPath) {
 }
 
 let steps: SceneStep[] | null = null;
-let preview: { pose: CameraPose; stars: Stars } | null = null;
+let preview: { pose: CameraPose; stars: Stars; opacity?: number } | null = null;
 
 export function setSceneSteps(next: SceneStep[]) {
   steps = next;
@@ -101,8 +102,17 @@ export function poseAt(list: SceneStep[], scroll: number) {
   const first = points[0]!;
   const last = points[points.length - 1]!;
   if (scroll <= first.y)
-    return { pose: first.step.pose, stars: first.step.stars };
-  if (scroll >= last.y) return { pose: last.step.pose, stars: last.step.stars };
+    return {
+      pose: first.step.pose,
+      stars: first.step.stars,
+      opacity: first.step.opacity ?? 100,
+    };
+  if (scroll >= last.y)
+    return {
+      pose: last.step.pose,
+      stars: last.step.stars,
+      opacity: last.step.opacity ?? 100,
+    };
   const index = points.findIndex((point) => point.y > scroll);
   const a = points[index - 1]!;
   const b = points[index]!;
@@ -112,6 +122,7 @@ export function poseAt(list: SceneStep[], scroll: number) {
     pose[key] = lerp(a.step.pose[key], b.step.pose[key], t);
   return {
     pose,
+    opacity: lerp(a.step.opacity ?? 100, b.step.opacity ?? 100, t),
     stars: {
       x: lerp(a.step.stars.x, b.step.stars.x, t),
       y: lerp(a.step.stars.y, b.step.stars.y, t),
@@ -225,7 +236,7 @@ type Renderer = NonNullable<Awaited<ReturnType<typeof createRenderer>>>;
 
 function createMirror(source: HTMLCanvasElement, target: HTMLCanvasElement) {
   const context = target.getContext('2d');
-  return () => {
+  return (alpha = 1) => {
     if (!context || !source.width) return;
     const ratio = source.width / source.clientWidth;
     const height = Math.round(target.clientHeight * ratio);
@@ -233,6 +244,8 @@ function createMirror(source: HTMLCanvasElement, target: HTMLCanvasElement) {
       target.width = source.width;
       target.height = height;
     }
+    context.clearRect(0, 0, target.width, target.height);
+    context.globalAlpha = alpha;
     context.drawImage(
       source,
       0,
@@ -270,6 +283,8 @@ export function initHeroScene(
   let throttled = false;
 
   const hero = canvas.closest<HTMLElement>('[data-hero]');
+  const layer = canvas.closest<HTMLElement>('[data-scene-layer]');
+  let fade = '';
   if (hero?.hasAttribute('data-scene-steps')) steps ??= defaultSteps;
   const zone = document.querySelector<HTMLElement>('[data-scene-path]');
   const zonePath = zone
@@ -371,6 +386,14 @@ export function initHeroScene(
               },
               stars: path.stars,
             });
+      const alpha = clamp01(
+        ((shot as { opacity?: number }).opacity ?? 100) / 100,
+      );
+      const value = alpha.toFixed(3);
+      if (layer && value !== fade) {
+        fade = value;
+        layer.style.setProperty('opacity', value);
+      }
       const intro = still ? 1 : clamp01((now - started) / INTRO_MS);
       renderer.draw(
         1 - Math.pow(1 - intro, 3),
@@ -380,7 +403,7 @@ export function initHeroScene(
         shot.pose,
         shot.stars,
       );
-      mirror?.();
+      mirror?.(alpha);
       canvas.toggleAttribute('data-ready', true);
     }
 
