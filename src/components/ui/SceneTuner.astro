@@ -75,7 +75,12 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
         <label class:list={[row, 'mt-1']}>
           {label}
           <input data-pose={key} type="range" class="accent-white" {...range} />
-          <output class="text-right tabular-nums" />
+          <input
+            data-num
+            type="number"
+            inputmode="decimal"
+            class="w-full rounded bg-white/10 px-1 text-right tabular-nums focus-visible:outline-2 focus-visible:outline-white"
+          />
         </label>
       ))}
       <label class:list={[row, 'mt-1']}>
@@ -88,7 +93,12 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
           step="1"
           class="accent-white"
         />
-        <output class="text-right tabular-nums" />
+        <input
+          data-num
+          type="number"
+          inputmode="decimal"
+          class="w-full rounded bg-white/10 px-1 text-right tabular-nums focus-visible:outline-2 focus-visible:outline-white"
+        />
       </label>
       <div class="mt-2 border-t border-white/15 pt-2">
         {starControls.map(({ key, label }) => (
@@ -102,7 +112,12 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
               step="0.01"
               class="accent-white"
             />
-            <output class="text-right tabular-nums" />
+            <input
+              data-num
+              type="number"
+              inputmode="decimal"
+              class="w-full rounded bg-white/10 px-1 text-right tabular-nums focus-visible:outline-2 focus-visible:outline-white"
+            />
           </label>
         ))}
       </div>
@@ -132,7 +147,15 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
         role="status"
         class="mt-2 min-h-5 text-2xs text-white/70"
       ></p>
-      <div class="mt-1 grid grid-cols-2 gap-2">
+      <textarea
+        data-json
+        rows="2"
+        spellcheck="false"
+        aria-label="Scene steps JSON"
+        placeholder="Paste steps JSON here"
+        class="mt-1 block w-full resize-y rounded-lg bg-white/10 p-2 font-mono text-2xs placeholder:text-white/50 focus-visible:outline-2 focus-visible:outline-white"
+      ></textarea>
+      <div class="mt-2 grid grid-cols-2 gap-2">
         <button type="button" data-copy class={button}>
           Copy steps
         </button>
@@ -233,18 +256,18 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
 
     const fill = (pose: CameraPose, stars: Stars, opacity = 100) => {
       opacityInput.value = String(opacity);
-      opacityInput.nextElementSibling!.textContent = String(
+      (opacityInput.nextElementSibling as HTMLInputElement).value = String(
         Math.round(opacity),
       );
       for (const input of poseInputs) {
         const value = pose[input.dataset.pose as keyof CameraPose];
         input.value = String(value);
-        input.nextElementSibling!.textContent = value.toFixed(2);
+        (input.nextElementSibling as HTMLInputElement).value = value.toFixed(2);
       }
       for (const input of starInputs) {
         const value = stars[input.dataset.stars as keyof Stars];
         input.value = String(value);
-        input.nextElementSibling!.textContent = value.toFixed(2);
+        (input.nextElementSibling as HTMLInputElement).value = value.toFixed(2);
       }
     };
     const read = () => {
@@ -325,7 +348,7 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
 
     for (const input of [...poseInputs, ...starInputs, opacityInput]) {
       input.addEventListener('input', () => {
-        input.nextElementSibling!.textContent =
+        (input.nextElementSibling as HTMLInputElement).value =
           input === opacityInput
             ? String(input.valueAsNumber)
             : input.valueAsNumber.toFixed(2);
@@ -334,6 +357,22 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
         status.textContent = current()
           ? 'Preview. Replace this step to keep it.'
           : 'Preview. Apply at this step to keep it.';
+      });
+    }
+
+    for (const slider of [...poseInputs, ...starInputs, opacityInput]) {
+      const field = slider.nextElementSibling as HTMLInputElement;
+      field.min = slider.min;
+      field.max = slider.max;
+      field.step = slider.step;
+      field.setAttribute(
+        'aria-label',
+        `${slider.parentElement?.textContent?.trim()} value`,
+      );
+      field.addEventListener('change', () => {
+        if (!Number.isFinite(field.valueAsNumber)) return;
+        slider.value = String(field.valueAsNumber);
+        slider.dispatchEvent(new Event('input'));
       });
     }
 
@@ -363,25 +402,18 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
       status.textContent = 'Step replaced. Push live to publish.';
     });
 
-    const paste = root.querySelector<HTMLButtonElement>('[data-paste]')!;
-    paste.addEventListener('click', async () => {
-      let text = '';
-      try {
-        text = await navigator.clipboard.readText();
-      } catch {
-        status.textContent = 'Allow clipboard access to paste steps.';
-        return;
-      }
+    const json = root.querySelector<HTMLTextAreaElement>('[data-json]')!;
+    const load = (text: string) => {
       let list: unknown;
       try {
         list = JSON.parse(text);
       } catch {
-        status.textContent = 'Clipboard is not valid JSON. Nothing changed.';
+        status.textContent = 'That is not valid JSON. Nothing changed.';
         return;
       }
       if (!valid(list)) {
         status.textContent =
-          'Clipboard JSON is not a list of scene steps. Nothing changed.';
+          'That JSON is not a list of scene steps. Nothing changed.';
         return;
       }
       steps = list;
@@ -390,13 +422,44 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
       save();
       sync();
       status.textContent = `Pasted ${list.length} steps. Push live to publish.`;
+    };
+    json.addEventListener('paste', (event) => {
+      const text = event.clipboardData?.getData('text');
+      if (!text) return;
+      event.preventDefault();
+      json.value = text;
+      load(text);
     });
+    root
+      .querySelector<HTMLButtonElement>('[data-paste]')!
+      .addEventListener('click', async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          json.value = text;
+          load(text);
+        } catch {
+          json.value = '';
+          json.focus();
+          status.textContent = 'Press Cmd+V or Ctrl+V in the box to paste.';
+        }
+      });
 
-    const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
-    copy.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(JSON.stringify(steps, null, 2));
-      status.textContent = 'Steps copied.';
-    });
+    root
+      .querySelector<HTMLButtonElement>('[data-copy]')!
+      .addEventListener('click', async () => {
+        const text = JSON.stringify(steps, null, 2);
+        json.value = text;
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = 'Steps copied.';
+        } catch {
+          json.focus();
+          json.select();
+          status.textContent = document.execCommand('copy')
+            ? 'Steps copied.'
+            : 'Press Cmd+C or Ctrl+C to copy the selected steps.';
+        }
+      });
 
     const publish = root.querySelector<HTMLButtonElement>('[data-publish]')!;
     publish.addEventListener('click', async () => {
