@@ -13,7 +13,7 @@ const starControls = [
 ];
 const button =
   'min-h-11 rounded-lg bg-white/10 px-3 transition-colors duration-200 ease-out-soft hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
-const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
+const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
 ---
 
 <div data-scene-tuner hidden>
@@ -147,20 +147,12 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
         role="status"
         class="mt-2 min-h-5 text-2xs text-white/70"
       ></p>
-      <textarea
-        data-json
-        rows="2"
-        spellcheck="false"
-        aria-label="Scene steps JSON"
-        placeholder="Paste steps JSON here"
-        class="mt-1 block w-full resize-y rounded-lg bg-white/10 p-2 font-mono text-2xs placeholder:text-white/50 focus-visible:outline-2 focus-visible:outline-white"
-      ></textarea>
       <div class="mt-2 grid grid-cols-2 gap-2">
         <button type="button" data-copy class={button}>
-          Copy steps
+          Copy step
         </button>
         <button type="button" data-paste class={button}>
-          Paste steps
+          Paste step
         </button>
       </div>
       <button type="button" data-publish class:list={[button, 'mt-2 w-full']}>
@@ -402,62 +394,68 @@ const row = 'grid grid-cols-[4.5rem_1fr_3rem] items-center gap-2';
       status.textContent = 'Step replaced. Push live to publish.';
     });
 
-    const json = root.querySelector<HTMLTextAreaElement>('[data-json]')!;
-    const load = (text: string) => {
-      let list: unknown;
-      try {
-        list = JSON.parse(text);
-      } catch {
-        status.textContent = 'That is not valid JSON. Nothing changed.';
-        return;
-      }
-      if (!valid(list)) {
-        status.textContent =
-          'That JSON is not a list of scene steps. Nothing changed.';
-        return;
-      }
-      steps = list;
-      previewAt = null;
-      setScenePreview(null);
-      save();
-      sync();
-      status.textContent = `Pasted ${list.length} steps. Push live to publish.`;
+    const CLIP_KEY = 'scene-step-clipboard';
+    const isShot = (value: unknown): value is ReturnType<typeof read> => {
+      const shot = value as ReturnType<typeof read> | null;
+      return (
+        !!shot &&
+        [shot.pose, shot.stars].every(
+          (group) =>
+            !!group && Object.values(group).every((v) => Number.isFinite(v)),
+        ) &&
+        Object.keys(shot.pose).length === poseInputs.length &&
+        Object.keys(shot.stars).length === starInputs.length
+      );
     };
-    json.addEventListener('paste', (event) => {
-      const text = event.clipboardData?.getData('text');
-      if (!text) return;
-      event.preventDefault();
-      json.value = text;
-      load(text);
-    });
-    root
-      .querySelector<HTMLButtonElement>('[data-paste]')!
-      .addEventListener('click', async () => {
-        try {
-          const text = await navigator.clipboard.readText();
-          json.value = text;
-          load(text);
-        } catch {
-          json.value = '';
-          json.focus();
-          status.textContent = 'Press Cmd+V or Ctrl+V in the box to paste.';
-        }
-      });
 
     root
       .querySelector<HTMLButtonElement>('[data-copy]')!
       .addEventListener('click', async () => {
-        const text = JSON.stringify(steps, null, 2);
-        json.value = text;
+        const text = JSON.stringify(read());
+        try {
+          localStorage.setItem(CLIP_KEY, text);
+        } catch {}
         try {
           await navigator.clipboard.writeText(text);
-          status.textContent = 'Steps copied.';
-        } catch {
-          json.focus();
-          json.select();
-          status.textContent = document.execCommand('copy')
-            ? 'Steps copied.'
-            : 'Press Cmd+C or Ctrl+C to copy the selected steps.';
+        } catch {}
+        status.textContent = 'Coordinates copied.';
+      });
+
+    root
+      .querySelector<HTMLButtonElement>('[data-paste]')!
+      .addEventListener('click', async () => {
+        let text = '';
+        try {
+          text = await navigator.clipboard.readText();
+        } catch {}
+        let shot: unknown = null;
+        try {
+          shot = JSON.parse(text);
+        } catch {}
+        if (!isShot(shot)) {
+          try {
+            shot = JSON.parse(localStorage.getItem(CLIP_KEY) ?? 'null');
+          } catch {}
+        }
+        if (!isShot(shot)) {
+          status.textContent = 'Copy a step first. Nothing changed.';
+          return;
+        }
+        const next = { ...shot, opacity: shot.opacity ?? 100 };
+        fill(next.pose, next.stars, next.opacity);
+        const active = current();
+        if (active) {
+          Object.assign(steps[active.index]!, read());
+          previewAt = null;
+          setScenePreview(null);
+          save();
+          sync();
+          status.textContent = 'Step replaced with the copied coordinates.';
+        } else {
+          previewAt = window.scrollY;
+          setScenePreview(read());
+          status.textContent =
+            'Copied coordinates previewed. Apply at this step to keep them.';
         }
       });
 
