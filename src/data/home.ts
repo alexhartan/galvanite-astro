@@ -29,8 +29,8 @@ export const mission = {
 };
 
 export const results = {
-  lead: 'Others ship deliverables.',
-  emphasis: 'We deliver results.',
+  lead: 'We deliver',
+  emphasis: 'results',
   stats: [
     {
       value: '120M+',
