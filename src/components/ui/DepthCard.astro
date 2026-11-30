@@ -22,7 +22,7 @@ interface Props {
 }
 const { heading, text, alt, greeting, class: className } = Astro.props;
 const STAGE = 809;
-const zoom = (depth: number) => 0.06 + (1 - depth) * 0.22;
+const zoom = (depth: number) => (0.06 + (1 - depth) * 0.22) * 0.7;
 const tiles: {
   src: ImageMetadata;
   x: number;
