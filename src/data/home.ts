@@ -13,7 +13,7 @@ export const label = (id: SectionId) =>
   sections.find((section) => section.id === id)!.label;
 
 export const hero = {
-  eyebrow: 'AI Native Creative Studio for Data/AI Companies',
+  eyebrow: 'AI Native Creative Studio for Fast-Growth Startups',
   lead: 'We make highly technical products',
   emphasis: 'feel inevitable',
   description:
