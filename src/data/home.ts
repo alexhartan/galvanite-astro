@@ -78,3 +78,12 @@ export const closing = {
   description:
     'Book a 30-minute discovery call. We look at your site together, find where the value gets lost, and agree on the first steps.',
 };
+
+export const footer = {
+  statement:
+    'Galvanite helps fast-growing startups position themselves as market leaders through strategy, branding, and development.',
+  cta: { label: 'Get in Touch', href: '#contact' },
+  email: 'hello@galvanite.com',
+  linkedin: 'https://www.linkedin.com/company/galvanite',
+  copyright: '©2026 Galvanite. All rights reserved.',
+};

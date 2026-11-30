@@ -4,10 +4,11 @@ import ClosingCta from '../components/sections/ClosingCta.astro';
 import FeatureGrid from '../components/sections/FeatureGrid.astro';
 import Intro from '../components/sections/Intro.astro';
 import PageHero from '../components/sections/PageHero.astro';
+import SiteFooter from '../components/sections/SiteFooter.astro';
 import SiteHeader from '../components/sections/SiteHeader.astro';
 import TextBlock from '../components/sections/TextBlock.astro';
 import SectionLink from '../components/ui/SectionLink.astro';
-import { closing } from '../data/home';
+import { closing, footer } from '../data/home';
 import {
   hero,
   label,
@@ -70,4 +71,5 @@ const link = (id: SectionId) => {
     </p>
   </TextBlock>
   <ClosingCta {...closing} />
+  <SiteFooter slot="footer" {...footer} />
 </BaseLayout>
