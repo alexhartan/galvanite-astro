@@ -54,7 +54,7 @@ DM Sans variable. Weights: 200, 300, 400, 500, 600.
 | Titles | `text-stat-label`, `text-benefit`, `text-card` (scales with the case card width, `cqw`), `text-price`, `text-price-lg` |
 | Headings | `text-assess`, `text-section`, `text-panel`, `text-stat` |
 | Statements | `text-statement`, `text-statement-lg`, `text-statement-xl`, `text-intent`, `text-intent-lg`, `text-intent-xl` |
-| Display | `text-display`, `text-display-half`, `text-display-hero`, `text-lead-hero`, `text-lead-hero-xl` |
+| Display | `text-display`, `text-display-half`, `text-display-mission`, `text-display-hero`, `text-lead-hero`, `text-lead-hero-xl` |
 
 Letter-spacing: `tracking-display` (-0.05em), `tracking-headline` (-0.035em), `tracking-title` (-0.03em), `tracking-snug` (-0.02em).
 Line height: `leading-display` (0.9), `leading-heading` (1), `leading-statement` (1.113), `leading-lead-hero` (1.456).

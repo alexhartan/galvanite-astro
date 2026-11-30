@@ -106,6 +106,9 @@
   --text-display-half--line-height: var(--leading-display);
   --text-display-half--letter-spacing: var(--tracking-display);
   --text-display-hero: calc(var(--text-display-half) * 1.4);
+  --text-display-mission: calc(var(--text-display-half) * 1.2);
+  --text-display-mission--line-height: var(--leading-display);
+  --text-display-mission--letter-spacing: var(--tracking-display);
   --text-display-hero--line-height: var(--leading-display);
   --text-display-hero--letter-spacing: var(--tracking-display);
   --text-lead-hero: calc(var(--text-display-half) * 0.19);
@@ -577,7 +580,9 @@
 }
 
 @utility bleed-r {
-  margin-right: calc(-1 * (var(--spacing-gutter) + var(--spacing-page-bleed)));
+  margin-right: calc(
+    -1 * (max(0px, (100vw - var(--container-page)) / 2) + var(--spacing-gutter))
+  );
 }
 
 @utility bleed-x {
