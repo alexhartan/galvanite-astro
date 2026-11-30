@@ -71,7 +71,7 @@ float sparkle(vec2 uv, float scale) {
   if (hash(id) < 0.92 || hash(id + 31.7) < 0.6) return 0.0;
   vec2 offset = (vec2(hash(id + 7.1), hash(id + 13.7)) - 0.5) * 0.7;
   vec2 q = fract(grid) - 0.5 - offset;
-  float period = 7.0 + hash(id + 9.1) * 11.0;
+  float period = 14.0 + hash(id + 9.1) * 22.0;
   float cycle = fract(uTime / period + hash(id + 2.4));
   float flash = smoothstep(0.0, 0.025, cycle) * smoothstep(0.09, 0.025, cycle);
   vec2 a = abs(q);
