@@ -11,12 +11,14 @@ import Testimonials from '../components/sections/Testimonials.astro';
 import SelfCheck from '../components/sections/SelfCheck.astro';
 import SceneTuner from '../components/ui/SceneTuner.astro';
 import SectionLink from '../components/ui/SectionLink.astro';
+import SiteFooter from '../components/sections/SiteFooter.astro';
 import SiteHeader from '../components/sections/SiteHeader.astro';
 import WhyGalvanite from '../components/sections/WhyGalvanite.astro';
 import {
   check,
   closing,
   faq,
+  footer,
   hero,
   label,
   mission,
@@ -61,5 +63,6 @@ const link = (id: SectionId) => {
   <ClosingCta {...closing} />
   <SectionLink {...link('faq')} />
   <Faq label={label('faq')} {...faq} />
+  <SiteFooter slot="footer" {...footer} />
   <SceneTuner />
 </BaseLayout>

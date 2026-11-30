@@ -54,6 +54,12 @@
   --text-dialog--line-height: var(--leading-heading);
   --text-dialog--letter-spacing: var(--tracking-display);
   --text-answer: 0.9375rem;
+  --text-copy-xs: 0.675rem;
+  --text-copy-xs--line-height: 1.333;
+  --text-copy-sm: 0.7875rem;
+  --text-copy-sm--line-height: 1.43;
+  --text-copy-base: 0.9rem;
+  --text-copy-base--line-height: 1.5;
   --text-lead: clamp(1.125rem, 1.25vw, 1.5rem);
   --text-lead--line-height: 1.42;
   --text-benefit: clamp(1rem, 1.033vw, 1.28rem);
