@@ -19,47 +19,58 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
 
 <footer class="relative z-10 overflow-clip text-white">
   <SectionFrame inverted top={false} edge={false} />
-  <Container class="pt-30 pb-3.5">
-    <a
-      href={import.meta.env.BASE_URL}
-      class="inline-flex focus-ring focus-visible:outline-white"
-    >
-      <LogoWordmark class="h-11 w-auto" />
-    </a>
-  </Container>
-  <div class="border-line-dark relative border-t">
-    <Container class="pointer-events-none absolute inset-0">
-      <GridMark inverted class="absolute -top-px left-gutter" />
+  <div data-parallax="0.25" class="translate-y-(--shift)">
+    <Container class="pt-30 pb-3.5">
+      <a
+        href={import.meta.env.BASE_URL}
+        class="inline-flex focus-ring focus-visible:outline-white"
+      >
+        <LogoWordmark class="h-11 w-auto" />
+      </a>
     </Container>
-    <Container class="pt-6 pb-54">
-      <p class="text-frost max-w-lead text-xl font-extralight">{statement}</p>
-      <div class="mt-9 flex gap-3">
-        <CtaButton href={cta.href} link="h-12 px-8">
-          {cta.label}
-        </CtaButton>
-        <CtaButton
-          href={`mailto:${email}`}
-          variant="secondary"
-          link="h-12"
-          class="w-12"
-        >
-          <MailIcon />
-          <span class="sr-only">Email</span>
-        </CtaButton>
-        <CtaButton href={linkedin} variant="secondary" link="h-12" class="w-12">
-          <LinkedInIcon />
-          <span class="sr-only">LinkedIn</span>
-        </CtaButton>
-      </div>
-    </Container>
-  </div>
-  <div class="relative">
-    <Container class="pointer-events-none absolute inset-0">
-      <div class="bg-line-dark absolute top-0 left-gutter h-px w-screen"></div>
-      <GridMark inverted class="absolute top-0 left-gutter" />
-    </Container>
-    <Container class="pt-2.5 pb-33">
-      <p class="text-glacier text-base font-extralight">{copyright}</p>
-    </Container>
+    <div class="border-line-dark relative border-t">
+      <Container class="pointer-events-none absolute inset-0">
+        <GridMark inverted class="absolute -top-px left-gutter" />
+      </Container>
+      <Container class="pt-6 pb-54">
+        <p class="text-frost max-w-lead text-xl font-extralight">{statement}</p>
+        <div class="mt-9 flex gap-3">
+          <CtaButton href={cta.href} link="h-12 px-8">
+            {cta.label}
+          </CtaButton>
+          <CtaButton
+            href={`mailto:${email}`}
+            variant="secondary"
+            link="h-12"
+            class="w-12"
+          >
+            <MailIcon />
+            <span class="sr-only">Email</span>
+          </CtaButton>
+          <CtaButton
+            href={linkedin}
+            variant="secondary"
+            link="h-12"
+            class="w-12"
+          >
+            <LinkedInIcon />
+            <span class="sr-only">LinkedIn</span>
+          </CtaButton>
+        </div>
+      </Container>
+    </div>
+    <div class="relative">
+      <Container class="pointer-events-none absolute inset-0">
+        <div class="bg-line-dark absolute top-0 left-gutter h-px w-screen"></div>
+        <GridMark inverted class="absolute top-0 left-gutter" />
+      </Container>
+      <Container class="pt-2.5 pb-33">
+        <p class="text-glacier text-base font-extralight">{copyright}</p>
+      </Container>
+    </div>
   </div>
 </footer>
+
+<script>
+  import '../../scripts/parallax';
+</script>
