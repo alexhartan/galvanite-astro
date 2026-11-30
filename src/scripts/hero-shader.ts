@@ -65,6 +65,22 @@ float stars(vec2 uv, float scale) {
   return brightness * twinkle * smoothstep(0.07, 0.0, d);
 }
 
+float sparkle(vec2 uv, float scale) {
+  vec2 grid = uv * scale;
+  vec2 id = floor(grid);
+  float seed = hash(id + 31.7);
+  if (seed < 0.86) return 0.0;
+  vec2 offset = (vec2(hash(id + 3.3), hash(id + 5.9)) - 0.5) * 0.6;
+  vec2 q = fract(grid) - 0.5 - offset;
+  float period = 7.0 + hash(id + 9.1) * 11.0;
+  float cycle = fract(uTime / period + hash(id + 2.4));
+  float flash = smoothstep(0.0, 0.025, cycle) * smoothstep(0.09, 0.025, cycle);
+  vec2 a = abs(q);
+  float rays = exp(-a.x * 70.0) * exp(-a.y * 9.0) + exp(-a.y * 70.0) * exp(-a.x * 9.0);
+  float core = exp(-length(q) * 45.0);
+  return flash * (rays * 0.6 + core) * (0.6 + 0.4 * hash(id + 6.6));
+}
+
 vec3 ghost(vec2 q, vec2 pos, float r, float fill, float edge, vec3 tint) {
   float d = length(q - pos);
   float w = r * 0.04;
@@ -116,6 +132,7 @@ void main() {
   float scatter = exp(-ds * mix(5.0, 1.5, rise)) * power;
   float starlight = stars(skyUv, 46.0) + 0.55 * stars(skyUv + 3.7, 110.0);
   col += vec3(0.8, 0.88, 1.0) * starlight * 1.5 * (1.0 - smoothstep(0.02, 0.4, p)) / (1.0 + scatter * 6.0);
+  col += vec3(0.78, 0.9, 1.0) * sparkle(skyUv + 1.3, 14.0) * 0.9 * (1.0 - smoothstep(0.02, 0.4, p)) / (1.0 + scatter * 6.0);
   col += vec3(0.12, 0.3, 0.8) * scatter * 1.3;
   col += vec3(0.05, 0.13, 0.36) * rise * power * 0.1;
 
