@@ -29,7 +29,7 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
   </Container>
   <div class="border-line-dark relative border-t">
     <Container class="pointer-events-none absolute inset-0">
-      <GridMark inverted class="absolute top-0 left-gutter" />
+      <GridMark inverted class="absolute -top-px left-gutter" />
     </Container>
     <Container class="pt-11 pb-54">
       <p class="text-frost max-w-lead-hero text-2xl font-light">{statement}</p>
@@ -53,11 +53,12 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
       </div>
     </Container>
   </div>
-  <div class="border-line-dark relative border-t">
+  <div class="relative">
     <Container class="pointer-events-none absolute inset-0">
+      <div class="bg-line-dark absolute top-0 left-gutter h-px w-screen"></div>
       <GridMark inverted class="absolute top-0 left-gutter" />
     </Container>
-    <Container class="pt-6 pb-33">
+    <Container class="pt-2.5 pb-33">
       <p class="text-glacier text-xl font-light">{copyright}</p>
     </Container>
   </div>
