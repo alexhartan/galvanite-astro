@@ -65,28 +65,28 @@
       "y": -0.5,
       "rotation": 1.8
     },
-    "opacity": 81
+    "opacity": 50
   },
   {
-    "section": "fit",
-    "at": 0.5600240696618695,
+    "section": "page",
+    "at": 11.012955865940127,
     "pose": {
-      "sunrise": -0.17,
+      "sunrise": -0.2,
       "x": -0.35,
-      "y": -0.5,
-      "rotation": 27,
+      "y": 0.13,
+      "rotation": -13,
       "zoom": 1.02
     },
     "stars": {
       "x": 0.78,
       "y": 0.04,
-      "rotation": 0.1
+      "rotation": 0
     },
-    "opacity": 100
+    "opacity": 70
   },
   {
     "section": "page",
-    "at": 11.012955865940127,
+    "at": 13.268701359916559,
     "pose": {
       "sunrise": 0.2,
       "x": -0.35,
