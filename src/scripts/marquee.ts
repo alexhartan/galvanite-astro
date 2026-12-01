@@ -18,6 +18,8 @@ export function initMarquee(root: HTMLElement) {
   let speed = 0;
   let enter = 0;
   let enterFrom = 0;
+  let enterTo = 0;
+  let lead = 0;
   let enterAt = 0;
   let squeeze = 0;
   let gap = 0;
@@ -39,7 +41,8 @@ export function initMarquee(root: HTMLElement) {
   const wrap = () => {
     if (!loop) return;
     while (-x >= loop) x += loop;
-    while (x > 0) x -= loop;
+    lead = Math.min(lead, Math.max(x, 0));
+    while (x > lead) x -= loop;
   };
   const paint = () => {
     wrap();
@@ -62,12 +65,16 @@ export function initMarquee(root: HTMLElement) {
       if (enterAt && enter) {
         const t = Math.min((now - enterAt) / ENTER_MS, 1);
         const left = Math.pow(1 - t, 3);
-        enter = enterFrom * left;
+        enter = enterTo + (enterFrom - enterTo) * left;
         squeeze = Math.pow(left, 0.45);
-        if (t === 1) enter = squeeze = 0;
+        if (t === 1) {
+          x += enterTo;
+          lead = Math.max(x, 0);
+          enter = squeeze = 0;
+        }
       }
       const target =
-        paused || reducedMotion.matches || (enter && !enterAt)
+        paused || reducedMotion.matches || enter
           ? 0
           : BASE_SPEED * (1 + boost * SCROLL_BOOST);
       speed += (target - speed) * (1 - Math.exp(-SPEED_EASE * dt));
@@ -144,6 +151,7 @@ export function initMarquee(root: HTMLElement) {
   const box = root.getBoundingClientRect();
   if (!reducedMotion.matches && box.top > window.innerHeight) {
     enter = enterFrom = window.innerWidth - box.left;
+    enterTo = (track.parentElement?.clientWidth ?? 0) / 3;
     gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     squeeze = 1;
     paint();
@@ -152,7 +160,7 @@ export function initMarquee(root: HTMLElement) {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
         enterAt = performance.now();
-        speed = BASE_SPEED;
+        speed = 0;
       },
       { threshold: 0.35 },
     ).observe(root);
