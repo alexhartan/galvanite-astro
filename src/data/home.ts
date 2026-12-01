@@ -13,7 +13,7 @@ export const label = (id: SectionId) =>
   sections.find((section) => section.id === id)!.label;
 
 export const hero = {
-  eyebrow: 'AI Native Creative Studio for Fast-Growth Startups',
+  eyebrow: 'Brand & Web Partner for Data/AI',
   lead: 'We make highly technical products',
   emphasis: 'feel inevitable',
   description:
@@ -33,8 +33,8 @@ export const results = {
   emphasis: 'Results',
   stats: [
     {
-      value: '120M+',
-      label: 'In total client acquisitions\nover the past 2 years',
+      value: '$120M+',
+      label: 'In total client acquisition value\nover the past 2 years',
       href: '#',
     },
     {

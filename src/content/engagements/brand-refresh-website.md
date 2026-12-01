@@ -12,7 +12,6 @@ features:
   - 'Complete identity system and style guide'
   - 'Custom illustrations, imagery and iconography'
   - 'Branded decks, social kits and collateral'
-  - 'Complete brand kit for your team and AI'
-  - 'Custom Slackbot for your team'
-  - 'Custom apps & integrations'
+  - 'Complete brand kit for your team and agents'
+  - 'Branded apps and integrations'
 ---
