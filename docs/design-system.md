@@ -52,7 +52,7 @@ DM Sans variable. Weights: 200, 300, 400, 500, 600.
 | UI | `text-2xs`, `text-xs` (no line-height, inherits), `text-sm`, `text-link-sm`, `text-base` |
 | Body | `text-lead`, `text-answer` |
 | Titles | `text-stat-label`, `text-benefit`, `text-card` (scales with the case card width, `cqw`), `text-price`, `text-price-lg` |
-| Headings | `text-assess`, `text-section`, `text-results`, `text-panel`, `text-stat` |
+| Headings | `text-assess`, `text-section`, `text-headline` (section × 1.25, display tracking; pair with `font-thin`), `text-panel`, `text-stat` |
 | Statements | `text-statement`, `text-statement-lg`, `text-statement-xl`, `text-intent`, `text-intent-lg`, `text-intent-xl` |
 | Display | `text-display`, `text-display-half`, `text-display-mission`, `text-display-hero`, `text-lead-hero`, `text-lead-hero-xl` |
 
@@ -115,7 +115,7 @@ Both motion utilities stop transitions when the user prefers reduced motion.
 | Component | Props | Use |
 |---|---|---|
 | `Section` | `id`, `tone`, `labelledby`, `clip`, any section attribute | every section except Hero |
-| `SectionFrame` | `inverted`, `edge` (`true`, `false`, `'always'`), `top`, `bottom`, `markRight`, `lead` (top rule only left of the page line), `class` | page rules and grid marks |
+| `SectionFrame` | `inverted`, `edge` (`true`, `false`, `'always'`), `top`, `bottom`, `markRight`, `class` | page rules and grid marks |
 | `Container` | `class` | page width and gutter |
 | `Eyebrow` | `id`, `inverted`, `class` | section label (aligned to the statement cap height) |
 | `SplitHeading` | `as`, `id`, `lead`, `emphasis`, `class`, `leadClass`, `emphasisClass` | heading with a bold second part |

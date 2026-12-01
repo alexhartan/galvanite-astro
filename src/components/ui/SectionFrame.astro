@@ -8,7 +8,6 @@ interface Props {
   edge?: boolean | 'always';
   top?: boolean;
   markRight?: boolean;
-  lead?: boolean;
   class?: string;
 }
 const {
@@ -17,7 +16,6 @@ const {
   edge = true,
   top = true,
   markRight = false,
-  lead = false,
   class: className,
 } = Astro.props;
 const line = inverted ? 'bg-line-dark' : 'bg-line';
@@ -32,14 +30,6 @@ const mark = markRight ? '' : right;
 <Container class:list={['pointer-events-none absolute inset-0', className]}>
   <div class:list={['left-gutter absolute inset-y-0 w-px', line]}></div>
   <div class:list={[right, 'right-gutter absolute inset-y-0 w-px', line]}></div>
-  {lead && (
-    <div
-      class:list={[
-        'left-gutter absolute top-0 h-px w-screen -translate-x-full',
-        line,
-      ]}
-    ></div>
-  )}
   {top && (
     <>
       <GridMark inverted={inverted} class="left-gutter absolute top-0" />
