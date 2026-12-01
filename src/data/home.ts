@@ -29,7 +29,7 @@ export const mission = {
 };
 
 export const results = {
-  lead: 'Delivering',
+  lead: 'Recent',
   emphasis: 'Results',
   stats: [
     {
@@ -52,7 +52,7 @@ export const results = {
 
 export const pricing = { heading: 'How we', emphasis: 'work together' };
 
-export const testimonials = { heading: 'Don’t take our word for it' };
+export const testimonials = { heading: 'Testimonials' };
 
 export const why = {
   heading: 'Built with intent',
