@@ -79,9 +79,9 @@
   --text-section--line-height: var(--leading-heading);
   --text-section--letter-spacing: var(--tracking-headline);
   --text-section--font-weight: 200;
-  --text-results: calc(var(--text-section) * 1.5);
-  --text-results--line-height: var(--leading-heading);
-  --text-results--letter-spacing: var(--tracking-display);
+  --text-headline: calc(var(--text-section) * 1.25);
+  --text-headline--line-height: var(--leading-heading);
+  --text-headline--letter-spacing: var(--tracking-display);
   --text-panel: calc(var(--text-section) * 0.8333);
   --text-panel--line-height: var(--leading-heading);
   --text-panel--letter-spacing: var(--tracking-headline);
