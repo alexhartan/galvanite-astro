@@ -65,6 +65,12 @@
   --text-benefit: clamp(1rem, 1.033vw, 1.28rem);
   --text-benefit--line-height: 1.04;
   --text-benefit--letter-spacing: var(--tracking-snug);
+  --text-benefit-lg: calc(var(--text-benefit) * 1.2);
+  --text-benefit-lg--line-height: 1.04;
+  --text-benefit-lg--letter-spacing: var(--tracking-snug);
+  --text-benefit-xl: calc(var(--text-benefit) * 1.05);
+  --text-benefit-xl--line-height: 1.04;
+  --text-benefit-xl--letter-spacing: var(--tracking-snug);
   --text-card: clamp(1.3125rem, 5.4cqw, 2.4rem);
   --text-card--line-height: 1.13;
   --text-card--letter-spacing: var(--tracking-title);
