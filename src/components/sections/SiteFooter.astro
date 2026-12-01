@@ -35,14 +35,14 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
       <Container class="pt-6 pb-54">
         <p class="text-frost max-w-lead text-xl font-extralight">{statement}</p>
         <div class="mt-9 flex gap-3">
-          <CtaButton href={cta.href} link="h-12 px-8">
+          <CtaButton href={cta.href} link="h-11 px-8">
             {cta.label}
           </CtaButton>
           <CtaButton
             href={`mailto:${email}`}
             variant="secondary"
-            link="h-12"
-            class="w-12"
+            link="h-11"
+            class="w-11"
           >
             <MailIcon />
             <span class="sr-only">Email</span>
@@ -50,8 +50,8 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
           <CtaButton
             href={linkedin}
             variant="secondary"
-            link="h-12"
-            class="w-12"
+            link="h-11"
+            class="w-11"
           >
             <LinkedInIcon />
             <span class="sr-only">LinkedIn</span>
