@@ -921,6 +921,21 @@
   background: transparent;
 }
 
+[data-ghost] img {
+  object-position: 200vw 0;
+  outline: 1px solid var(--color-sky);
+  outline-offset: -1px;
+}
+
+[data-ghost] [data-tile] {
+  outline: 1px solid var(--color-sky);
+  outline-offset: -1px;
+}
+
+[data-ghost] .case-photo {
+  inset: 0 var(--case-pad) calc(100% - var(--case-media)) var(--case-pad);
+}
+
 [data-gallery-track] {
   animation-duration: var(--duration, 90s);
 }
