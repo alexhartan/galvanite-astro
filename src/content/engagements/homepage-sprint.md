@@ -6,7 +6,7 @@ audience: For early-stage startups whose homepage undersells their product.
 price: '$7,000'
 duration: 2-3 weeks
 features:
-  - 'Positioning workshop to understand the product, who it’s for and what it matters'
+  - 'Positioning workshop to understand the product, who it’s for and why it matters'
   - 'Homepage redesign on your existing brand'
   - 'Custom build in Astro or Next.js'
   - 'SEO, AEO and accessibility essentials'

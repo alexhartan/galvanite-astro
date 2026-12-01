@@ -3,8 +3,9 @@ interface Props {
   name: string;
   value: string;
   size?: 'md' | 'sm';
+  checked?: boolean;
 }
-const { name, value, size = 'md' } = Astro.props;
+const { name, value, size = 'md', checked = false } = Astro.props;
 const box = size === 'sm' ? 'size-4' : 'size-6';
 ---
 
@@ -15,6 +16,7 @@ const box = size === 'sm' ? 'size-4' : 'size-6';
     type="checkbox"
     name={name}
     value={value}
+    checked={checked}
     class:list={[
       'peer border-2 border-line-control group-hover:border-glacier checked:border-glacier focus-visible:outline-ocean rounded-control motion-ui focus-ring cursor-pointer appearance-none bg-white transition-colors',
       box,
