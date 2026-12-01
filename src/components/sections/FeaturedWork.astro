@@ -53,22 +53,16 @@ const cases = (await getCollection('caseStudies')).sort(
 </Section>
 
 <script>
-  import { initImageReveal } from '../../scripts/image-reveal';
   import { initMarquee } from '../../scripts/marquee';
   import '../../scripts/parallax';
   import { initRotator } from '../../scripts/rotator';
-  import { splitLines } from '../../scripts/split-lines';
 
   for (const root of document.querySelectorAll<HTMLElement>(
     '[data-case-marquee]',
   )) {
     root
-      .querySelectorAll<HTMLElement>('[data-split]')
-      .forEach((el) => splitLines(el));
-    root
       .querySelectorAll<HTMLElement>('[data-rotator]')
       .forEach((el) => initRotator(el));
     initMarquee(root);
-    initImageReveal(root);
   }
 </script>

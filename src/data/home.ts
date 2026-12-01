@@ -17,12 +17,12 @@ export const hero = {
   lead: 'We make highly technical products',
   emphasis: 'feel inevitable',
   description:
-    'A lean creative studio focused on making technical products clear, compelling and easy to choose.',
+    'A lean creative studio focused on making complex products clear, compelling and easy to choose.',
 };
 
 export const mission = {
   statement: [
-    { text: 'Brands and websites for deeply technical products that ' },
+    { text: 'Brands and websites for great products that ' },
     { text: 'outgrew their story', strong: true },
     { text: '.' },
   ],
@@ -34,7 +34,7 @@ export const results = {
   stats: [
     {
       value: '$120M+',
-      label: 'In total client acquisition value\nover the past 2 years',
+      label: 'Combined value of client exits,\nlast 2 years',
       href: '#',
     },
     {
@@ -58,9 +58,9 @@ export const why = {
   heading: 'Built with intent',
   contact: {
     heading: 'One point\nof contact',
-    text: 'From kick-off to launch, you’ll work directly with me. Depending on the scope, I may bring in vetted specialists, but throughout the process, I’ll be your main point of contact, managing communication, quality, and timelines.',
+    text: 'You work with me from the first call to launch. I bring in vetted specialists when the scope needs them, but strategy, design direction and quality stay with me.',
     alt: 'Alex Hartan, founder of Galvanite',
-    greeting: 'Hi, I am Alex Hartan, founder of Galvanite.',
+    greeting: 'Hi, I’m Alex Hartan, founder of Galvanite.',
   },
 };
 
@@ -82,7 +82,7 @@ export const closing = {
 export const footer = {
   statement:
     'Galvanite helps fast-growing startups position themselves as market leaders through strategy, branding, and development.',
-  cta: { label: 'Get in Touch', href: '#contact' },
+  cta: { label: 'Book a Call', href: '#contact' },
   email: 'hello@galvanite.com',
   linkedin: 'https://www.linkedin.com/company/galvanite',
   copyright: '©2026 Galvanite. All rights reserved.',

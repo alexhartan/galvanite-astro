@@ -29,21 +29,17 @@ const logoHeight = data.logo
   >
     <div class="case-frame">
       <div class="case-photo">
-        <div class="reveal-mask size-full">
-          <div class="reveal-zoom size-full">
-            <Picture
-              src={data.image}
-              alt={data.imageAlt}
-              formats={['avif', 'webp']}
-              widths={[400, 600, 800, 1200]}
-              sizes="(min-width: 1024px) 48vw, (min-width: 640px) 70vw, 95vw"
-              quality={78}
-              draggable="false"
-              pictureAttributes={{ class: 'block size-full' }}
-              class="size-full object-cover"
-            />
-          </div>
-        </div>
+        <Picture
+          src={data.image}
+          alt={data.imageAlt}
+          formats={['avif', 'webp']}
+          widths={[400, 600, 800, 1200]}
+          sizes="(min-width: 1024px) 48vw, (min-width: 640px) 70vw, 95vw"
+          quality={78}
+          draggable="false"
+          pictureAttributes={{ class: 'block size-full' }}
+          class="size-full object-cover"
+        />
       </div>
       <div aria-hidden="true" class="case-shade absolute inset-0"></div>
     </div>
@@ -77,10 +73,7 @@ const logoHeight = data.logo
         ></span>
       </div>
     </div>
-    <h3
-      data-split
-      class="case-title text-card text-ocean relative font-normal text-balance"
-    >
+    <h3 class="case-title text-card text-ocean relative font-normal text-balance">
       {data.title}
     </h3>
   </Tag>

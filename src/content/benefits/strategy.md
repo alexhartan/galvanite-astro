@@ -1,6 +1,6 @@
 ---
-title: "Grounded in\nstrategy"
+title: "Positioning\nbefore pixels"
 art: strategy
-order: 2
-summary: "Before we lay a pixel, we take the time to understand the product, who it's for, and why it matters, so we have a clear direction before we get into the work."
+order: 1
+summary: 'Design starts after the story is clear. A positioning workshop settles who the product is for, what it does better, and why it matters.'
 ---
