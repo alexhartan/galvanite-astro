@@ -1,6 +1,6 @@
 ---
-title: "We work together,\nstart to finish"
+title: "One person,\naccountable"
 art: contact
-order: 1
-summary: 'No junior hand-offs: just direct collaboration with me to make sure we get it right. Vetted specialists join for production when needed.'
+order: 3
+summary: 'You work with Alex from kickoff to launch. One senior point of view, so the brand commits to a direction, instead of getting averaged out by committee.'
 ---

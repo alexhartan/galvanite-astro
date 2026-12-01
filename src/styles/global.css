@@ -437,7 +437,7 @@
     position: absolute;
     top: var(--lift);
     left: calc(0.642em - (var(--pw) - 1.084em) / 2);
-    width: calc(var(--pw) - 0.642em);
+    width: max-content;
     padding: 0.084em 0.168em 0.084em 0;
     opacity: 0;
     translate: -0.04em 0;

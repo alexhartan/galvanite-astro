@@ -5,7 +5,8 @@ const SCROLL_BOOST = 0.8;
 const SPEED_EASE = 2.5;
 const BOOST_DECAY = 1.5;
 const DRAG_PX = 5;
-const RAMP_MS = 1800;
+const HOVER_SPEED = 0.2;
+const ENTER_DECAY = 2.6;
 
 export function initMarquee(root: HTMLElement) {
   const track = root.querySelector<HTMLElement>('[data-track]');
@@ -17,9 +18,11 @@ export function initMarquee(root: HTMLElement) {
   let loop = 0;
   let x = 0;
   let speed = 0;
-  let rampStart = 0;
+  let enter = 0;
+  let entered = false;
   let boost = 0;
   let paused = false;
+  let hovered = false;
   let visible = false;
   let last = 0;
   let frame = 0;
@@ -40,7 +43,7 @@ export function initMarquee(root: HTMLElement) {
   };
   const paint = () => {
     wrap();
-    track.style.setProperty('--x', `${x.toFixed(2)}px`);
+    track.style.setProperty('--x', `${(x + enter).toFixed(2)}px`);
   };
   const measure = () => {
     const copy = slides[slides.length / 2];
@@ -51,12 +54,16 @@ export function initMarquee(root: HTMLElement) {
     last = now;
     if (!drag) {
       boost *= Math.exp(-BOOST_DECAY * dt);
-      const t = rampStart ? Math.min((now - rampStart) / RAMP_MS, 1) : 0;
-      const ramp = t * t * (3 - 2 * t);
+      if (entered && enter) {
+        enter *= Math.exp(-ENTER_DECAY * dt);
+        if (enter < 0.5) enter = 0;
+      }
       const target =
-        paused || reducedMotion.matches
+        paused || reducedMotion.matches || (enter && !entered)
           ? 0
-          : BASE_SPEED * ramp * (1 + boost * SCROLL_BOOST);
+          : BASE_SPEED *
+            (hovered ? HOVER_SPEED : 1) *
+            (1 + boost * SCROLL_BOOST);
       speed += (target - speed) * (1 - Math.exp(-SPEED_EASE * dt));
       x -= speed * dt;
       paint();
@@ -126,30 +133,32 @@ export function initMarquee(root: HTMLElement) {
   );
   window.addEventListener('resize', measure, { passive: true });
   track.addEventListener('pointerenter', () => {
-    if (hover.matches) paused = true;
+    if (hover.matches) hovered = true;
   });
   track.addEventListener('pointerleave', () => {
-    paused = false;
+    hovered = false;
   });
   root.addEventListener('focusin', () => (paused = true));
   root.addEventListener('focusout', () => (paused = false));
+  measure();
+  const box = root.getBoundingClientRect();
+  if (!reducedMotion.matches && box.top > window.innerHeight) {
+    enter = window.innerWidth - box.left;
+    paint();
+    new IntersectionObserver(
+      ([entry], observer) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        entered = true;
+        speed = BASE_SPEED;
+      },
+      { threshold: 0.35 },
+    ).observe(root);
+  } else {
+    speed = BASE_SPEED;
+  }
   new IntersectionObserver(([entry]) => {
     visible = Boolean(entry?.isIntersecting);
     start();
   }).observe(root);
-  measure();
-  const startRamp = () => {
-    rampStart ||= performance.now();
-  };
-  setTimeout(() => {
-    if (root.dataset.revealState !== 'hidden') return startRamp();
-    new MutationObserver((_, observer) => {
-      if (root.dataset.revealState === 'hidden') return;
-      observer.disconnect();
-      startRamp();
-    }).observe(root, {
-      attributes: true,
-      attributeFilter: ['data-reveal-state'],
-    });
-  });
 }
