@@ -13,14 +13,12 @@ interface Props {
   id?: string;
   label: string;
   heading: string;
-  emphasis?: string;
   ctaHref?: string;
 }
 const {
   id = 'engagements',
   label,
   heading,
-  emphasis,
   ctaHref = '#contact',
 } = Astro.props;
 const engagements = (await getCollection('engagements')).sort(
@@ -61,8 +59,6 @@ const tiers = {
         <SplitHeading
           as="h3"
           lead={heading}
-          emphasis={emphasis}
-          emphasisClass="font-normal"
           class="text-section text-center"
         />
         <div class="lg:grid-rows-offer mt-14 grid gap-6 lg:grid-cols-3 lg:gap-0">

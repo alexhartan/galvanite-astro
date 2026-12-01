@@ -79,7 +79,7 @@
   --text-section--line-height: var(--leading-heading);
   --text-section--letter-spacing: var(--tracking-headline);
   --text-section--font-weight: 200;
-  --text-headline: calc(var(--text-section) * 1.2);
+  --text-headline: calc(var(--text-section) * 1.167);
   --text-headline--line-height: var(--leading-heading);
   --text-headline--letter-spacing: var(--tracking-display);
   --text-panel: calc(var(--text-section) * 0.8333);
@@ -514,10 +514,10 @@
 @utility mask-fade-x-soft {
   mask-image: linear-gradient(
     to right,
-    rgb(0 0 0 / 0.35),
+    transparent,
     black 5%,
     black 95%,
-    rgb(0 0 0 / 0.35)
+    transparent
   );
 }
 

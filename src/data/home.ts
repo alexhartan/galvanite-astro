@@ -50,7 +50,7 @@ export const results = {
   ],
 };
 
-export const pricing = { heading: 'How we', emphasis: 'work together' };
+export const pricing = { heading: 'Ways to work together' };
 
 export const testimonials = { heading: 'Testimonials' };
 
