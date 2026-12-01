@@ -5,8 +5,7 @@ const SCROLL_BOOST = 0.8;
 const SPEED_EASE = 2.5;
 const BOOST_DECAY = 1.5;
 const DRAG_PX = 5;
-const HOVER_SPEED = 0.2;
-const ENTER_DECAY = 2.6;
+const ENTER_MS = 2400;
 
 export function initMarquee(root: HTMLElement) {
   const track = root.querySelector<HTMLElement>('[data-track]');
@@ -14,15 +13,16 @@ export function initMarquee(root: HTMLElement) {
     ? [...track.querySelectorAll<HTMLElement>('[data-slide]')]
     : [];
   if (!track || slides.length < 2) return;
-  const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
   let loop = 0;
   let x = 0;
   let speed = 0;
   let enter = 0;
-  let entered = false;
+  let enterFrom = 0;
+  let enterAt = 0;
+  let squeeze = 0;
+  let gap = 0;
   let boost = 0;
   let paused = false;
-  let hovered = false;
   let visible = false;
   let last = 0;
   let frame = 0;
@@ -44,6 +44,11 @@ export function initMarquee(root: HTMLElement) {
   const paint = () => {
     wrap();
     track.style.setProperty('--x', `${(x + enter).toFixed(2)}px`);
+    slides.forEach((slide, index) => {
+      slide.style.translate = squeeze
+        ? `${(-index * gap * squeeze).toFixed(2)}px 0`
+        : '';
+    });
   };
   const measure = () => {
     const copy = slides[slides.length / 2];
@@ -54,16 +59,17 @@ export function initMarquee(root: HTMLElement) {
     last = now;
     if (!drag) {
       boost *= Math.exp(-BOOST_DECAY * dt);
-      if (entered && enter) {
-        enter *= Math.exp(-ENTER_DECAY * dt);
-        if (enter < 0.5) enter = 0;
+      if (enterAt && enter) {
+        const t = Math.min((now - enterAt) / ENTER_MS, 1);
+        const left = Math.pow(1 - t, 3);
+        enter = enterFrom * left;
+        squeeze = Math.pow(left, 0.45);
+        if (t === 1) enter = squeeze = 0;
       }
       const target =
-        paused || reducedMotion.matches || (enter && !entered)
+        paused || reducedMotion.matches || (enter && !enterAt)
           ? 0
-          : BASE_SPEED *
-            (hovered ? HOVER_SPEED : 1) *
-            (1 + boost * SCROLL_BOOST);
+          : BASE_SPEED * (1 + boost * SCROLL_BOOST);
       speed += (target - speed) * (1 - Math.exp(-SPEED_EASE * dt));
       x -= speed * dt;
       paint();
@@ -132,24 +138,20 @@ export function initMarquee(root: HTMLElement) {
     { passive: true },
   );
   window.addEventListener('resize', measure, { passive: true });
-  track.addEventListener('pointerenter', () => {
-    if (hover.matches) hovered = true;
-  });
-  track.addEventListener('pointerleave', () => {
-    hovered = false;
-  });
   root.addEventListener('focusin', () => (paused = true));
   root.addEventListener('focusout', () => (paused = false));
   measure();
   const box = root.getBoundingClientRect();
   if (!reducedMotion.matches && box.top > window.innerHeight) {
-    enter = window.innerWidth - box.left;
+    enter = enterFrom = window.innerWidth - box.left;
+    gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    squeeze = 1;
     paint();
     new IntersectionObserver(
       ([entry], observer) => {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
-        entered = true;
+        enterAt = performance.now();
         speed = BASE_SPEED;
       },
       { threshold: 0.35 },
