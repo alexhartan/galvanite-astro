@@ -1,5 +1,6 @@
 ---
 import Container from '../ui/Container.astro';
+import CtaButton from '../ui/CtaButton.astro';
 import SplitHeading from '../ui/SplitHeading.astro';
 import LogoMarquee from '../ui/LogoMarquee.astro';
 
@@ -55,6 +56,9 @@ const {
         <p class="max-w-lead text-lead lg:max-w-lead-hero lg:text-lead-hero 4xl:text-lead-hero-xl text-frost mt-6 font-light lg:mt-4.5">
           {description}
         </p>
+        <CtaButton href="#contact" class="relative mt-8 w-full max-w-80">
+          Book a Call
+        </CtaButton>
       </Container>
       <div class="relative overflow-x-clip">
         <Container class="pointer-events-none absolute inset-0">
