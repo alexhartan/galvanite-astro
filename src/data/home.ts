@@ -17,7 +17,7 @@ export const hero = {
   lead: 'We make highly technical products',
   emphasis: 'feel inevitable',
   description:
-    'A lean creative studio focused on making complex products clear, compelling and easy to choose.',
+    'A lean creative studio helping Seed to Series A startups make their product clear, compelling and easy to choose.',
 };
 
 export const mission = {
