@@ -2,9 +2,7 @@
 import { getCollection } from 'astro:content';
 import CaseCard from '../ui/CaseCard.astro';
 import Container from '../ui/Container.astro';
-import Section from '../ui/Section.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import SectionFrame from '../ui/SectionFrame.astro';
 
 interface Props {
   id?: string;
@@ -17,18 +15,20 @@ const cases = (await getCollection('caseStudies')).sort(
 );
 ---
 
-<Section id={id} data-scene-start={sceneStart ? '' : undefined}>
-  <SectionFrame edge={false} />
-  <div data-guide class="border-line relative border-t pb-72 lg:pb-154">
+<div
+  id={id}
+  data-scene-start={sceneStart ? '' : undefined}
+  class="relative pb-72 lg:pb-154"
+>
+  <div
+    data-parallax="0.25"
+    data-parallax-frame="[data-guide]"
+    class="translate-y-(--shift)"
+  >
     <Container class="max-lg:pt-12">
       <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
     </Container>
-    <div
-      data-case-marquee
-      data-parallax="0.2"
-      data-parallax-from="enter"
-      class="translate-y-(--shift)"
-    >
+    <div data-case-marquee>
       <Container class="@container">
         <div class="clip-left">
           <div
@@ -50,7 +50,7 @@ const cases = (await getCollection('caseStudies')).sort(
       </Container>
     </div>
   </div>
-</Section>
+</div>
 
 <script>
   import { initMarquee } from '../../scripts/marquee';

@@ -49,9 +49,10 @@ const link = (id: SectionId) => {
   <SiteHeader slot="header" />
   <Hero {...hero} steps />
   <SectionLink {...link('intro')} />
-  <Intro label={label('intro')} {...mission} />
   <SectionLink {...link('work')} />
-  <FeaturedWork label={label('work')} sceneStart />
+  <Intro label={label('intro')} {...mission}>
+    <FeaturedWork label={label('work')} sceneStart />
+  </Intro>
   <Results {...results} />
   <SectionLink {...link('testimonials')} />
   <Testimonials label={label('testimonials')} {...testimonials} />

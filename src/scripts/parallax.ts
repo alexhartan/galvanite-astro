@@ -5,7 +5,11 @@ for (const element of document.querySelectorAll<HTMLElement>(
 )) {
   const rate = Number(element.dataset.parallax) || 0.25;
   const fromEnter = element.dataset.parallaxFrom === 'enter';
-  const frame = element.parentElement ?? element;
+  const selector = element.dataset.parallaxFrame;
+  const frame =
+    (selector ? element.closest<HTMLElement>(selector) : null) ??
+    element.parentElement ??
+    element;
   onScrollFrame(() => {
     if (reducedMotion.matches) {
       element.style.setProperty('--shift', '0px');
