@@ -58,8 +58,7 @@ export const why = {
   heading: 'Built with intent',
   contact: {
     heading: 'One point\nof contact',
-    text: 'I keep the studio deliberately small, so you work with me directly, from the first call to launch. No account managers, no junior hand-offs, no telephone game. Vetted specialists join when the scope needs them, but',
-    emphasis: 'strategy, design direction and quality always stay with me.',
+    text: 'I keep the studio deliberately small, so you work with me directly, from the first call to launch. No account managers, no junior hand-offs, no telephone game. Vetted specialists join when needed, but strategy, design direction and quality always stay with me.',
     alt: 'Alex Hartan, founder of Galvanite',
     greeting: 'Hi, I’m Alex Hartan, founder of Galvanite.',
   },
