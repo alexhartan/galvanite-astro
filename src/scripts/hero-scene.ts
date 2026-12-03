@@ -27,7 +27,7 @@ export interface CameraPath {
   start: CameraPose;
   end: CameraPose;
   easing: CameraEasing;
-  stars: { x: number; y: number; rotation: number };
+  stars: { x: number; y: number; rotation: number; zoom?: number };
 }
 
 export const defaultCamera = savedCamera as CameraPath;
@@ -134,6 +134,7 @@ export function poseAt(list: SceneStep[], scroll: number) {
       x: lerp(a.step.stars.x, b.step.stars.x, t),
       y: lerp(a.step.stars.y, b.step.stars.y, t),
       rotation: lerp(a.step.stars.rotation, b.step.stars.rotation, t),
+      zoom: lerp(a.step.stars.zoom ?? 1, b.step.stars.zoom ?? 1, t),
     },
   };
 }
@@ -204,6 +205,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
   const uStars = uniform('uStars');
   const uStarRot = uniform('uStarRot');
   const uStarLock = uniform('uStarLock');
+  const uStarZoom = uniform('uStarZoom');
   const uIntro = uniform('uIntro');
   const uTime = uniform('uTime');
   const uCamPan = uniform('uCamPan');
@@ -229,6 +231,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
       gl.uniform2f(uStars, stars.x, stars.y);
       gl.uniform1f(uStarRot, stars.rotation);
       gl.uniform1f(uStarLock, starLock ? 1 : 0);
+      gl.uniform1f(uStarZoom, stars.zoom ?? 1);
       gl.uniform2f(uCamPan, pose.x, pose.y);
       gl.uniform1f(uCamRot, (pose.rotation * Math.PI) / 180);
       gl.uniform1f(uCamZoom, pose.zoom);

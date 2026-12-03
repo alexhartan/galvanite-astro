@@ -17,6 +17,7 @@ uniform float uSun;
 uniform vec2 uStars;
 uniform float uStarRot;
 uniform float uStarLock;
+uniform float uStarZoom;
 uniform float uIntro;
 uniform float uTime;
 
@@ -123,7 +124,7 @@ void main() {
   float lit = 0.03 + 0.97 * pow(max(dot(normal, sunDir), 0.0), mix(3.5, 1.0, rise));
   float glow = (0.25 + 0.75 * uIntro) * (0.2 + 0.8 * dusk);
 
-  vec2 skyView = mix(view, screen - pivot, uStarLock);
+  vec2 skyView = (screen - pivot) / uStarZoom;
   float skyAngle = mix(uCamRot * uStarRot, uStarRot * 3.14159265, uStarLock);
   float skyCos = cos(skyAngle);
   float skySin = sin(skyAngle);
