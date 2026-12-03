@@ -204,14 +204,15 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
     const next = root.querySelector<HTMLButtonElement>('[data-step-next]')!;
     const go = (event: Event, dir: 1 | -1) => {
       event.preventDefault();
-      const list = sorted().map(({ y }) => y);
+      const list = sorted();
+      const active = current();
       const y = window.scrollY;
-      const target =
-        dir > 0
-          ? list.find((v) => v > y + SNAP)
-          : list.reverse().find((v) => v < y - SNAP);
-      if (target !== undefined)
-        window.scrollTo({ top: target, behavior: 'instant' });
+      const target = active
+        ? list[list.findIndex((p) => p.index === active.index) + dir]
+        : dir > 0
+          ? list.find((p) => p.y > y + SNAP)
+          : list.reverse().find((p) => p.y < y - SNAP);
+      if (target) visit(target.index);
     };
     prev.addEventListener('click', (event) => go(event, -1));
     next.addEventListener('click', (event) => go(event, 1));
@@ -238,13 +239,34 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
       if (valid(saved)) steps = saved;
     } catch {}
     let previewAt: number | null = null;
+    let pinned: number | null = null;
+    let pinnedAt = 0;
 
     const sorted = () =>
       steps
         .map((step, index) => ({ index, y: stepScroll(step) }))
         .sort((a, b) => a.y - b.y);
-    const current = () =>
-      sorted().find(({ y }) => Math.abs(y - window.scrollY) < SNAP) ?? null;
+    const current = () => {
+      if (
+        pinned !== null &&
+        steps[pinned] &&
+        Math.abs(window.scrollY - pinnedAt) < SNAP
+      )
+        return { index: pinned, y: stepScroll(steps[pinned]) };
+      return (
+        sorted().find(({ y }) => Math.abs(y - window.scrollY) < SNAP) ?? null
+      );
+    };
+    const visit = (index: number) => {
+      const y = stepScroll(steps[index]!);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const top = Math.min(Math.max(y, 0), max);
+      pinned = Math.abs(top - y) >= SNAP ? index : null;
+      pinnedAt = top;
+      previewAt = null;
+      window.scrollTo({ top, behavior: 'instant' });
+      sync();
+    };
 
     const fill = (pose: CameraPose, stars: Stars, opacity = 100) => {
       opacityInput.value = String(opacity);
@@ -300,12 +322,7 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
           const dot = document.createElement('span');
           dot.className = `block size-2.5 rounded-full border-2 border-white ${active?.index === index ? 'bg-signal border-signal' : 'bg-space-950'}`;
           link.append(dot);
-          link.addEventListener('click', () =>
-            window.scrollTo({
-              top: stepScroll(steps[index]!),
-              behavior: 'instant',
-            }),
-          );
+          link.addEventListener('click', () => visit(index));
           item.append(link);
           return item;
         }),
@@ -313,12 +330,16 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
     };
 
     const sync = () => {
+      if (pinned !== null && Math.abs(window.scrollY - pinnedAt) >= SNAP)
+        pinned = null;
       const list = sorted();
       const active = current();
       if (previewAt !== null && Math.abs(window.scrollY - previewAt) > SNAP) {
         previewAt = null;
         setScenePreview(null);
       }
+      if (previewAt === null)
+        setScenePreview(pinned !== null ? steps[pinned]! : null);
       if (previewAt === null) {
         const shot = active
           ? steps[active.index]!
@@ -329,8 +350,12 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
         ? list.findIndex((p) => p.index === active.index)
         : -1;
       where.textContent = `${active ? order + 1 : '–'} / ${list.length}`;
-      prev.disabled = !list.some(({ y }) => y < window.scrollY - SNAP);
-      next.disabled = !list.some(({ y }) => y > window.scrollY + SNAP);
+      prev.disabled = active
+        ? order === 0
+        : !list.some(({ y }) => y < window.scrollY - SNAP);
+      next.disabled = active
+        ? order === list.length - 1
+        : !list.some(({ y }) => y > window.scrollY + SNAP);
       action.toggleAttribute('data-remove', !!active);
       action.textContent = active ? 'Remove this step' : 'Apply at this step';
       action.disabled = !!active && steps.length < 2;
@@ -372,6 +397,7 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
       const active = current();
       if (active) {
         steps.splice(active.index, 1);
+        pinned = null;
         status.textContent = 'Step removed.';
       } else {
         steps.push({ ...stepAt(window.scrollY), ...read() });
