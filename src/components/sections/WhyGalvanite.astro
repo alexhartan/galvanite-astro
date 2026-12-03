@@ -17,7 +17,13 @@ interface Props {
   id?: string;
   label: string;
   heading: string;
-  contact: { heading: string; text: string; alt: string; greeting: string };
+  contact: {
+    heading: string;
+    text: string;
+    alt: string;
+    greeting: string;
+    emphasis?: string;
+  };
 }
 const { id = 'why', label, heading, contact } = Astro.props;
 const benefits = (await getCollection('benefits')).sort(
