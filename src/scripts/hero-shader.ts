@@ -16,6 +16,7 @@ uniform float uProgress;
 uniform float uSun;
 uniform vec2 uStars;
 uniform float uStarRot;
+uniform float uStarLock;
 uniform float uIntro;
 uniform float uTime;
 
@@ -122,9 +123,11 @@ void main() {
   float lit = 0.03 + 0.97 * pow(max(dot(normal, sunDir), 0.0), mix(3.5, 1.0, rise));
   float glow = (0.25 + 0.75 * uIntro) * (0.2 + 0.8 * dusk);
 
-  float skyCos = cos(uCamRot * uStarRot);
-  float skySin = sin(uCamRot * uStarRot);
-  vec2 skyUv = vec2(skyCos * view.x - skySin * view.y, skySin * view.x + skyCos * view.y) + pivot + uCamPan * uStars + uPointer * 0.002;
+  vec2 skyView = mix(view, screen - pivot, uStarLock);
+  float skyAngle = mix(uCamRot * uStarRot, uStarRot * 3.14159265, uStarLock);
+  float skyCos = cos(skyAngle);
+  float skySin = sin(skyAngle);
+  vec2 skyUv = vec2(skyCos * skyView.x - skySin * skyView.y, skySin * skyView.x + skyCos * skyView.y) + pivot + mix(uCamPan * uStars, uStars, uStarLock) + uPointer * 0.002;
   float diagonal = clamp(screen.x / aspect * 0.7 + (1.0 - screen.y) * 0.3, 0.0, 1.0);
   vec3 col = mix(vec3(0.008, 0.011, 0.028), vec3(0.022, 0.036, 0.09), diagonal);
   col += vec3(0.025, 0.045, 0.12) * smoothstep(0.35, 0.85, fbm(skyUv * 1.7 + 4.0));

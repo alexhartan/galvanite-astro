@@ -67,6 +67,13 @@ export function setSceneSteps(next: SceneStep[]) {
   invalidate();
 }
 
+let starLock = false;
+
+export function setStarLock(next: boolean) {
+  starLock = next;
+  invalidate();
+}
+
 export function setScenePreview(next: typeof preview) {
   preview = next;
   invalidate();
@@ -196,6 +203,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
   const uSun = uniform('uSun');
   const uStars = uniform('uStars');
   const uStarRot = uniform('uStarRot');
+  const uStarLock = uniform('uStarLock');
   const uIntro = uniform('uIntro');
   const uTime = uniform('uTime');
   const uCamPan = uniform('uCamPan');
@@ -220,6 +228,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
     ) {
       gl.uniform2f(uStars, stars.x, stars.y);
       gl.uniform1f(uStarRot, stars.rotation);
+      gl.uniform1f(uStarLock, starLock ? 1 : 0);
       gl.uniform2f(uCamPan, pose.x, pose.y);
       gl.uniform1f(uCamRot, (pose.rotation * Math.PI) / 180);
       gl.uniform1f(uCamZoom, pose.zoom);

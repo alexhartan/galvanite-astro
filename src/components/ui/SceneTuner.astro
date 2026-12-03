@@ -142,6 +142,10 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
         <input data-ghost type="checkbox" class="size-4 accent-white" />
         Ghost mode
       </label>
+      <label class="flex min-h-11 cursor-pointer items-center gap-2">
+        <input data-star-lock type="checkbox" class="size-4 accent-white" />
+        Lock stars to background
+      </label>
       <p
         data-status
         role="status"
@@ -167,6 +171,7 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
     defaultSteps,
     poseAt,
     setScenePreview,
+    setStarLock,
     setSceneSteps,
     stepAt,
     stepScroll,
@@ -515,6 +520,21 @@ const row = 'grid grid-cols-[4.5rem_1fr_4rem] items-center gap-2';
         : 'Could not publish.';
     });
 
+    const LOCK_KEY = 'scene-star-lock';
+    const lock = root.querySelector<HTMLInputElement>('[data-star-lock]')!;
+    try {
+      lock.checked = localStorage.getItem(LOCK_KEY) === '1';
+    } catch {}
+    setStarLock(lock.checked);
+    lock.addEventListener('change', () => {
+      setStarLock(lock.checked);
+      try {
+        localStorage.setItem(LOCK_KEY, lock.checked ? '1' : '0');
+      } catch {}
+      status.textContent = lock.checked
+        ? 'Stars locked: only the star sliders move them.'
+        : 'Stars follow the camera again.';
+    });
     const ghost = root.querySelector<HTMLInputElement>('[data-ghost]')!;
     ghost.addEventListener('change', () =>
       document.documentElement.toggleAttribute('data-ghost', ghost.checked),
