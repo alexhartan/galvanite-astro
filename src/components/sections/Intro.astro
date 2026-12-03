@@ -39,9 +39,13 @@ const reveal = letterIndex + 6;
 <Section id={id}>
   <SectionFrame edge={false} />
   <div data-guide class="border-line relative overflow-clip border-t">
-    <Container class="@container 4xl:pb-120 py-48 lg:py-80">
+    <Container class="@container pt-48 pb-12 lg:pt-80 lg:pb-20">
       <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
-      <div data-parallax="0.25" class="translate-y-(--shift)">
+      <div
+        data-parallax="0.25"
+        data-parallax-frame="[data-guide]"
+        class="translate-y-(--shift)"
+      >
         <p
           data-reveal
           class="max-w-mission text-display lg:text-display-half 4xl:text-display-mission text-ink leading-none font-extralight text-balance"
@@ -71,6 +75,7 @@ const reveal = letterIndex + 6;
         </p>
       </div>
     </Container>
+    <slot />
   </div>
 </Section>
 
