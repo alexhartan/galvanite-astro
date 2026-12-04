@@ -74,7 +74,7 @@ export function initMarquee(root: HTMLElement) {
         }
       }
       const target =
-        paused || reducedMotion.matches || enter
+        paused || reducedMotion.matches || (enter && !enterAt)
           ? 0
           : BASE_SPEED * (1 + boost * SCROLL_BOOST);
       speed += (target - speed) * (1 - Math.exp(-SPEED_EASE * dt));
@@ -160,7 +160,7 @@ export function initMarquee(root: HTMLElement) {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
         enterAt = performance.now();
-        speed = 0;
+        speed = BASE_SPEED;
       },
       { threshold: 0.35 },
     ).observe(root);
