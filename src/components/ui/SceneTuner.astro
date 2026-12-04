@@ -168,6 +168,10 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
         Ghost mode
       </label>
       <label class="flex min-h-11 cursor-pointer items-center gap-2">
+        <input data-instant type="checkbox" class="size-4 accent-white" />
+        Instant transition
+      </label>
+      <label class="flex min-h-11 cursor-pointer items-center gap-2">
         <input data-star-lock type="checkbox" class="size-4 accent-white" />
         Lock stars to background
       </label>
@@ -223,6 +227,7 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
     const starInputs = [
       ...root.querySelectorAll<HTMLInputElement>('input[data-stars]'),
     ];
+    const instant = root.querySelector<HTMLInputElement>('[data-instant]')!;
     const opacityInput = root.querySelector<HTMLInputElement>(
       'input[data-opacity]',
     )!;
@@ -256,6 +261,7 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
         (step) =>
           typeof step?.section === 'string' &&
           Number.isFinite(step.at) &&
+          (step.instant === undefined || typeof step.instant === 'boolean') &&
           (step.opacity === undefined ||
             (Number.isFinite(step.opacity) &&
               step.opacity >= 0 &&
@@ -301,7 +307,13 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
       sync();
     };
 
-    const fill = (pose: CameraPose, stars: Stars, opacity = 100) => {
+    const fill = (
+      pose: CameraPose,
+      stars: Stars,
+      opacity = 100,
+      isInstant = false,
+    ) => {
+      instant.checked = isInstant;
       opacityInput.value = String(opacity);
       (opacityInput.nextElementSibling as HTMLInputElement).value = String(
         Math.round(opacity),
@@ -327,6 +339,11 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
       for (const input of starInputs)
         stars[input.dataset.stars as keyof Stars] = input.valueAsNumber;
       return { pose, stars, opacity: opacityInput.valueAsNumber };
+    };
+    const write = (step: SceneStep) => {
+      Object.assign(step, read());
+      if (instant.checked) step.instant = true;
+      else delete step.instant;
     };
     const changed = () =>
       JSON.stringify(steps) !== JSON.stringify(defaultSteps);
@@ -379,7 +396,12 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
         const shot = active
           ? steps[active.index]!
           : poseAt(steps, window.scrollY);
-        fill(shot.pose, shot.stars, shot.opacity);
+        fill(
+          shot.pose,
+          shot.stars,
+          shot.opacity,
+          active ? steps[active.index]!.instant : false,
+        );
       }
       const order = active
         ? list.findIndex((p) => p.index === active.index)
@@ -435,7 +457,9 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
         pinned = null;
         status.textContent = 'Step removed.';
       } else {
-        steps.push({ ...stepAt(window.scrollY), ...read() });
+        const step: SceneStep = { ...stepAt(window.scrollY), ...read() };
+        write(step);
+        steps.push(step);
         status.textContent = 'Step added. Push live to publish.';
       }
       previewAt = null;
@@ -447,7 +471,7 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
     replace.addEventListener('click', () => {
       const active = current();
       if (!active) return;
-      Object.assign(steps[active.index]!, read());
+      write(steps[active.index]!);
       previewAt = null;
       setScenePreview(null);
       save();
@@ -506,7 +530,7 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
         fill(next.pose, next.stars, next.opacity);
         const active = current();
         if (active) {
-          Object.assign(steps[active.index]!, read());
+          write(steps[active.index]!);
           previewAt = null;
           setScenePreview(null);
           save();

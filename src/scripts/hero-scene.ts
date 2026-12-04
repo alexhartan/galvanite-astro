@@ -40,6 +40,7 @@ export interface SceneStep {
   pose: CameraPose;
   stars: Stars;
   opacity?: number;
+  instant?: boolean;
 }
 
 export const defaultSteps = savedSteps as SceneStep[];
@@ -123,7 +124,7 @@ export function poseAt(list: SceneStep[], scroll: number) {
   const index = points.findIndex((point) => point.y > scroll);
   const a = points[index - 1]!;
   const b = points[index]!;
-  const t = (scroll - a.y) / (b.y - a.y);
+  const t = b.step.instant ? 0 : (scroll - a.y) / (b.y - a.y);
   const pose = {} as CameraPose;
   for (const key of Object.keys(a.step.pose) as (keyof CameraPose)[])
     pose[key] = lerp(a.step.pose[key], b.step.pose[key], t);
