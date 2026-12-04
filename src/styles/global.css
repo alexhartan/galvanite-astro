@@ -121,7 +121,7 @@
   --text-display-half--line-height: var(--leading-display);
   --text-display-half--letter-spacing: var(--tracking-display);
   --text-display-hero: calc(var(--text-display-half) * 1.4);
-  --text-display-mission: calc(var(--text-display-half) * 1.2);
+  --text-display-mission: calc(100cqi / 13.8);
   --text-display-mission--line-height: var(--leading-display);
   --text-display-mission--letter-spacing: var(--tracking-display);
   --text-display-hero--line-height: var(--leading-display);
