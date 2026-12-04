@@ -17,6 +17,30 @@ const button =
 const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
 ---
 
+<form
+  data-tune-login
+  hidden
+  class="bg-space-950/85 fixed right-8 bottom-4 z-30 w-80 rounded-xl p-4 text-sm text-white backdrop-blur-md"
+>
+  <label for="tune-password" class="font-semibold">
+    Scene tuner password
+  </label>
+  <input
+    id="tune-password"
+    type="password"
+    autocomplete="current-password"
+    required
+    class="mt-2 min-h-11 w-full rounded-lg bg-white/10 px-3 focus-visible:outline-2 focus-visible:outline-white"
+  />
+  <p
+    data-login-status
+    role="status"
+    class="mt-2 min-h-5 text-2xs text-white/70"
+  ></p>
+  <button type="submit" class:list={[button, 'mt-2 w-full']}>
+    Unlock
+  </button>
+</form>
 <div data-scene-tuner hidden>
   <nav aria-label="Scene steps" class="fixed top-nav right-2 bottom-4 z-30 w-4">
     <ol data-markers class="relative h-full"></ol>
@@ -187,8 +211,11 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
     'https://api.github.com/repos/alexhartan/galvanite-astro/actions/workflows/camera-default.yml/dispatches';
   const SNAP = 4;
 
-  const root = document.querySelector<HTMLElement>('[data-scene-tuner]');
-  if (root && new URLSearchParams(location.search).has('tune')) {
+  const AUTH_KEY = 'scene-tuner-auth';
+  const AUTH_HASH =
+    'd46f97c0094d06735e9be9a1d3409ce2c4d73ca09981a6d1736d1a47cd5bb588';
+
+  function start(root: HTMLElement) {
     root.hidden = false;
     const poseInputs = [
       ...root.querySelectorAll<HTMLInputElement>('input[data-pose]'),
@@ -547,5 +574,45 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
     window.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync, { passive: true });
     sync();
+  }
+
+  const hash = async (value: string) =>
+    [
+      ...new Uint8Array(
+        await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)),
+      ),
+    ]
+      .map((byte) => byte.toString(16).padStart(2, '0'))
+      .join('');
+  const stored = () => {
+    try {
+      return localStorage.getItem(AUTH_KEY);
+    } catch {
+      return null;
+    }
+  };
+  const tuner = document.querySelector<HTMLElement>('[data-scene-tuner]');
+  const login = document.querySelector<HTMLFormElement>('[data-tune-login]');
+  if (tuner && login && new URLSearchParams(location.search).has('tune')) {
+    if (stored() === AUTH_HASH) start(tuner);
+    else {
+      login.hidden = false;
+      const input = login.querySelector('input')!;
+      const status = login.querySelector('[data-login-status]')!;
+      input.focus();
+      login.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if ((await hash(input.value)) !== AUTH_HASH) {
+          status.textContent = 'Wrong password.';
+          input.select();
+          return;
+        }
+        try {
+          localStorage.setItem(AUTH_KEY, AUTH_HASH);
+        } catch {}
+        login.remove();
+        start(tuner);
+      });
+    }
   }
 </script>
