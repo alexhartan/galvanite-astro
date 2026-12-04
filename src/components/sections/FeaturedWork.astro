@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import CaseCard from '../ui/CaseCard.astro';
 import Container from '../ui/Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
+import GridMark from '../ui/GridMark.astro';
 
 interface Props {
   id?: string;
@@ -25,29 +26,34 @@ const cases = (await getCollection('caseStudies')).sort(
     data-parallax-frame="[data-guide]"
     class="translate-y-(--shift)"
   >
-    <Container class="pt-36 lg:pt-20">
-      <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
-    </Container>
-    <div data-case-marquee>
-      <Container class="@container">
-        <div class="clip-left">
-          <div
-            data-track
-            class="flex w-max translate-x-(--x,0) cursor-grab touch-pan-y gap-12 select-none active:cursor-grabbing lg:gap-20"
-          >
-            {[false, true].map((copy) =>
-              cases.map(({ data }, index) => (
-                <CaseCard
-                  data={data}
-                  index={index}
-                  copy={copy}
-                  class="w-slide sm:w-slide-sm lg:w-slide-lg"
-                />
-              )),
-            )}
-          </div>
-        </div>
+    <div class="border-line relative border-t pt-12 lg:pt-20">
+      <Container class="pointer-events-none absolute inset-x-0 top-0">
+        <GridMark class="left-gutter absolute top-0" />
       </Container>
+      <Container>
+        <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
+      </Container>
+      <div data-case-marquee>
+        <Container class="@container">
+          <div class="clip-left">
+            <div
+              data-track
+              class="flex w-max translate-x-(--x,0) cursor-grab touch-pan-y gap-12 select-none active:cursor-grabbing lg:gap-20"
+            >
+              {[false, true].map((copy) =>
+                cases.map(({ data }, index) => (
+                  <CaseCard
+                    data={data}
+                    index={index}
+                    copy={copy}
+                    class="w-slide sm:w-slide-sm lg:w-slide-lg"
+                  />
+                )),
+              )}
+            </div>
+          </div>
+        </Container>
+      </div>
     </div>
   </div>
 </div>
