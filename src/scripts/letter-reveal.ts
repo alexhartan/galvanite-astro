@@ -17,7 +17,14 @@ export function initReveal(element: HTMLElement) {
     const top = section.getBoundingClientRect().top;
     const start = height * 0.75;
     const range = start * (large.matches ? 0.55 : 1);
-    target = ease(Math.min(1, Math.max(0, (start - top) / range)));
+    target = Math.max(
+      target,
+      ease(Math.min(1, Math.max(0, (start - top) / range))),
+    );
+    if (target === 1) {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    }
   };
   const paint = () => element.style.setProperty('--p', position.toFixed(4));
   const step = (now: number) => {
