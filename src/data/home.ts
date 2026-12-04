@@ -29,8 +29,8 @@ export const mission = {
 };
 
 export const results = {
-  lead: 'Recent',
-  emphasis: 'Results',
+  lead: 'Recent Client',
+  emphasis: 'Wins',
   stats: [
     {
       value: '$120M+',
