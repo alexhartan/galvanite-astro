@@ -44,24 +44,50 @@ const { href, label, position, dark = false } = Astro.props;
   const nav = () =>
     document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
 
+  const shiftOf = (layer: HTMLElement | null) =>
+    layer ? parseFloat(layer.style.getPropertyValue('--shift')) || 0 : 0;
+  let placed: {
+    track: HTMLElement;
+    layer: HTMLElement | null;
+    stack: number;
+    start: number;
+    bottom: number;
+  }[] = [];
+  const place = () => {
+    for (const { track, layer, stack, start, bottom } of placed) {
+      const shifted = start + shiftOf(layer);
+      const top = Math.min(stack, shifted);
+      track.style.setProperty('--top', `${top}px`);
+      track.style.setProperty('--lead', `${shifted - top}px`);
+      track.style.setProperty('--height', `${bottom - top}px`);
+    }
+  };
+
   const measure = () => {
     const origin = main?.getBoundingClientRect().top ?? 0;
     const pitch =
       1.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
     let base = 0;
-    links.forEach(({ track, section, label }, index) => {
+    placed = links.map(({ track, section, label }, index) => {
       const box = section.getBoundingClientRect();
       const guide = section.querySelector('[data-guide]') ?? section;
-      const offset =
-        label.getBoundingClientRect().top - guide.getBoundingClientRect().top;
-      const start = label.getBoundingClientRect().top - origin;
+      const layer = label.closest<HTMLElement>('[data-parallax]');
+      const labelTop = label.getBoundingClientRect().top - shiftOf(layer);
+      const start = labelTop - origin;
       if (index === 0) base = start;
-      const top = Math.min(base + index * pitch, start);
-      track.style.setProperty('--offset', `${offset}px`);
-      track.style.setProperty('--top', `${top}px`);
-      track.style.setProperty('--lead', `${start - top}px`);
-      track.style.setProperty('--height', `${box.bottom - origin - top}px`);
+      track.style.setProperty(
+        '--offset',
+        `${labelTop - guide.getBoundingClientRect().top}px`,
+      );
+      return {
+        track,
+        layer,
+        stack: base + index * pitch,
+        start,
+        bottom: box.bottom - origin,
+      };
     });
+    place();
     highlight();
   };
 
@@ -91,6 +117,9 @@ const { href, label, position, dark = false } = Astro.props;
     const guide = section.querySelector('[data-guide]');
     if (guide) observer.observe(guide);
   }
-  onScrollFrame(highlight);
+  onScrollFrame(() => {
+    place();
+    highlight();
+  });
   document.fonts.ready.then(measure);
 </script>
