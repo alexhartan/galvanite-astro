@@ -20,12 +20,12 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
 <footer class="relative z-10 overflow-clip text-white">
   <SectionFrame inverted top={false} edge={false} />
   <div data-parallax="0.25" class="translate-y-(--shift)">
-    <Container class="flex items-center justify-between gap-6 pt-30 pb-3.5">
+    <Container class="flex items-center justify-between gap-6 pt-36 pb-6">
       <a
         href={import.meta.env.BASE_URL}
         class="inline-flex focus-ring focus-visible:outline-white"
       >
-        <LogoWordmark class="h-11 w-auto" />
+        <LogoWordmark class="h-10 w-auto" />
       </a>
       <div class="text-glacier -mr-2.5 flex gap-1">
         <a
@@ -48,11 +48,11 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
       <Container class="pointer-events-none absolute inset-0">
         <GridMark inverted class="absolute -top-px left-gutter" />
       </Container>
-      <Container class="@container py-20 lg:py-28">
-        <p class="text-headline lg:text-footer font-light text-balance text-white lg:w-1/2 lg:text-wrap">
+      <Container class="@container py-20">
+        <p class="text-headline lg:text-footer font-extralight text-balance text-white lg:w-1/2 lg:text-wrap">
           {statement}
         </p>
-        <div class="mt-10 flex">
+        <div class="mt-7 flex">
           <CtaButton href={cta.href} link="h-11 px-8">
             {cta.label}
           </CtaButton>
