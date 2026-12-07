@@ -80,8 +80,7 @@ export const closing = {
 };
 
 export const footer = {
-  statement:
-    'Galvanite helps fast-growing startups position themselves as market leaders through strategy, branding, and development.',
+  statement: 'It’s time to build a brand worthy of your product.',
   cta: { label: 'Book a Call', href: '#contact' },
   email: 'hello@galvanite.com',
   linkedin: 'https://www.linkedin.com/company/galvanite',
