@@ -114,6 +114,8 @@
   --text-contact-lg--letter-spacing: var(--tracking-display);
   --text-contact-xl: calc(var(--text-intent-xl) * 0.88);
   --text-contact-xl--letter-spacing: var(--tracking-display);
+  --text-footer: calc(49cqi / 9.65);
+  --text-footer--line-height: 0.95;
   --text-display: clamp(3.25rem, 6.77vw, 8.125rem);
   --text-display--line-height: var(--leading-display);
   --text-display--letter-spacing: var(--tracking-display);
