@@ -1,7 +1,7 @@
 export const sections = [
   { id: 'intro', label: 'Our Mission' },
   { id: 'work', label: 'Featured Work' },
-  { id: 'testimonials', label: 'Testimonials', dark: true },
+  { id: 'testimonials', label: 'Client Wins', dark: true },
   { id: 'engagements', label: 'Pricing', dark: true },
   { id: 'why', label: 'Why Galvanite' },
   { id: 'faq', label: 'FAQ', dark: true },
@@ -28,9 +28,8 @@ export const mission = {
   ],
 };
 
-export const results = {
-  lead: 'Recent Client',
-  emphasis: 'Wins',
+export const wins = {
+  heading: 'Notable Client Wins',
   stats: [
     {
       value: '$120M+',
@@ -51,8 +50,6 @@ export const results = {
 };
 
 export const pricing = { heading: 'Ways to work together' };
-
-export const testimonials = { heading: 'Testimonials' };
 
 export const why = {
   heading: 'Built with intent',

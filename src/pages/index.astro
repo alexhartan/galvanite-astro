@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClientWins from '../components/sections/ClientWins.astro';
 import ClosingCta from '../components/sections/ClosingCta.astro';
 import FeaturedWork from '../components/sections/FeaturedWork.astro';
 import Faq from '../components/sections/Faq.astro';
 import Hero from '../components/sections/Hero.astro';
 import Intro from '../components/sections/Intro.astro';
-import Results from '../components/sections/Results.astro';
 import Pricing from '../components/sections/Pricing.astro';
-import Testimonials from '../components/sections/Testimonials.astro';
 import SelfCheck from '../components/sections/SelfCheck.astro';
 import SceneTuner from '../components/ui/SceneTuner.astro';
 import SectionLink from '../components/ui/SectionLink.astro';
@@ -23,10 +22,9 @@ import {
   label,
   mission,
   pricing,
-  results,
   sections,
-  testimonials,
   why,
+  wins,
   type SectionId,
 } from '../data/home';
 
@@ -53,8 +51,7 @@ const link = (id: SectionId) => {
     <FeaturedWork label={label('work')} sceneStart />
   </Intro>
   <SectionLink {...link('testimonials')} />
-  <Testimonials label={label('testimonials')} {...testimonials} />
-  <Results {...results} />
+  <ClientWins label={label('testimonials')} {...wins} />
   <SectionLink {...link('engagements')} />
   <Pricing label={label('engagements')} {...pricing} />
   <SectionLink {...link('why')} />

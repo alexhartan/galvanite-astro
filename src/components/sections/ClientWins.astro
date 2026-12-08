@@ -9,13 +9,15 @@ import SectionFrame from '../ui/SectionFrame.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import GridMark from '../ui/GridMark.astro';
 import LogoMarquee from '../ui/LogoMarquee.astro';
+import StatGrid from '../ui/StatGrid.astro';
 
 interface Props {
   id?: string;
   label: string;
   heading: string;
+  stats: { value: string; label: string; href: string }[];
 }
-const { id = 'testimonials', label, heading } = Astro.props;
+const { id = 'testimonials', label, heading, stats } = Astro.props;
 const testimonials = (await getCollection('testimonials')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -29,11 +31,18 @@ const arrow =
   'group relative flex size-8 cursor-pointer items-center justify-center border border-line-dark text-sky before:absolute before:-inset-1.5 focus-visible:outline-white focus-ring';
 ---
 
-<Section id={id} tone="dark" class="pt-20 lg:pt-28">
+<Section
+  id={id}
+  tone="dark"
+  labelledby={`${id}-heading`}
+  class="pt-20 pb-24 lg:pt-28 lg:pb-28"
+>
   <SectionFrame inverted top={false} />
   <div data-testimonials>
     <Container class="flex items-end justify-between gap-6 pb-4">
-      <h2 class="text-headline font-light">{heading}</h2>
+      <h2 id={`${id}-heading`} class="text-headline font-light">
+        {heading}
+      </h2>
       <div class="relative z-10 -mb-4 flex shrink-0 translate-y-px">
         <button
           type="button"
@@ -117,11 +126,16 @@ const arrow =
             ))}
           </div>
         </div>
-        <div class="mt-12 pb-24 opacity-50 lg:mt-16 lg:pb-28">
-          <LogoMarquee class="mask-fade-x overflow-clip" large />
-        </div>
       </Container>
     </div>
+  </div>
+  <div id="results" class="mt-20 lg:mt-28">
+    <Container>
+      <StatGrid stats={stats} />
+      <div class="mt-12 opacity-50 lg:mt-16">
+        <LogoMarquee class="mask-fade-x overflow-clip" large />
+      </div>
+    </Container>
   </div>
 </Section>
 
