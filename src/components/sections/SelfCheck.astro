@@ -10,10 +10,9 @@ import SectionFrame from '../ui/SectionFrame.astro';
 interface Props {
   id?: string;
   heading: string;
-  description: string;
   action?: string;
 }
-const { id = 'fit', heading, description, action = '#contact' } = Astro.props;
+const { id = 'fit', heading, action = '#contact' } = Astro.props;
 const checks = (await getCollection('checks')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -27,14 +26,9 @@ const checks = (await getCollection('checks')).sort(
   >
     <Container class="pt-20 pb-30 lg:pt-28 lg:pb-42">
       <div class="mx-auto w-full lg:w-2/3 xl:w-1/2">
-        <div>
-          <h2 id={`${id}-heading`} class="text-assess text-ocean font-normal">
-            {heading}
-          </h2>
-          <p class="text-graphite/80 mt-3 text-base text-balance">
-            {description}
-          </p>
-        </div>
+        <h2 id={`${id}-heading`} class="text-assess text-ocean font-normal">
+          {heading}
+        </h2>
         <form action={action} novalidate data-assess class="mt-8">
           <fieldset aria-describedby={`${id}-issues-error`}>
             <legend class="sr-only">Select the issues that ring true</legend>
@@ -45,7 +39,7 @@ const checks = (await getCollection('checks')).sort(
                     <Checkbox name="issues" value={key} />
                     <span
                       data-statement
-                      class="text-ocean text-base leading-tight font-medium text-balance italic"
+                      class="text-graphite/80 group-hover:text-graphite group-has-checked:text-ocean motion-ui text-sm leading-snug font-medium text-balance transition-colors"
                     >
                       {data.statement}
                     </span>

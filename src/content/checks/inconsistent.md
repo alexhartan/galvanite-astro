@@ -1,4 +1,4 @@
 ---
 order: 5
-statement: "Our teams describe the product in different ways."
+statement: "Our teams describe the product in too many ways."
 ---

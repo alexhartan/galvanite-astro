@@ -62,9 +62,7 @@ export const why = {
 };
 
 export const check = {
-  heading: 'Assess your brand & website',
-  description:
-    'Select everything that rings true, and enter your company’s website to get started.',
+  heading: 'Let’s find the gap',
 };
 
 export const faq = { heading: 'Common Questions' };
