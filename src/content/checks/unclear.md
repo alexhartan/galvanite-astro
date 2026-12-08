@@ -1,4 +1,4 @@
 ---
 order: 4
-statement: "People visit our site but don’t get what we do."
+statement: "People who visit our site don’t really get what we do."
 ---

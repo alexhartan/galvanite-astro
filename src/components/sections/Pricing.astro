@@ -56,11 +56,7 @@ const tiers = {
         {label}
       </Eyebrow>
       <div class="pt-28 lg:pt-40">
-        <SplitHeading
-          as="h3"
-          lead={heading}
-          class="text-section text-center"
-        />
+        <SplitHeading as="h3" lead={heading} class="text-section text-center" />
         <div class="lg:grid-rows-offer mt-14 grid gap-6 lg:grid-cols-3 lg:gap-0">
           {engagements.map(({ data }, index) => {
             const tier = tiers[data.tier];
@@ -109,14 +105,12 @@ const tiers = {
                   {guide}
                 </div>
                 <div class="relative px-8">
-                  <ul class="space-y-1.5 py-6" role="list">
+                  <ul
+                    class="pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 motion-ui space-y-1.5 py-6 transition-opacity"
+                    role="list"
+                  >
                     {data.features.map((feature) => (
-                      <li
-                        class:list={[
-                          'pointer-fine:opacity-70 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 flex gap-2 text-sm transition-opacity motion-ui',
-                          tier.item,
-                        ]}
-                      >
+                      <li class:list={['flex gap-2 text-sm', tier.item]}>
                         <span
                           aria-hidden="true"
                           class="flex h-lh shrink-0 items-center"

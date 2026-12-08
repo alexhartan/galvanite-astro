@@ -1,5 +1,5 @@
 ---
-order: 11
+order: 6
 question: 'Why not do this in-house with our team and AI?'
 ---
 
