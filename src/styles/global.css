@@ -591,7 +591,7 @@
 
 @utility prose-links {
   & a {
-    color: var(--color-sky);
+    color: var(--color-azure-deep);
     text-decoration: underline;
     text-underline-offset: calc(var(--spacing) * 1);
   }
