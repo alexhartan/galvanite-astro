@@ -1,4 +1,6 @@
 ---
+import ColumnLines from './ColumnLines.astro';
+
 interface Props {
   stats: { value: string; label: string; href: string }[];
   linkLabel?: string;
@@ -8,13 +10,21 @@ const motion = 'transition motion-slow';
 ---
 
 <div data-results class="relative">
+  <ColumnLines
+    class="sm:grid-cols-3"
+    columns={['hidden sm:block', 'hidden sm:block', '']}
+    inverted
+    edge="hidden"
+    line="z-10"
+    mark="z-20"
+  />
   <ul role="list" class="grid sm:grid-cols-3">
     {stats.map(({ value, label, href }, index) => (
       <li class="relative" style={`--delay: ${index * 150}ms`}>
         <a
           href={href}
           class:list={[
-            'peer group isolate before:from-space-950/50 before:to-space-950/0 before:absolute before:inset-0 before:-z-10 before:bg-linear-to-b before:opacity-0 before:transition-opacity before:duration-500 before:ease-out-soft hover:before:opacity-100 focus-visible:before:opacity-100 motion-reduce:before:transition-none focus-visible:outline-white relative flex h-full flex-col overflow-clip px-8 pt-11 pb-15 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-14 lg:pt-16 lg:pb-21',
+            'peer group isolate before:from-space-950/50 before:to-space-950/0 before:absolute before:inset-0 before:-z-10 before:bg-linear-to-b before:opacity-0 before:transition-opacity before:duration-500 before:ease-out-soft hover:before:opacity-100 focus-visible:before:opacity-100 motion-reduce:before:transition-none focus-visible:outline-white relative flex h-full flex-col overflow-clip px-8 pt-11 pb-15 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-14 lg:pt-16 xl:px-25 lg:pb-21',
             motion,
           ]}
         >
@@ -47,7 +57,7 @@ const motion = 'transition motion-slow';
           </span>
           <span
             class:list={[
-              'text-frost hover:text-white absolute bottom-3 left-8 lg:left-14 text-link-sm font-normal pointer-fine:translate-y-4 pointer-fine:opacity-0 pointer-fine:group-hover:translate-y-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:translate-y-0 pointer-fine:group-focus-visible:opacity-100',
+              'text-frost hover:text-white absolute bottom-3 left-8 lg:left-14 xl:left-25 text-link-sm font-normal pointer-fine:translate-y-4 pointer-fine:opacity-0 pointer-fine:group-hover:translate-y-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:translate-y-0 pointer-fine:group-focus-visible:opacity-100',
               motion,
             ]}
           >
@@ -56,7 +66,7 @@ const motion = 'transition motion-slow';
           <span
             aria-hidden="true"
             class:list={[
-              'bg-signal absolute right-0 bottom-0 left-8 h-0.75 pointer-fine:translate-y-2 pointer-fine:group-hover:translate-y-0 pointer-fine:group-focus-visible:translate-y-0 lg:left-14',
+              'bg-signal absolute right-0 bottom-0 left-8 h-0.75 pointer-fine:translate-y-2 pointer-fine:group-hover:translate-y-0 pointer-fine:group-focus-visible:translate-y-0 lg:left-14 xl:left-25',
               motion,
             ]}
           ></span>

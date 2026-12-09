@@ -38,38 +38,23 @@ const arrow =
   class="pt-35 pb-24 lg:pt-49 lg:pb-28"
 >
   <SectionFrame inverted top={false} />
-  <div data-testimonials>
-    <Container class="flex items-end justify-between gap-6 pb-4">
-      <h2 id={`${id}-heading`} class="text-headline font-light">
-        {heading}
-      </h2>
-      <div class="relative z-10 -mb-4 flex shrink-0 translate-y-px">
-        <button
-          type="button"
-          data-prev
-          aria-label="Previous testimonial"
-          class={arrow}
-        >
-          <ArrowIcon class:list={[icon, 'rotate-180']} />
-        </button>
-        <button
-          type="button"
-          data-next
-          aria-label="Next testimonial"
-          class:list={[arrow, '-ml-px']}
-        >
-          <ArrowIcon class={icon} />
-        </button>
-      </div>
+  <Container class="pb-4">
+    <h2 id={`${id}-heading`} class="text-headline font-light">
+      {heading}
+    </h2>
+  </Container>
+  <div data-guide class="relative border-t border-line-dark">
+    <Container class="pointer-events-none absolute inset-0">
+      <GridMark inverted class="absolute top-0 left-gutter" />
     </Container>
-    <div data-guide class="relative border-t border-line-dark">
-      <Container class="pointer-events-none absolute inset-0">
-        <GridMark inverted class="absolute top-0 left-gutter" />
-      </Container>
-      <Container class="@container">
-        <Eyebrow id={`${id}-label`} inverted>
-          {label}
-        </Eyebrow>
+    <Container class="@container">
+      <Eyebrow id={`${id}-label`} inverted>
+        {label}
+      </Eyebrow>
+      <div id="results">
+        <StatGrid stats={stats} />
+      </div>
+      <div data-testimonials>
         <div
           role="region"
           aria-roledescription="carousel"
@@ -126,13 +111,26 @@ const arrow =
             ))}
           </div>
         </div>
-      </Container>
-    </div>
-  </div>
-  <div id="results" class="mt-10 lg:mt-14">
-    <Container>
-      <StatGrid stats={stats} />
-      <div class="mt-12 opacity-50 lg:mt-16">
+        <div class="mt-10 flex">
+          <button
+            type="button"
+            data-prev
+            aria-label="Previous testimonial"
+            class={arrow}
+          >
+            <ArrowIcon class:list={[icon, 'rotate-180']} />
+          </button>
+          <button
+            type="button"
+            data-next
+            aria-label="Next testimonial"
+            class:list={[arrow, '-ml-px']}
+          >
+            <ArrowIcon class={icon} />
+          </button>
+        </div>
+      </div>
+      <div class="mt-16 opacity-40 lg:mt-24">
         <LogoMarquee class="mask-fade-x overflow-clip" large />
       </div>
     </Container>
