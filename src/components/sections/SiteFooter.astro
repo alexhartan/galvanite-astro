@@ -21,7 +21,7 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
 
 <footer id="contact" class="relative z-10 overflow-clip text-white">
   <SectionFrame inverted top={false} edge={false} />
-  <Container class="pt-36 pb-6">
+  <Container class="pt-30 pb-3">
     <a
       href={import.meta.env.BASE_URL}
       class="inline-flex focus-ring focus-visible:outline-white"
@@ -30,7 +30,7 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
     </a>
   </Container>
   <div class="border-line-dark relative border-t">
-    <GridGallery slant class="right-gutter left-3/5 max-xl:hidden" />
+    <GridGallery slant class="-right-44 left-3/5 max-xl:hidden" />
     <Container class="pointer-events-none absolute inset-0">
       <GridMark inverted class="absolute -top-px left-gutter" />
     </Container>
@@ -45,7 +45,7 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
         </CtaButton>
       </div>
     </Container>
-    <Container class="pt-4 pb-32">
+    <Container class="pb-20">
       <p class="text-glacier text-sm font-extralight">{copyright}</p>
       <div class="text-glacier -ml-1.5 mt-2 flex gap-1">
         <a
