@@ -4,8 +4,8 @@
     "at": 0.5,
     "pose": {
       "sunrise": 0.2,
-      "x": -0.17,
-      "y": -0.04,
+      "x": -0.2,
+      "y": 0.04,
       "rotation": 71,
       "zoom": 0.83
     },
@@ -58,11 +58,47 @@
     "section": "why",
     "at": 0.3477480136767274,
     "pose": {
-      "sunrise": 0.2,
+      "sunrise": 0.3,
       "x": -1.17,
       "y": 0.45,
       "rotation": 152,
       "zoom": 1
+    },
+    "stars": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "zoom": 1
+    },
+    "opacity": 100
+  },
+  {
+    "section": "page",
+    "at": 8.634044173648133,
+    "pose": {
+      "sunrise": 0.25,
+      "x": -0.48,
+      "y": 0.52,
+      "rotation": 169,
+      "zoom": 1
+    },
+    "stars": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "zoom": 1
+    },
+    "opacity": 100
+  },
+  {
+    "section": "faq",
+    "at": 0.35044798347385364,
+    "pose": {
+      "sunrise": 0,
+      "x": -1.19,
+      "y": 0.23,
+      "rotation": 180,
+      "zoom": 0.75
     },
     "stars": {
       "x": 0,
