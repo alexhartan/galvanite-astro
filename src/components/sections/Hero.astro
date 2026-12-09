@@ -9,6 +9,7 @@ interface Props {
   lead: string;
   emphasis: string;
   description: string;
+  secondary?: { label: string; href: string };
   logos?: boolean;
   steps?: boolean;
 }
@@ -17,6 +18,7 @@ const {
   lead,
   emphasis,
   description,
+  secondary,
   logos = true,
   steps = false,
 } = Astro.props;
@@ -51,14 +53,25 @@ const {
           lead={lead}
           emphasis={emphasis}
           emphasisClass="font-semibold"
-          class="max-w-headline text-display lg:text-display-half 4xl:text-display-hero relative font-extralight text-white"
+          class="max-w-headline text-display lg:text-display-mission relative font-extralight text-white"
         />
         <p class="max-w-lead text-lead lg:max-w-lead-hero lg:text-lead-hero 4xl:text-lead-hero-xl text-frost mt-6 font-light lg:mt-4.5">
           {description}
         </p>
-        <CtaButton href="#contact" class="relative mt-8 w-full max-w-80">
-          Book a Call
-        </CtaButton>
+        <div class="relative mt-8 flex flex-wrap gap-4">
+          <CtaButton href="#contact" link="h-12 px-8">
+            Book a Call
+          </CtaButton>
+          {secondary && (
+            <CtaButton
+              href={secondary.href}
+              variant="secondary"
+              link="h-12 px-8"
+            >
+              {secondary.label}
+            </CtaButton>
+          )}
+        </div>
       </Container>
       <div class="relative overflow-x-clip">
         <Container class="pointer-events-none absolute inset-0">

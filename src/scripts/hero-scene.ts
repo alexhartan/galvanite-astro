@@ -15,7 +15,7 @@ const FAST_FRAMES = 30;
 const ENTRY_MS = 2000;
 const ENTRY_FADE_MS = 1500;
 const ENTRY = {
-  pose: { sunrise: 0.1, x: -0.3, y: -0.14, rotation: 71, zoom: 0.83 },
+  pose: { sunrise: 0.1, x: -0.2, y: -0.07, rotation: 71, zoom: 0.83 },
   stars: { x: 0, y: 0, rotation: 0, zoom: 1 },
   opacity: 0,
 };

@@ -18,6 +18,7 @@ export const hero = {
   emphasis: 'feel inevitable',
   description:
     'A lean creative studio helping Seed to Series A startups make their product clear, compelling and easy to choose.',
+  secondary: { label: 'See Our Work', href: '#work' },
 };
 
 export const mission = {
