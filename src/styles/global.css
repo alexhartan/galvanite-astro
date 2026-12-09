@@ -22,6 +22,8 @@
   --color-graphite: #1f2937;
   --color-field-hint: #99c1e7;
   --color-field-text: #47688f;
+  --color-issue: #c75d63;
+  --color-issue-tint: #fff7f8;
 
   --color-line: color-mix(in oklab, var(--color-ink) 10%, transparent);
   --color-line-solid: color-mix(in srgb, var(--color-ink) 10%, white);
@@ -998,6 +1000,21 @@
   container-type: inline-size;
   border-radius: calc(10 / 448 * 100%) / calc(10 / 296 * 100%);
   overflow: clip;
+}
+
+@utility laptop-issues {
+  top: calc(165 / 370 * 100%);
+  right: calc(31 / 601 * 100%);
+  font-size: max(0.75rem, 2.33cqw);
+  padding: 0.8em 1.1em;
+  gap: 0.55em;
+  & li {
+    gap: 0.6em;
+  }
+  & svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
 }
 
 @utility laptop-field {

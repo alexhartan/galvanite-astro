@@ -52,6 +52,7 @@ const checks = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/checks' }),
   schema: z.object({
     order: z.number(),
+    tag: z.string(),
     statement: z.string(),
   }),
 });

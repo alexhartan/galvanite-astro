@@ -5,9 +5,21 @@ const WIDTH = 1280;
 export function initSitePreview(form: HTMLFormElement) {
   const url = form.querySelector<HTMLInputElement>('[name="website"]');
   const screen = form.querySelector<HTMLElement>('[data-screen]');
+  const laptop = form.querySelector<HTMLElement>('[data-laptop]');
+  const boxes = [...form.querySelectorAll<HTMLInputElement>('[name="issues"]')];
   const shot = form.querySelector<HTMLImageElement>('[data-shot]');
   const message = form.querySelector<HTMLElement>('[data-url-message]');
-  if (!url || !screen || !shot || !message) return;
+  if (!url || !screen || !laptop || !shot || !message) return;
+  const sync = () => {
+    for (const box of boxes) {
+      const item = form.querySelector<HTMLElement>(
+        `[data-issue="${box.value}"]`,
+      );
+      if (item) item.hidden = !box.checked;
+    }
+  };
+  boxes.forEach((box) => box.addEventListener('change', sync));
+  sync();
   let tries = 0;
   let timer = 0;
   let target = '';
@@ -21,7 +33,7 @@ export function initSitePreview(form: HTMLFormElement) {
   shot.addEventListener('load', () => {
     if (shot.naturalWidth >= WIDTH) {
       screen.removeAttribute('aria-busy');
-      screen.dataset.loaded = '';
+      laptop.dataset.loaded = '';
       return;
     }
     if (tries++ < 10) timer = window.setTimeout(load, 3000);
