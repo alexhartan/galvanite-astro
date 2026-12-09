@@ -1,0 +1,65 @@
+---
+interface Props {
+  parts: { text: string; strong?: boolean }[];
+  class?: string;
+}
+const { parts, class: className } = Astro.props;
+const fullText = parts.map(({ text }) => text).join('');
+let letterIndex = 0;
+type Run = { strong?: boolean; letters: { char: string; index: number }[] };
+const words: ({ space: string } | { runs: Run[] })[] = [];
+let word: { runs: Run[] } | null = null;
+for (const { text, strong } of parts) {
+  for (const part of text.split(/(\s+)/).filter(Boolean)) {
+    if (/^\s+$/.test(part)) {
+      words.push({ space: part });
+      word = null;
+      continue;
+    }
+    const run = {
+      strong,
+      letters: [...part].map((char) => ({ char, index: letterIndex++ })),
+    };
+    if (word) word.runs.push(run);
+    else {
+      word = { runs: [run] };
+      words.push(word);
+    }
+  }
+}
+const reveal = letterIndex + 6;
+---
+
+<p data-reveal class={className} style={`--n: ${reveal}`}>
+  <span class="sr-only">{fullText}</span>
+  {words.map((item) =>
+    'space' in item ? (
+      item.space
+    ) : (
+      <span class="inline-block whitespace-nowrap" aria-hidden="true">
+        {item.runs.map(({ strong, letters }) => {
+          const Tag = strong ? 'strong' : 'span';
+          return (
+            <Tag class:list={[strong && 'font-medium']}>
+              {letters.map(({ char, index }) => (
+                <span class="reveal-letter" style={`--i: ${index}`}>
+                  {char}
+                </span>
+              ))}
+            </Tag>
+          );
+        })}
+      </span>
+    ),
+  )}
+</p>
+
+<script>
+  import { initReveal } from '../../scripts/letter-reveal';
+
+  for (const element of document.querySelectorAll<HTMLElement>(
+    '[data-reveal]',
+  )) {
+    initReveal(element);
+  }
+</script>

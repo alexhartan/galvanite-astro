@@ -75,7 +75,11 @@ export const closing = {
 };
 
 export const footer = {
-  statement: 'It’s time to build a brand worthy of your product.',
+  statement: [
+    { text: 'It’s time to build a brand ' },
+    { text: 'worthy of your product', strong: true },
+    { text: '.' },
+  ],
   cta: { label: 'Book a Call', href: '#contact' },
   email: 'hello@galvanite.com',
   linkedin: 'https://www.linkedin.com/company/galvanite',

@@ -5,10 +5,11 @@ import GridMark from '../ui/GridMark.astro';
 import LinkedInIcon from '../ui/LinkedInIcon.astro';
 import LogoWordmark from '../ui/LogoWordmark.astro';
 import MailIcon from '../ui/MailIcon.astro';
+import RevealText from '../ui/RevealText.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
 interface Props {
-  statement: string;
+  statement: { text: string; strong?: boolean }[];
   cta: { label: string; href: string };
   email: string;
   linkedin: string;
@@ -49,9 +50,10 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
         <GridMark inverted class="absolute -top-px left-gutter" />
       </Container>
       <Container class="@container py-20">
-        <p class="text-headline lg:text-footer font-extralight text-balance text-white lg:w-1/2 lg:text-wrap">
-          {statement}
-        </p>
+        <RevealText
+          parts={statement}
+          class="text-headline lg:text-footer font-extralight text-balance text-white lg:w-1/2 lg:text-wrap"
+        />
         <div class="mt-7 flex">
           <CtaButton href={cta.href} link="h-11 px-8">
             {cta.label}
