@@ -12,6 +12,12 @@ const SCALE_STEP = 0.7;
 const MIN_SCALE = 0.3;
 const START_SCALE = 0.5;
 const FAST_FRAMES = 30;
+const ENTRY_MS = 1000;
+const ENTRY = {
+  pose: { sunrise: 0.1, x: -0.3, y: -0.14, rotation: 71, zoom: 0.83 },
+  stars: { x: 0, y: 0, rotation: 0, zoom: 1 },
+  opacity: 0,
+};
 
 export interface CameraPose {
   x: number;
@@ -136,6 +142,24 @@ export function poseAt(list: SceneStep[], scroll: number) {
       y: lerp(a.step.stars.y, b.step.stars.y, t),
       rotation: lerp(a.step.stars.rotation, b.step.stars.rotation, t),
       zoom: lerp(a.step.stars.zoom ?? 1, b.step.stars.zoom ?? 1, t),
+    },
+  };
+}
+
+type Shot = { pose: CameraPose; stars: Stars; opacity?: number };
+
+function blend(a: Shot, b: Shot, t: number): Shot {
+  const pose = {} as CameraPose;
+  for (const key of Object.keys(a.pose) as (keyof CameraPose)[])
+    pose[key] = lerp(a.pose[key], b.pose[key], t);
+  return {
+    pose,
+    opacity: lerp(a.opacity ?? 100, b.opacity ?? 100, t),
+    stars: {
+      x: lerp(a.stars.x, b.stars.x, t),
+      y: lerp(a.stars.y, b.stars.y, t),
+      rotation: lerp(a.stars.rotation, b.stars.rotation, t),
+      zoom: lerp(a.stars.zoom ?? 1, b.stars.zoom ?? 1, t),
     },
   };
 }
@@ -294,6 +318,8 @@ export function initHeroScene(
   let slowFrames = 0;
   let fastFrames = 0;
   let throttled = false;
+  let entry = window.scrollY === 0 && !reducedMotion.matches ? -1 : 0;
+  let entering = false;
 
   const hero = canvas.closest<HTMLElement>('[data-hero]');
   const layer = canvas.closest<HTMLElement>('[data-scene-layer]');
@@ -385,20 +411,25 @@ export function initHeroScene(
       const t = easings[path.easing](progress);
       const mix = (key: keyof CameraPose) =>
         path.start[key] + (path.end[key] - path.start[key]) * t;
+      if (entry < 0) entry = now;
+      const k = entry > 0 ? clamp01((now - entry) / ENTRY_MS) : 1;
+      entering = k < 1;
+      const base = steps?.length
+        ? poseAt(steps, scroll)
+        : {
+            pose: {
+              x: mix('x'),
+              y: mix('y'),
+              rotation: mix('rotation'),
+              zoom: mix('zoom'),
+              sunrise: mix('sunrise'),
+            },
+            stars: path.stars,
+          };
       const shot =
-        preview ??
-        (steps?.length
-          ? poseAt(steps, scroll)
-          : {
-              pose: {
-                x: mix('x'),
-                y: mix('y'),
-                rotation: mix('rotation'),
-                zoom: mix('zoom'),
-                sunrise: mix('sunrise'),
-              },
-              stars: path.stars,
-            });
+        entering && !preview
+          ? blend(ENTRY, base, easings['ease-out'](k))
+          : base;
       const alpha = clamp01(
         ((shot as { opacity?: number }).opacity ?? 100) / 100,
       );
@@ -423,7 +454,11 @@ export function initHeroScene(
     const settled =
       Math.abs(target - progress) < 0.0002 &&
       Math.abs(scrollTarget - scroll) < 0.5;
-    if (visible && !document.hidden && !(settled && (still || !renderer))) {
+    if (
+      visible &&
+      !document.hidden &&
+      (entering || !(settled && (still || !renderer)))
+    ) {
       schedule();
     } else {
       last = 0;
