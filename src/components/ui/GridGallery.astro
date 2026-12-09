@@ -13,8 +13,9 @@ import scroll63 from '../../assets/cta/scroll6-3.png';
 
 interface Props {
   class?: string;
+  slant?: boolean;
 }
-const { class: className } = Astro.props;
+const { class: className, slant = false } = Astro.props;
 const columns: { motion: string; duration: number; tiles: ImageMetadata[] }[] =
   [
     {
@@ -37,35 +38,44 @@ const columns: { motion: string; duration: number; tiles: ImageMetadata[] }[] =
 
 <div
   aria-hidden="true"
-  class:list={['gallery-hover mask-fade-y absolute inset-y-0', className]}
+  class:list={[
+    'gallery-hover mask-fade-y absolute inset-y-0',
+    slant && 'gallery-slant',
+    className,
+  ]}
 >
-  <div class="flex h-full gap-5">
-    {columns.map(({ motion, duration, tiles }) => (
-      <div class="flex-1">
-        <div
-          data-gallery-track
-          class:list={['flex flex-col', motion]}
-          style={`--duration: ${duration}s`}
-        >
-          {[...tiles, ...tiles, ...tiles, ...tiles].map((tile) => (
-            <div data-tile class="relative mb-5 aspect-square w-full shrink-0">
-              <div data-tile-window class="absolute -inset-5">
-                <Image
-                  src={tile}
-                  alt=""
-                  format="webp"
-                  widths={[240, 360, 480, 640]}
-                  sizes="(min-width: 1280px) 14vw, 1px"
-                  quality={72}
-                  draggable="false"
-                  class="size-full object-cover"
-                />
+  <div class:list={[slant ? 'gallery-slant-clip' : 'contents']}>
+    <div class:list={['flex gap-5', slant ? 'gallery-slant-track' : 'h-full']}>
+      {columns.map(({ motion, duration, tiles }) => (
+        <div class="flex-1">
+          <div
+            data-gallery-track
+            class:list={['flex flex-col', motion]}
+            style={`--duration: ${duration}s`}
+          >
+            {[...tiles, ...tiles, ...tiles, ...tiles].map((tile) => (
+              <div
+                data-tile
+                class="relative mb-5 aspect-square w-full shrink-0"
+              >
+                <div data-tile-window class="absolute -inset-5">
+                  <Image
+                    src={tile}
+                    alt=""
+                    format="webp"
+                    widths={[240, 360, 480, 640]}
+                    sizes="(min-width: 1280px) 14vw, 1px"
+                    quality={72}
+                    draggable="false"
+                    class="size-full object-cover"
+                  />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 </div>
 

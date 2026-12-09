@@ -8,80 +8,78 @@ const { id, issues, class: className } = Astro.props;
 ---
 
 <div data-laptop class:list={['group/laptop relative @container', className]}>
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 601 370"
-    fill="none"
-    stroke-width="2"
-    class="text-sky block w-full stroke-current"
-  >
-    <path
-      d="M61 327V17A16 16 0 0 1 77 1h446a16 16 0 0 1 16 16v310"
-      class="fill-white"
-    />
-    <rect x="76" y="17" width="448" height="296" rx="10" class="fill-white" />
-    <path
-      d="M76 49V27a10 10 0 0 1 10-10h428a10 10 0 0 1 10 10v22Z"
-      class="fill-ocean-50"
-    />
-    <g class="fill-current stroke-none opacity-60">
-      <circle cx="97" cy="33" r="4.5" />
-      <circle cx="115" cy="33" r="4.5" />
-      <circle cx="132" cy="33" r="4.5" />
-    </g>
-    <path d="M61 327h478l61 18H1Z" class="fill-ocean-50" />
-    <path
-      d="M1 345h599v12a12 12 0 0 1-12 12H13a12 12 0 0 1-12-12Z"
-      class="fill-white"
-    />
-    <path d="M263 345v3a4 4 0 0 0 4 4h78a4 4 0 0 0 4-4v-3" />
-  </svg>
-  <div
-    data-screen
-    class="laptop-screen flex flex-col items-center justify-center"
-  >
-    <div class="laptop-field border-field-hint focus-within:border-sky motion-ui flex items-stretch border-2 bg-white transition-colors">
-      <label for={id} class="sr-only">
-        Company website
-      </label>
-      <input
-        id={id}
-        type="text"
-        name="website"
-        required
-        placeholder="yourwebsite.com"
-        autocomplete="url"
-        inputmode="url"
-        aria-describedby={`${id}-error`}
-        class="peer text-field-text placeholder:text-field-hint min-w-0 flex-1 bg-transparent font-normal outline-none"
-      />
-      <button
-        type="submit"
-        class="laptop-go bg-field-hint focus-visible:outline-ocean motion-ui focus-ring peer-placeholder-shown:invisible peer-placeholder-shown:opacity-0 cursor-pointer font-semibold text-white caps transition hover:bg-sky"
-      >
-        Go
-      </button>
-    </div>
-    <p
-      id={`${id}-error`}
-      data-url-message
-      hidden
-      class="text-alert mt-2 text-sm"
-    >
-      Please enter a valid website URL
-    </p>
-    <img
-      data-shot
-      alt=""
-      width="1280"
-      height="845"
-      decoding="async"
-      class="motion-ui pointer-events-none absolute inset-0 size-full bg-white object-cover object-top opacity-0 transition-opacity duration-700 group-data-loaded/laptop:opacity-100"
-    />
-    <div
+  <div class="laptop-fade relative">
+    <svg
       aria-hidden="true"
-      class="motion-ui pointer-events-none absolute inset-0 bg-linear-to-r from-white/0 to-white opacity-0 transition-opacity duration-500 group-has-checked/assess:group-data-loaded/laptop:opacity-100"
-    ></div>
+      viewBox="0 0 601 370"
+      fill="none"
+      stroke-width="2"
+      class="text-sky block w-full stroke-current"
+    >
+      <path
+        d="M61 327V17A16 16 0 0 1 77 1h446a16 16 0 0 1 16 16v310"
+        class="fill-white"
+      />
+      <rect x="76" y="17" width="448" height="296" rx="10" class="fill-white" />
+      <path
+        d="M76 49V27a10 10 0 0 1 10-10h428a10 10 0 0 1 10 10v22Z"
+        class="fill-ocean-50"
+      />
+      <g class="fill-current stroke-none opacity-60">
+        <circle cx="97" cy="33" r="4.5" />
+        <circle cx="115" cy="33" r="4.5" />
+        <circle cx="132" cy="33" r="4.5" />
+      </g>
+      <path d="M61 327h478l61 18H1Z" class="fill-ocean-50" />
+      <path
+        d="M1 345h599v12a12 12 0 0 1-12 12H13a12 12 0 0 1-12-12Z"
+        class="fill-white"
+      />
+      <path d="M263 345v3a4 4 0 0 0 4 4h78a4 4 0 0 0 4-4v-3" />
+    </svg>
+    <div
+      data-screen
+      class="laptop-screen flex flex-col items-center justify-center"
+    >
+      <div class="laptop-field border-field-hint focus-within:border-sky motion-ui flex items-stretch border-2 bg-white transition-colors">
+        <label for={id} class="sr-only">
+          Company website
+        </label>
+        <input
+          id={id}
+          type="text"
+          name="website"
+          required
+          placeholder="yourwebsite.com"
+          autocomplete="url"
+          inputmode="url"
+          aria-describedby={`${id}-error`}
+          class="peer text-field-text placeholder:text-field-hint min-w-0 flex-1 bg-transparent font-normal outline-none"
+        />
+        <button
+          type="submit"
+          class="laptop-go bg-field-hint focus-visible:outline-ocean motion-ui focus-ring peer-placeholder-shown:invisible peer-placeholder-shown:opacity-0 cursor-pointer font-semibold text-white caps transition hover:bg-sky"
+        >
+          Go
+        </button>
+      </div>
+      <p
+        id={`${id}-error`}
+        data-url-message
+        hidden
+        class="text-alert mt-2 text-sm"
+      >
+        Please enter a valid website URL
+      </p>
+      <img
+        data-shot
+        alt=""
+        width="1280"
+        height="845"
+        decoding="async"
+        class="motion-ui pointer-events-none absolute inset-0 size-full bg-white object-cover object-top opacity-0 transition-opacity duration-700 group-data-loaded/laptop:opacity-100"
+      />
+    </div>
   </div>
   <ul
     role="list"

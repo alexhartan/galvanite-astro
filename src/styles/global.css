@@ -956,6 +956,31 @@
   animation-duration: var(--duration, 90s);
 }
 
+@utility gallery-slant {
+  container-type: size;
+}
+
+@utility gallery-slant-clip {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    calc(tan(15deg) * 100cqh) 0,
+    100% 0,
+    calc(100% - tan(15deg) * 100cqh) 100%,
+    0 100%
+  );
+}
+
+@utility gallery-slant-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc((100cqw - tan(15deg) * 100cqh) * cos(15deg));
+  height: 160cqh;
+  translate: -50% -50%;
+  rotate: 15deg;
+}
+
 @utility gallery-hover {
   & [data-tile] {
     opacity: 0.7;
@@ -1000,6 +1025,20 @@
   container-type: inline-size;
   border-radius: calc(10 / 448 * 100%) / calc(10 / 296 * 100%);
   overflow: clip;
+}
+
+@property --laptop-fade {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@utility laptop-fade {
+  mask-image: linear-gradient(to right, black, rgb(0 0 0 / var(--laptop-fade)));
+  transition: --laptop-fade 500ms var(--ease-out-soft);
+  [data-site-preview]:has(:checked) [data-laptop][data-loaded] & {
+    --laptop-fade: 0;
+  }
 }
 
 @utility laptop-issues {
