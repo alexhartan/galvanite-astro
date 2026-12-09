@@ -20,6 +20,8 @@
   --color-signal: #ffd23f;
   --color-alert: #d6455e;
   --color-graphite: #1f2937;
+  --color-field-hint: #99c1e7;
+  --color-field-text: #47688f;
 
   --color-line: color-mix(in oklab, var(--color-ink) 10%, transparent);
   --color-line-solid: color-mix(in srgb, var(--color-ink) 10%, white);
@@ -979,4 +981,35 @@
       transition: none;
     }
   }
+}
+
+@utility laptop-pull {
+  @variant lg {
+    margin-top: calc(-49 / 601 * 100%);
+  }
+}
+
+@utility laptop-screen {
+  position: absolute;
+  left: calc(76 / 601 * 100%);
+  top: calc(17 / 370 * 100%);
+  width: calc(448 / 601 * 100%);
+  height: calc(296 / 370 * 100%);
+  container-type: inline-size;
+  border-radius: calc(10 / 448 * 100%) / calc(10 / 296 * 100%);
+  overflow: clip;
+}
+
+@utility laptop-field {
+  width: 77.5cqw;
+  height: max(2.5rem, 11.2cqw);
+  padding: 1.1cqw 1.1cqw 1.1cqw 2.4cqw;
+  border-radius: 1.8cqw;
+  font-size: max(1rem, 5.4cqw);
+}
+
+@utility laptop-go {
+  width: max(2.75rem, 12.5cqw);
+  border-radius: 1.3cqw;
+  font-size: max(0.75rem, 3.8cqw);
 }
