@@ -62,7 +62,8 @@ export const why = {
 };
 
 export const check = {
-  heading: 'Let’s find the gap',
+  eyebrow: 'Brand self-assessment',
+  heading: 'Let’s see where the gap is',
 };
 
 export const faq = { heading: 'Common Questions' };

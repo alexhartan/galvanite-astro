@@ -31,6 +31,7 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
       </a>
     </Container>
     <div class="border-line-dark relative border-t">
+      <GridGallery class="right-gutter left-7/10 max-xl:hidden" />
       <Container class="pointer-events-none absolute inset-0">
         <GridMark inverted class="absolute -top-px left-gutter" />
       </Container>
@@ -45,15 +46,9 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
           </CtaButton>
         </div>
       </Container>
-    </div>
-    <div class="relative">
-      <Container class="pointer-events-none absolute inset-0">
-        <div class="bg-line-dark absolute top-0 left-gutter h-px w-screen"></div>
-        <GridMark inverted class="absolute top-0 left-gutter" />
-      </Container>
       <Container class="pt-4 pb-32">
-        <p class="text-glacier text-sm">{copyright}</p>
-        <div class="text-glacier -ml-2.5 mt-2 flex gap-1">
+        <p class="text-glacier text-sm font-extralight">{copyright}</p>
+        <div class="text-glacier -ml-1.5 mt-2 flex gap-1">
           <a
             href={linkedin}
             class="flex size-11 items-center justify-center transition-colors duration-200 ease-out-soft hover:text-white focus-ring focus-visible:outline-white"
@@ -72,7 +67,6 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
       </Container>
     </div>
   </div>
-  <GridGallery class="right-gutter left-3/5 max-xl:hidden" />
 </footer>
 
 <script>
