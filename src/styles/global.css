@@ -127,15 +127,12 @@
   --text-display-half: calc(50cqi / 7.4974);
   --text-display-half--line-height: var(--leading-display);
   --text-display-half--letter-spacing: var(--tracking-display);
-  --text-display-hero: calc(var(--text-display-half) * 1.4);
   --text-display-mission: calc(100cqi / 13.8);
   --text-display-mission--line-height: var(--leading-display);
   --text-display-mission--letter-spacing: var(--tracking-display);
-  --text-display-hero--line-height: var(--leading-display);
-  --text-display-hero--letter-spacing: var(--tracking-display);
   --text-lead-hero: calc(var(--text-display-half) * 0.19);
   --text-lead-hero--line-height: var(--leading-lead-hero);
-  --text-lead-hero-xl: calc(var(--text-lead-hero) * 1.2);
+  --text-lead-hero-xl: calc(var(--text-lead-hero) * 1.1);
   --text-lead-hero-xl--line-height: var(--leading-lead-hero);
 
   --container-page: 83rem;
