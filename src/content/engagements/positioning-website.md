@@ -7,7 +7,7 @@ price: '$15,000'
 duration: 4-6 weeks
 features:
   - 'Everything included in the Homepage Sprint'
-  - 'Brand Strategy Roadmap document'
+  # - 'Brand Strategy Roadmap document'
   - 'Brand refresh: type, color, visual direction'
   - 'Full website revamp, wireframes to launch'
   - 'CMS that’s easy to update and maintain'

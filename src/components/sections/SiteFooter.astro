@@ -30,8 +30,7 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
         <LogoWordmark class="h-10 w-auto" />
       </a>
     </Container>
-    <div class="border-line-dark relative overflow-clip border-t">
-      <GridGallery class="right-gutter left-3/5 max-xl:hidden" />
+    <div class="border-line-dark relative border-t">
       <Container class="pointer-events-none absolute inset-0">
         <GridMark inverted class="absolute -top-px left-gutter" />
       </Container>
@@ -40,27 +39,9 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
           parts={statement}
           class="text-headline lg:text-footer font-extralight text-balance text-white lg:w-1/2 lg:text-wrap"
         />
-        <div class="mt-7 flex gap-3">
+        <div class="mt-7 flex">
           <CtaButton href={cta.href} link="h-11 px-8">
             {cta.label}
-          </CtaButton>
-          <CtaButton
-            href={`mailto:${email}`}
-            variant="secondary"
-            link="h-11"
-            class="w-11"
-          >
-            <MailIcon />
-            <span class="sr-only">Email</span>
-          </CtaButton>
-          <CtaButton
-            href={linkedin}
-            variant="secondary"
-            link="h-11"
-            class="w-11"
-          >
-            <LinkedInIcon />
-            <span class="sr-only">LinkedIn</span>
           </CtaButton>
         </div>
       </Container>
@@ -72,9 +53,26 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
       </Container>
       <Container class="pt-4 pb-32">
         <p class="text-glacier text-sm">{copyright}</p>
+        <div class="text-glacier -ml-2.5 mt-2 flex gap-1">
+          <a
+            href={linkedin}
+            class="flex size-11 items-center justify-center transition-colors duration-200 ease-out-soft hover:text-white focus-ring focus-visible:outline-white"
+          >
+            <LinkedInIcon class="size-6" />
+            <span class="sr-only">LinkedIn</span>
+          </a>
+          <a
+            href={`mailto:${email}`}
+            class="flex size-11 items-center justify-center transition-colors duration-200 ease-out-soft hover:text-white focus-ring focus-visible:outline-white"
+          >
+            <MailIcon class="size-6" />
+            <span class="sr-only">Email</span>
+          </a>
+        </div>
       </Container>
     </div>
   </div>
+  <GridGallery class="right-gutter left-3/5 max-xl:hidden" />
 </footer>
 
 <script>
