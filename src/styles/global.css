@@ -53,7 +53,7 @@
   --text-dialog: 3.125rem;
   --text-dialog--line-height: var(--leading-heading);
   --text-dialog--letter-spacing: var(--tracking-display);
-  --text-answer: 0.9375rem;
+  --text-answer: 0.8rem;
   --text-copy-xs: 0.675rem;
   --text-copy-xs--line-height: 1.333;
   --text-copy-sm: 0.7875rem;
