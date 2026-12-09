@@ -25,7 +25,11 @@ const checks = (await getCollection('checks')).sort(
     class="border-line from-tint to-transparent relative border-t bg-linear-to-b"
   >
     <Container class="pt-30 pb-30 lg:pt-42 lg:pb-42">
-      <form novalidate data-site-preview class="grid gap-x-20 lg:grid-cols-2">
+      <form
+        novalidate
+        data-site-preview
+        class="group/assess grid gap-x-20 lg:grid-cols-2"
+      >
         <hgroup class="pb-4">
           <p class="text-azure-deep caps text-xs">{eyebrow}</p>
           <h2
@@ -56,6 +60,7 @@ const checks = (await getCollection('checks')).sort(
         </div>
         <Laptop
           id={`${id}-url`}
+          issues={checks.map(({ id: key, data }) => ({ key, tag: data.tag }))}
           class="laptop-pull max-lg:mt-12 lg:col-start-2 lg:row-start-2 lg:self-start"
         />
       </form>
