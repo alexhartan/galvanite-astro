@@ -32,20 +32,18 @@ const standard = {
   mark: 'text-sky',
   rule: 'max-lg:border-b border-line-dark',
   item: 'text-frost',
-  surface: '',
 };
 const tiers = {
   standard,
   premium: { ...standard, mark: 'text-signal' },
   featured: {
-    box: 'z-10 ease-in-out-soft origin-(--origin) transition-transform duration-300 hover:scale-103',
+    box: 'bg-white z-10 ease-in-out-soft origin-(--origin) transition-transform duration-300 hover:scale-103',
     name: 'text-ocean',
     muted: 'text-ink',
     price: 'text-price-lg text-ink mt-price-featured font-semibold',
     mark: 'text-signal',
     rule: 'border-b border-line -mx-8 px-8',
-    item: 'text-ocean font-medium',
-    surface: 'bg-white',
+    item: 'text-ocean',
   },
 };
 ---
@@ -76,7 +74,7 @@ const tiers = {
                   tier.box,
                 ]}
               >
-                <div class:list={['relative px-8 pt-11', tier.surface]}>
+                <div class="relative px-8 pt-11">
                   {data.tier === 'featured' && (
                     <p class="to-ocean-50 text-sky absolute inset-x-0 top-0 bg-linear-to-r from-white text-xs px-4 py-2 text-right font-semibold caps">
                       Most popular
@@ -106,15 +104,15 @@ const tiers = {
                   </p>
                   {guide}
                 </div>
-                <div
-                  class:list={[
-                    'reveal-on-hover motion-ui relative px-8 transition-opacity',
-                    tier.surface,
-                  ]}
-                >
+                <div class="relative px-8">
                   <ul class="space-y-1.5 py-6" role="list">
                     {data.features.map((feature) => (
-                      <li class:list={['flex gap-2 text-sm', tier.item]}>
+                      <li
+                        class:list={[
+                          'pointer-fine:opacity-70 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 flex gap-2 text-feature transition-opacity motion-ui',
+                          tier.item,
+                        ]}
+                      >
                         <span
                           aria-hidden="true"
                           class="flex h-lh shrink-0 items-center"
@@ -132,10 +130,7 @@ const tiers = {
                   </ul>
                 </div>
                 {data.tier === 'featured' ? (
-                  <CtaButton
-                    href={ctaHref}
-                    class="relative mt-auto transition-opacity motion-ui reveal-on-hover"
-                  >
+                  <CtaButton href={ctaHref} class="relative mt-auto">
                     Book a Call with Alex
                   </CtaButton>
                 ) : (

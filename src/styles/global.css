@@ -54,6 +54,7 @@
   --text-dialog--line-height: var(--leading-heading);
   --text-dialog--letter-spacing: var(--tracking-display);
   --text-answer: 0.8rem;
+  --text-feature: 0.8125rem;
   --text-copy-xs: 0.675rem;
   --text-copy-xs--line-height: 1.333;
   --text-copy-sm: 0.7875rem;
@@ -71,7 +72,7 @@
   --text-benefit-xl: calc(var(--text-benefit) * 1.05);
   --text-benefit-xl--line-height: 1.04;
   --text-benefit-xl--letter-spacing: var(--tracking-snug);
-  --text-card: clamp(1.3125rem, 5.4cqw, 2.4rem);
+  --text-card: clamp(1.4375rem, 5.94cqw, 2.64rem);
   --text-card--line-height: 1.13;
   --text-card--letter-spacing: var(--tracking-title);
   --text-price: clamp(1.75rem, 2.1vw, 2.5rem);
