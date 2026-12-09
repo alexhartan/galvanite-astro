@@ -1098,7 +1098,7 @@
       linear-gradient(#000 0 0);
     opacity: 0;
     pointer-events: none;
-    animation: foil-spin 4s var(--ease-in-out-soft) infinite;
+    animation: foil-spin 4s var(--ease-in-out-sine) infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     &::before {
