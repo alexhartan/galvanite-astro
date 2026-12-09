@@ -1,23 +1,5 @@
 [
   {
-    "section": "page",
-    "at": 0.5,
-    "pose": {
-      "sunrise": 0.2,
-      "x": -0.27,
-      "y": 0,
-      "rotation": 71,
-      "zoom": 0.83
-    },
-    "stars": {
-      "x": 0,
-      "y": 0,
-      "rotation": 0,
-      "zoom": 1
-    },
-    "opacity": 100
-  },
-  {
     "section": "intro",
     "at": 0.6365947134823322,
     "pose": {
@@ -99,6 +81,24 @@
       "y": 0.23,
       "rotation": 180,
       "zoom": 0.75
+    },
+    "stars": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "zoom": 1
+    },
+    "opacity": 100
+  },
+  {
+    "section": "page",
+    "at": 0.5,
+    "pose": {
+      "sunrise": 0.16,
+      "x": -0.18,
+      "y": -0.01,
+      "rotation": 71,
+      "zoom": 0.85
     },
     "stars": {
       "x": 0,
