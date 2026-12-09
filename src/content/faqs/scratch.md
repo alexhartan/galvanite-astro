@@ -1,6 +1,6 @@
 ---
 order: 3
-question: "Do we need a new website, and can you migrate ours?"
+question: "Do we need a fresh website build?"
 ---
 
-It depends. We start with an audit of your current site to see what is worth keeping, then recommend the path that gives you the best speed, accessibility and ease of change. When a new build makes sense, we migrate from WordPress, Webflow or Framer and keep your URL structure, metadata and redirects intact to protect your traffic and search rankings.
+It depends. Most of the time a fresh build is necessary, but not always. We start with an audit of your current site to see what is worth keeping, then recommend the path that gives you the best speed, accessibility and ease of change.
