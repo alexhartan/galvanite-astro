@@ -12,7 +12,8 @@ const SCALE_STEP = 0.7;
 const MIN_SCALE = 0.3;
 const START_SCALE = 0.5;
 const FAST_FRAMES = 30;
-const ENTRY_MS = 1000;
+const ENTRY_MS = 2000;
+const ENTRY_FADE_MS = 1500;
 const ENTRY = {
   pose: { sunrise: 0.1, x: -0.3, y: -0.14, rotation: 71, zoom: 0.83 },
   stars: { x: 0, y: 0, rotation: 0, zoom: 1 },
@@ -148,13 +149,13 @@ export function poseAt(list: SceneStep[], scroll: number) {
 
 type Shot = { pose: CameraPose; stars: Stars; opacity?: number };
 
-function blend(a: Shot, b: Shot, t: number): Shot {
+function blend(a: Shot, b: Shot, t: number, fade = t): Shot {
   const pose = {} as CameraPose;
   for (const key of Object.keys(a.pose) as (keyof CameraPose)[])
     pose[key] = lerp(a.pose[key], b.pose[key], t);
   return {
     pose,
-    opacity: lerp(a.opacity ?? 100, b.opacity ?? 100, t),
+    opacity: lerp(a.opacity ?? 100, b.opacity ?? 100, fade),
     stars: {
       x: lerp(a.stars.x, b.stars.x, t),
       y: lerp(a.stars.y, b.stars.y, t),
@@ -428,7 +429,12 @@ export function initHeroScene(
           };
       const shot =
         entering && !preview
-          ? blend(ENTRY, base, easings['ease-out'](k))
+          ? blend(
+              ENTRY,
+              base,
+              easings['ease-out'](k),
+              easings['ease-in'](clamp01((now - entry) / ENTRY_FADE_MS)),
+            )
           : base;
       const alpha = clamp01(
         ((shot as { opacity?: number }).opacity ?? 100) / 100,
