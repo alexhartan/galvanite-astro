@@ -115,7 +115,7 @@
   --text-contact-lg--letter-spacing: var(--tracking-display);
   --text-contact-xl: calc(var(--text-intent-xl) * 0.88);
   --text-contact-xl--letter-spacing: var(--tracking-display);
-  --text-footer: calc(50cqi / 9.3);
+  --text-footer: calc(50cqi / 9.95);
   --text-footer--line-height: 0.95;
   --text-display: clamp(3.25rem, 6.77vw, 8.125rem);
   --text-display--line-height: var(--leading-display);
@@ -712,7 +712,7 @@
 
 @utility case-card {
   container-type: inline-size;
-  --case-pad: 5.2cqw;
+  --case-pad: 7.8cqw;
   --case-media: 90cqw;
   --case-gap: 4.2cqw;
   --case-lift: 1.6cqw;

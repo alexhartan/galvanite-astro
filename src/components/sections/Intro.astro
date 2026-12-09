@@ -3,6 +3,7 @@ import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
+import RevealText from '../ui/RevealText.astro';
 
 interface Props {
   id?: string;
@@ -10,30 +11,6 @@ interface Props {
   statement: { text: string; strong?: boolean }[];
 }
 const { id = 'intro', label, statement } = Astro.props;
-const fullText = statement.map(({ text }) => text).join('');
-let letterIndex = 0;
-type Run = { strong?: boolean; letters: { char: string; index: number }[] };
-const words: ({ space: string } | { runs: Run[] })[] = [];
-let word: { runs: Run[] } | null = null;
-for (const { text, strong } of statement) {
-  for (const part of text.split(/(\s+)/).filter(Boolean)) {
-    if (/^\s+$/.test(part)) {
-      words.push({ space: part });
-      word = null;
-      continue;
-    }
-    const run = {
-      strong,
-      letters: [...part].map((char) => ({ char, index: letterIndex++ })),
-    };
-    if (word) word.runs.push(run);
-    else {
-      word = { runs: [run] };
-      words.push(word);
-    }
-  }
-}
-const reveal = letterIndex + 6;
 ---
 
 <Section id={id}>
@@ -46,33 +23,10 @@ const reveal = letterIndex + 6;
         data-parallax-frame="[data-guide]"
         class="translate-y-(--shift)"
       >
-        <p
-          data-reveal
+        <RevealText
+          parts={statement}
           class="max-w-mission text-display lg:text-display-mission lg:max-w-none text-ink leading-none font-extralight text-balance"
-          style={`--n: ${reveal}`}
-        >
-          <span class="sr-only">{fullText}</span>
-          {words.map((item) =>
-            'space' in item ? (
-              item.space
-            ) : (
-              <span class="inline-block whitespace-nowrap" aria-hidden="true">
-                {item.runs.map(({ strong, letters }) => {
-                  const Tag = strong ? 'strong' : 'span';
-                  return (
-                    <Tag class:list={[strong && 'font-medium']}>
-                      {letters.map(({ char, index }) => (
-                        <span class="reveal-letter" style={`--i: ${index}`}>
-                          {char}
-                        </span>
-                      ))}
-                    </Tag>
-                  );
-                })}
-              </span>
-            ),
-          )}
-        </p>
+        />
       </div>
     </Container>
     <slot />
@@ -81,11 +35,4 @@ const reveal = letterIndex + 6;
 
 <script>
   import '../../scripts/parallax';
-  import { initReveal } from '../../scripts/letter-reveal';
-
-  for (const element of document.querySelectorAll<HTMLElement>(
-    '[data-reveal]',
-  )) {
-    initReveal(element);
-  }
 </script>

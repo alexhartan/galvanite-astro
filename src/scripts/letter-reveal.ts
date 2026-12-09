@@ -4,8 +4,7 @@ const OMEGA = 3;
 const large = window.matchMedia('(min-width: 120rem)');
 
 export function initReveal(element: HTMLElement) {
-  const section = element.closest('section');
-  if (!section) return;
+  const section = element.closest('section') ?? element;
   if (reducedMotion.matches) return;
   let target = 0;
   let position = 0;
@@ -16,10 +15,13 @@ export function initReveal(element: HTMLElement) {
     const height = window.innerHeight;
     const top = section.getBoundingClientRect().top;
     const start = height * 0.75;
-    const range = start * (large.matches ? 0.55 : 1);
+    const range =
+      section === element ? height * 0.35 : start * (large.matches ? 0.55 : 1);
+    const end =
+      window.scrollY + height >= document.documentElement.scrollHeight - 2;
     target = Math.max(
       target,
-      ease(Math.min(1, Math.max(0, (start - top) / range))),
+      end ? 1 : ease(Math.min(1, Math.max(0, (start - top) / range))),
     );
     if (target === 1) {
       window.removeEventListener('scroll', schedule);
