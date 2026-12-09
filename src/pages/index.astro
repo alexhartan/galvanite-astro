@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ClientWins from '../components/sections/ClientWins.astro';
-import ClosingCta from '../components/sections/ClosingCta.astro';
 import FeaturedWork from '../components/sections/FeaturedWork.astro';
 import Faq from '../components/sections/Faq.astro';
 import Hero from '../components/sections/Hero.astro';
@@ -15,7 +14,6 @@ import SiteHeader from '../components/sections/SiteHeader.astro';
 import WhyGalvanite from '../components/sections/WhyGalvanite.astro';
 import {
   check,
-  closing,
   faq,
   footer,
   hero,
@@ -56,10 +54,9 @@ const link = (id: SectionId) => {
   <Pricing label={label('engagements')} {...pricing} />
   <SectionLink {...link('why')} />
   <WhyGalvanite label={label('why')} {...why} />
-  <ClosingCta {...closing} />
+  <SelfCheck {...check} />
   <SectionLink {...link('faq')} />
   <Faq label={label('faq')} {...faq} />
-  <SelfCheck {...check} />
   <SiteFooter slot="footer" {...footer} />
   <SceneTuner />
 </BaseLayout>
