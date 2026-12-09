@@ -18,6 +18,10 @@ const faqs = await Promise.all(
 );
 const question =
   'text-ink/80 group-has-open:text-ink focus-visible:outline-azure-deep flex min-h-11 cursor-pointer list-none text-balance items-center px-5 py-3 text-lg font-normal tracking-tight transition-colors duration-300 group-hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2';
+const columns = [
+  faqs.slice(0, Math.ceil(faqs.length / 2)),
+  faqs.slice(Math.ceil(faqs.length / 2)),
+];
 const answer = 'text-graphite/80 text-answer px-5 pb-5 text-pretty prose-links';
 ---
 
@@ -26,39 +30,43 @@ const answer = 'text-graphite/80 text-answer px-5 pb-5 text-pretty prose-links';
   <div data-guide class="relative border-t border-line">
     <Container>
       <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
-      <div class="w-full pt-35 pb-42 lg:w-1/2 lg:pt-42 lg:pb-56">
+      <div class="pt-35 pb-42 lg:pt-42 lg:pb-56">
         <h3 class="text-assess text-ocean pb-5 font-normal lg:pb-6">
           {heading}
         </h3>
-        <div class="grid">
-          <ul role="list" class="col-start-1 row-start-1">
-            {faqs.map(({ data, Content }) => (
-              <li class="group before:bg-line relative has-open:z-10 before:absolute before:inset-x-2 before:top-0 before:h-px pointer-fine:hover:z-20">
-                <div
-                  aria-hidden="true"
-                  class="bg-tint rounded-surface motion-ui pointer-events-none absolute inset-x-0 top-0 -bottom-px border border-line opacity-0 transition-opacity group-has-open:opacity-100 pointer-fine:group-hover:opacity-100"
-                />
-                <details name="faq" class="details-expand relative">
-                  <summary class={question}>{data.question}</summary>
-                  <div class={answer}>
-                    <Content />
-                  </div>
-                </details>
-              </li>
-            ))}
-          </ul>
-          <div aria-hidden="true" class="invisible col-start-1 row-start-1">
-            {faqs.map(({ data }) => (
-              <p class={question}>{data.question}</p>
-            ))}
+        <div class="grid gap-x-20 lg:grid-cols-2">
+          {columns.map((column) => (
             <div class="grid">
-              {faqs.map(({ Content }) => (
-                <div class:list={[answer, 'col-start-1 row-start-1']}>
-                  <Content />
+              <ul role="list" class="col-start-1 row-start-1">
+                {column.map(({ data, Content }) => (
+                  <li class="group before:bg-line relative has-open:z-10 before:absolute before:inset-x-2 before:top-0 before:h-px pointer-fine:hover:z-20">
+                    <div
+                      aria-hidden="true"
+                      class="bg-tint rounded-surface motion-ui pointer-events-none absolute inset-x-0 top-0 -bottom-px border border-line opacity-0 transition-opacity group-has-open:opacity-100 pointer-fine:group-hover:opacity-100"
+                    />
+                    <details name="faq" class="details-expand relative">
+                      <summary class={question}>{data.question}</summary>
+                      <div class={answer}>
+                        <Content />
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+              <div aria-hidden="true" class="invisible col-start-1 row-start-1">
+                {column.map(({ data }) => (
+                  <p class={question}>{data.question}</p>
+                ))}
+                <div class="grid">
+                  {column.map(({ Content }) => (
+                    <div class:list={[answer, 'col-start-1 row-start-1']}>
+                      <Content />
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </Container>
