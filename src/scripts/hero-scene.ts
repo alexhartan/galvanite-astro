@@ -89,23 +89,33 @@ export function setScenePreview(next: typeof preview) {
 
 export function stepScroll({ section, at }: Pick<SceneStep, 'section' | 'at'>) {
   const height = window.innerHeight;
-  if (section === 'page') return at * height - height / 2;
+  const max = document.documentElement.scrollHeight - height;
+  if (section === 'page') return Math.min(at * height - height / 2, max);
   const box = document.getElementById(section)?.getBoundingClientRect();
   if (!box) return 0;
-  return box.top + window.scrollY + at * box.height - height / 2;
+  return Math.min(box.top + window.scrollY + at * box.height - height / 2, max);
 }
 
 export function stepAt(scroll: number) {
   const height = window.innerHeight;
   const line = scroll + height / 2;
   if (line < height) return { section: 'page', at: line / height };
-  for (const el of document.querySelectorAll<HTMLElement>('main section[id]')) {
+  let found: Pick<SceneStep, 'section' | 'at'> | null = null;
+  for (const el of document.querySelectorAll<HTMLElement>(
+    'main section[id], footer[id]',
+  )) {
     const box = el.getBoundingClientRect();
     const top = box.top + window.scrollY;
-    if (line >= top && line < top + box.height)
-      return { section: el.id, at: (line - top) / box.height };
+    if (top > line) break;
+    found = { section: el.id, at: (line - top) / box.height };
   }
-  return { section: 'page', at: line / height };
+  return found ?? { section: 'page', at: line / height };
+}
+
+export function anchorStep(step: SceneStep): SceneStep {
+  if (step.section !== 'page' || step.at <= 1) return step;
+  const height = window.innerHeight;
+  return { ...step, ...stepAt(step.at * height - height / 2) };
 }
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

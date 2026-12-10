@@ -227,6 +227,7 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
     setScenePreview,
     setStarLock,
     setSceneSteps,
+    anchorStep,
     stepAt,
     stepScroll,
     type CameraPose,
@@ -300,7 +301,7 @@ const row = 'grid grid-cols-[5.5rem_1fr_4rem] items-center gap-2';
     let steps: SceneStep[] = structuredClone(defaultSteps);
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-      if (valid(saved)) steps = saved;
+      if (valid(saved)) steps = saved.map(anchorStep);
     } catch {}
     let previewAt: number | null = null;
     let pinned: number | null = null;
