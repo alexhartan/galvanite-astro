@@ -18,25 +18,6 @@
     "opacity": 100
   },
   {
-    "section": "intro",
-    "at": 0.6986743197166967,
-    "pose": {
-      "sunrise": 0.3,
-      "x": -0.28,
-      "y": -0.04,
-      "rotation": 124,
-      "zoom": 1
-    },
-    "stars": {
-      "x": 0,
-      "y": 0,
-      "rotation": 0,
-      "zoom": 1
-    },
-    "opacity": 100,
-    "instant": true
-  },
-  {
     "section": "why",
     "at": 0.3477480136767274,
     "pose": {
@@ -55,8 +36,8 @@
     "opacity": 100
   },
   {
-    "section": "fit",
-    "at": 0.3129,
+    "section": "contact",
+    "at": 1.3051912163191701,
     "pose": {
       "sunrise": 0.25,
       "x": -0.48,
@@ -99,6 +80,24 @@
       "y": -0.01,
       "rotation": 71,
       "zoom": 0.85
+    },
+    "stars": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "zoom": 1
+    },
+    "opacity": 100
+  },
+  {
+    "section": "intro",
+    "at": 0.6607613873469549,
+    "pose": {
+      "sunrise": 0.3,
+      "x": -0.28,
+      "y": -0.04,
+      "rotation": 124,
+      "zoom": 1
     },
     "stars": {
       "x": 0,
