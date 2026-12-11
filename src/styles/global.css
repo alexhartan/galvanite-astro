@@ -977,9 +977,9 @@
   position: absolute;
   inset: 0;
   clip-path: polygon(
-    calc(tan(15deg) * 100cqh) 0,
+    calc(tan(10deg) * 100cqh) 0,
     100% 0,
-    calc(100% - tan(15deg) * 100cqh) 100%,
+    calc(100% - tan(10deg) * 100cqh) 100%,
     0 100%
   );
 }
@@ -988,10 +988,10 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc((100cqw - tan(15deg) * 100cqh) * cos(15deg));
+  width: calc((100cqw - tan(10deg) * 100cqh) * cos(10deg));
   height: 160cqh;
   translate: -50% -50%;
-  rotate: 15deg;
+  rotate: 10deg;
 }
 
 @utility gallery-hover {
