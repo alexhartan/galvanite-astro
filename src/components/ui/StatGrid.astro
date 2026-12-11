@@ -6,7 +6,7 @@ interface Props {
   stats: { value: string; label: string; href: string }[];
 }
 const { stats } = Astro.props;
-const motion = 'motion-ui duration-450 ease-premium';
+const motion = 'motion-ui duration-400 ease-premium';
 ---
 
 <div data-results class="relative">
@@ -23,7 +23,7 @@ const motion = 'motion-ui duration-450 ease-premium';
       <li class="relative" style={`--delay: ${index * 150}ms`}>
         <a
           href={href}
-          class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip px-8 pt-31.25 pb-13.75 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
+          class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip px-8 pt-31.25 pb-9.25 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
         >
           <SparkIcon
             class:list={[
@@ -35,7 +35,7 @@ const motion = 'motion-ui duration-450 ease-premium';
             aria-hidden="true"
             class="stat-badge group/badge absolute top-10 right-9.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
           >
-            <span class="motion-ui ease-premium -mr-1 pl-4 text-xs leading-3.5 font-semibold whitespace-nowrap opacity-0 transition-opacity duration-675 group-hover/badge:opacity-100">
+            <span class="motion-ui ease-premium -mr-1 pl-4 text-xs leading-3.5 font-semibold whitespace-nowrap opacity-0 transition-opacity duration-600 group-hover/badge:opacity-100">
               Featured
               <br />
               Case Study
@@ -43,7 +43,7 @@ const motion = 'motion-ui duration-450 ease-premium';
             <svg viewBox="0 0 40 40" fill="none" class="size-10 shrink-0">
               <path
                 d="M14.9833 14L26 14V25.0167M26 14L14 26"
-                class="motion-ui ease-premium transform-fill origin-center transition-[scale] duration-450 group-hover/badge:scale-125"
+                class="motion-ui ease-premium transform-fill origin-center transition-[scale] duration-400 group-hover/badge:scale-125"
                 stroke="currentColor"
                 stroke-width="1.5"
               />
@@ -57,7 +57,7 @@ const motion = 'motion-ui duration-450 ease-premium';
           >
             <span
               class:list={[
-                'text-stat text-frost group-hover:text-white group-focus-visible:text-white motion-ui ease-premium origin-bottom-left leading-none font-medium transition-[color,scale] duration-675 group-hover:scale-115 group-focus-visible:scale-115',
+                'text-stat text-frost group-hover:text-white group-focus-visible:text-white motion-ui ease-premium origin-bottom-left leading-none font-medium transition-[color,scale] duration-600 group-hover:scale-115 group-focus-visible:scale-115',
               ]}
             >
               <span class="reveal-line-mask block">

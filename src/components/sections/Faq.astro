@@ -18,7 +18,7 @@ const faqs = await Promise.all(
     .map(async (entry) => ({ ...entry, ...(await render(entry)) })),
 );
 const question =
-  'text-ink/80 group-has-open:text-ink focus-visible:outline-azure-deep flex min-h-11 cursor-pointer list-none text-balance items-center px-5 py-3 text-lg font-normal tracking-tight transition-colors duration-300 group-hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2';
+  'text-ink/80 group-has-open:text-ink focus-visible:outline-azure-deep flex min-h-11 cursor-pointer list-none text-balance items-center px-5 py-3 text-faq font-normal tracking-tight transition-colors duration-300 group-hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2';
 const columns = [
   faqs.slice(0, Math.ceil(faqs.length / 2)),
   faqs.slice(Math.ceil(faqs.length / 2)),
