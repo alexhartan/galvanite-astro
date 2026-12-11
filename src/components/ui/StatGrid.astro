@@ -33,17 +33,9 @@ const motion = 'motion-ui duration-300 ease-out-soft';
           />
           <span
             aria-hidden="true"
-            class:list={[
-              'stat-badge group/badge absolute top-10 right-9.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
-              motion,
-            ]}
+            class="stat-badge group/badge absolute top-10 right-9.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
           >
-            <span
-              class:list={[
-                'pl-4 text-xs leading-tight font-semibold whitespace-nowrap opacity-0 transition-opacity group-hover/badge:opacity-100',
-                motion,
-              ]}
-            >
+            <span class="motion-ui ease-out-soft -mr-1 pl-4 text-xs leading-tight font-semibold whitespace-nowrap opacity-0 transition-opacity duration-450 group-hover/badge:opacity-100">
               Featured
               <br />
               Case Study
@@ -64,7 +56,7 @@ const motion = 'motion-ui duration-300 ease-out-soft';
           >
             <span
               class:list={[
-                'text-stat text-frost group-hover:text-white group-focus-visible:text-white leading-none font-medium transition-colors',
+                'text-stat text-frost group-hover:text-white group-focus-visible:text-white origin-bottom-left leading-none font-medium transition-[color,scale] group-hover:scale-120 group-focus-visible:scale-120',
                 motion,
               ]}
             >

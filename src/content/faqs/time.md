@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 5
 question: "How much of our time will this take?"
 ---
 
