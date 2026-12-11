@@ -1049,10 +1049,7 @@
   transition:
     opacity 400ms var(--ease-out-soft),
     translate 400ms var(--ease-out-soft);
-  [data-site-preview]:has([name='issues']:checked):has(
-      [name='website']:not(:placeholder-shown)
-    )
-    & {
+  [data-site-preview][data-submitted]:has([name='issues']:checked) & {
     display: block;
     @starting-style {
       opacity: 0;

@@ -59,6 +59,7 @@ export function initSitePreview(form: HTMLFormElement) {
       return;
     }
     setError(false);
+    form.dataset.submitted = '';
     window.clearTimeout(timer);
     tries = 0;
     target = /^https?:\/\//i.test(value) ? value : `https://${value}`;
