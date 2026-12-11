@@ -26,7 +26,7 @@ const pages = Array.from(
   (_, index) => testimonials.slice(index * 2, index * 2 + 2),
 );
 const icon =
-  'opacity-80 transition-opacity duration-200 ease-out-soft group-hover:opacity-100';
+  'opacity-80 transition-[opacity,translate] duration-200 ease-out-soft group-hover:opacity-100';
 const arrow =
   'group relative flex size-8 cursor-pointer items-center justify-center border border-line-dark text-sky before:absolute before:-inset-1.5 focus-visible:outline-white focus-ring';
 ---
@@ -60,22 +60,23 @@ const arrow =
             type="button"
             data-prev
             aria-label="Previous testimonial"
-            class={arrow}
+            class:list={[arrow, 'border-r-0 border-b-0']}
           >
-            <ArrowIcon class:list={[icon, 'rotate-180']} />
+            <ArrowIcon
+              class:list={[icon, 'rotate-180 group-hover:-translate-x-0.75']}
+            />
           </button>
           <button
             type="button"
             data-next
             aria-label="Next testimonial"
-            class:list={[arrow, '-ml-px']}
+            class:list={[arrow, 'border-r-0 border-b-0']}
           >
-            <ArrowIcon class={icon} />
+            <ArrowIcon class:list={[icon, 'group-hover:translate-x-0.75']} />
           </button>
         </div>
         <div class="bg-line-dark relative h-px">
           <GridMark inverted class="absolute top-0 left-0" />
-          <GridMark inverted class="absolute top-0 left-full" />
         </div>
         <div
           role="region"
@@ -134,7 +135,7 @@ const arrow =
           </div>
         </div>
       </div>
-      <div class="mt-16 opacity-40 lg:mt-24">
+      <div class="mt-12 opacity-40 lg:mt-18">
         <LogoMarquee class="mask-fade-x overflow-clip" large />
       </div>
     </Container>
