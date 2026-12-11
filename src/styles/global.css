@@ -1200,6 +1200,16 @@
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
+  clip-path: inset(0 0 0 calc(100% - 2.5rem) round 1.25rem);
+  transition:
+    opacity 300ms var(--ease-out-soft),
+    clip-path 300ms var(--ease-out-soft);
+  &:hover {
+    clip-path: inset(0 round 1.25rem);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
   color: var(--color-badge-ink);
   background: linear-gradient(
     color-mix(in srgb, var(--color-badge-from) 90%, transparent),
