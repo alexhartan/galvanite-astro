@@ -8,6 +8,12 @@ interface Props {
   ctaHref?: string;
 }
 const { ctaHref = '#contact' } = Astro.props;
+const links = [
+  { href: '#work', label: 'Work' },
+  { href: '#engagements', label: 'Packages' },
+  { href: '#why', label: 'Why Galvanite' },
+  { href: '#contact', label: 'Contact' },
+];
 ---
 
 <header
@@ -36,13 +42,29 @@ const { ctaHref = '#contact' } = Astro.props;
     >
       <Logo />
     </a>
-    <CtaButton
-      href={ctaHref}
-      class="pointer-events-auto absolute top-0 right-gutter -mt-0.5"
-      link="h-11 px-5 text-sm"
-    >
-      Book a Call
-    </CtaButton>
+    <div class="absolute top-0 right-gutter -mt-0.5 flex items-center gap-6 lg:gap-8">
+      <nav aria-label="Main" class="pointer-events-auto max-md:hidden">
+        <ul role="list" class="flex gap-6 lg:gap-8">
+          {links.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class="text-white/80 hover:text-white group-data-light:text-ink/70 group-data-light:hover:text-ink focus-visible:outline-current motion-ui focus-ring flex min-h-11 items-center text-sm font-medium transition-colors"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <CtaButton
+        href={ctaHref}
+        class="pointer-events-auto"
+        link="h-11 px-5 text-sm"
+      >
+        Book a Call
+      </CtaButton>
+    </div>
     <GridMark
       inverted
       class="group-data-light:text-ink/30 absolute top-full left-gutter transition-colors motion-ui"
