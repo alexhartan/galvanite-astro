@@ -38,14 +38,21 @@ const answer = 'text-graphite/80 text-answer px-5 pb-5 text-pretty prose-links';
         <h3 class="text-assess text-ocean pb-5 font-normal lg:pb-6">
           {heading}
         </h3>
-        <div class="relative grid gap-x-8 px-4 pt-2 lg:grid-cols-2">
+        <div class="relative grid gap-x-8 px-4 lg:grid-cols-2">
           <div class="bg-line absolute top-0 -left-page-bleed h-px w-screen"></div>
           <GridMark class="absolute top-0 left-0" />
-          {columns.map((column) => (
+          {columns.map((column, index) => (
             <div class="grid">
               <ul role="list" class="col-start-1 row-start-1">
                 {column.map(({ data, Content }) => (
-                  <li class="group before:bg-line relative has-open:z-10 before:absolute before:inset-x-2 before:top-0 before:h-px pointer-fine:hover:z-20">
+                  <li
+                    class:list={[
+                      'group before:bg-line relative has-open:z-10 before:absolute before:inset-x-2 before:top-0 before:h-px pointer-fine:hover:z-20',
+                      index === 0
+                        ? 'first:before:hidden'
+                        : 'lg:first:before:hidden',
+                    ]}
+                  >
                     <div
                       aria-hidden="true"
                       class="bg-tint rounded-surface motion-ui pointer-events-none absolute inset-x-0 top-0 -bottom-px border border-line opacity-0 transition-opacity group-has-open:opacity-100 pointer-fine:group-hover:opacity-100"

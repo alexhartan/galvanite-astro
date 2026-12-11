@@ -979,7 +979,7 @@
   clip-path: polygon(
     calc(tan(10deg) * 100cqh) 0,
     100% 0,
-    calc(100% - tan(10deg) * 100cqh) 100%,
+    100% 100%,
     0 100%
   );
 }
@@ -1180,7 +1180,7 @@
   }
   &::after {
     z-index: 1;
-    border-bottom: 3px solid rgb(255 255 255 / 0.25);
+    border-bottom: 2px solid rgb(255 255 255 / 0.5);
   }
   &:hover::before,
   &:hover::after,
@@ -1203,9 +1203,11 @@
   clip-path: inset(0 0 0 calc(100% - 2.5rem) round 1.25rem);
   transition:
     opacity 300ms var(--ease-out-soft),
-    clip-path 300ms var(--ease-out-soft);
+    clip-path 450ms var(--ease-out-soft),
+    background-color 450ms var(--ease-out-soft);
   &:hover {
     clip-path: inset(0 round 1.25rem);
+    background: white;
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;
