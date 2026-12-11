@@ -62,7 +62,9 @@
   --text-dialog: 3.125rem;
   --text-dialog--line-height: var(--leading-heading);
   --text-dialog--letter-spacing: var(--tracking-display);
-  --text-answer: 0.8rem;
+  --text-answer: 0.8625rem;
+  --text-faq: 1.1875rem;
+  --text-faq--line-height: 1.556;
   --text-feature: 0.8125rem;
   --text-copy-xs: 0.675rem;
   --text-copy-xs--line-height: 1.333;
@@ -1052,7 +1054,7 @@
 @utility laptop-fade {
   mask-image: linear-gradient(to right, black, rgb(0 0 0 / var(--laptop-fade)));
   transition: --laptop-fade 500ms var(--ease-out-soft);
-  [data-site-preview]:has(:checked) [data-laptop][data-loaded] & {
+  [data-site-preview]:has([name='issues']:checked) [data-laptop][data-loaded] & {
     --laptop-fade: 0;
   }
 }
@@ -1165,7 +1167,7 @@
     inset: 0;
     z-index: -1;
     opacity: 0;
-    transition: opacity 750ms var(--ease-premium);
+    transition: opacity 650ms var(--ease-premium);
     pointer-events: none;
   }
   &::before {
@@ -1205,9 +1207,9 @@
   border-radius: 9999px;
   clip-path: inset(0 0 0 calc(100% - 2.5rem) round 1.25rem);
   transition:
-    opacity 450ms var(--ease-premium),
-    clip-path 675ms var(--ease-premium),
-    background-color 675ms var(--ease-premium);
+    opacity 400ms var(--ease-premium),
+    clip-path 600ms var(--ease-premium),
+    background-color 600ms var(--ease-premium);
   &:hover {
     clip-path: inset(0 round 1.25rem);
     background: white;

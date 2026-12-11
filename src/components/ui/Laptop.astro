@@ -86,7 +86,7 @@ const { id, issues, class: className } = Astro.props;
   <ul
     role="list"
     aria-label="Selected issues"
-    class="laptop-issues border-issue/30 bg-issue-tint rounded-surface motion-ui text-issue invisible absolute flex w-max -translate-y-1/2 flex-col border font-bold opacity-0 shadow-sm transition duration-500 group-has-checked/assess:group-data-loaded/laptop:visible group-has-checked/assess:group-data-loaded/laptop:opacity-100"
+    class="laptop-issues border-issue/30 bg-issue-tint rounded-surface motion-ui text-issue invisible absolute flex w-max -translate-y-1/2 flex-col border font-bold opacity-0 shadow-sm transition duration-500 group-has-[[name=issues]:checked]/assess:group-data-loaded/laptop:visible group-has-[[name=issues]:checked]/assess:group-data-loaded/laptop:opacity-100"
   >
     {issues.map(({ key, tag }) => (
       <li data-issue={key} class="flex items-center">
