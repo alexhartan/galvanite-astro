@@ -34,11 +34,21 @@ const motion = 'motion-ui duration-300 ease-out-soft';
           <span
             aria-hidden="true"
             class:list={[
-              'stat-badge absolute top-10 right-9.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100',
+              'stat-badge group/badge absolute top-10 right-9.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100',
               motion,
             ]}
           >
-            <svg viewBox="0 0 40 40" fill="none" class="size-10">
+            <span
+              class:list={[
+                'pl-4 text-xs leading-tight font-semibold whitespace-nowrap opacity-0 transition-opacity group-hover/badge:opacity-100',
+                motion,
+              ]}
+            >
+              Featured
+              <br />
+              Case Study
+            </span>
+            <svg viewBox="0 0 40 40" fill="none" class="size-10 shrink-0">
               <path
                 d="M14.9833 14L26 14V25.0167M26 14L14 26"
                 stroke="currentColor"
