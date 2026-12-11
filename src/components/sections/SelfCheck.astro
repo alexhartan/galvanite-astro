@@ -6,7 +6,6 @@ import GridMark from '../ui/GridMark.astro';
 import InlineField from '../ui/InlineField.astro';
 import Laptop from '../ui/Laptop.astro';
 import Section from '../ui/Section.astro';
-import SectionFrame from '../ui/SectionFrame.astro';
 
 interface Props {
   id?: string;
@@ -20,12 +19,8 @@ const checks = (await getCollection('checks')).sort(
 ---
 
 <Section id={id} labelledby={`${id}-heading`}>
-  <SectionFrame edge={false} />
-  <div
-    data-guide
-    class="border-line from-tint to-transparent relative border-t bg-linear-to-b"
-  >
-    <Container class="pt-30 pb-30 lg:pt-42 lg:pb-42">
+  <div data-guide class="relative">
+    <Container class="pb-30 lg:pb-42">
       <form
         novalidate
         data-site-preview
