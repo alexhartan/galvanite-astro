@@ -18,12 +18,12 @@ const faqs = await Promise.all(
     .map(async (entry) => ({ ...entry, ...(await render(entry)) })),
 );
 const question =
-  'text-ink/80 group-has-open:text-ink focus-visible:outline-azure-deep flex min-h-11 cursor-pointer list-none text-balance items-center px-5 py-3 text-faq font-normal tracking-tight transition-colors duration-300 group-hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2';
+  'text-ink/80 group-has-open:text-ink focus-visible:outline-azure-deep flex min-h-11 cursor-pointer list-none text-balance items-center px-4 py-3 text-faq font-normal tracking-tight transition-colors duration-300 group-hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2';
 const columns = [
   faqs.slice(0, Math.ceil(faqs.length / 2)),
   faqs.slice(Math.ceil(faqs.length / 2)),
 ];
-const answer = 'text-graphite/80 text-answer px-5 pb-5 text-pretty prose-links';
+const answer = 'text-graphite/80 text-answer pr-4 pb-4 pl-6 text-pretty prose-links';
 ---
 
 <Section id={id}>
