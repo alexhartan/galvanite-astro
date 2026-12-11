@@ -982,12 +982,7 @@
 @utility gallery-slant-clip {
   position: absolute;
   inset: 0;
-  clip-path: polygon(
-    calc(tan(10deg) * 100cqh) 0,
-    100% 0,
-    100% 100%,
-    0 100%
-  );
+  clip-path: polygon(calc(tan(10deg) * 100cqh) 0, 100% 0, 100% 100%, 0 100%);
 }
 
 @utility gallery-slant-track {
@@ -1055,7 +1050,9 @@
 @utility laptop-fade {
   mask-image: linear-gradient(to right, black, rgb(0 0 0 / var(--laptop-fade)));
   transition: --laptop-fade 500ms var(--ease-out-soft);
-  [data-site-preview]:has([name='issues']:checked) [data-laptop][data-loaded] & {
+  [data-site-preview]:has([name='issues']:checked)
+    [data-laptop][data-loaded]
+    & {
     --laptop-fade: 0;
   }
 }
@@ -1233,4 +1230,48 @@
     color-mix(in srgb, var(--color-badge-from) 90%, transparent),
     color-mix(in srgb, var(--color-badge-to) 90%, transparent)
   );
+}
+
+@utility mobile-menu {
+  opacity: 0;
+  translate: 0 -0.75rem;
+  transition:
+    opacity 400ms var(--ease-premium),
+    translate 400ms var(--ease-premium),
+    display 400ms allow-discrete,
+    overlay 400ms allow-discrete;
+  & [data-menu-item] {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition:
+      opacity 500ms var(--ease-premium) var(--delay, 0ms),
+      translate 500ms var(--ease-premium) var(--delay, 0ms);
+  }
+  &:popover-open,
+  &:popover-open [data-menu-item] {
+    opacity: 1;
+    translate: 0;
+  }
+  @starting-style {
+    &:popover-open {
+      opacity: 0;
+      translate: 0 -0.75rem;
+    }
+    &:popover-open [data-menu-item] {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & [data-menu-item] {
+      transition: none;
+    }
+  }
+}
+
+@media (width < 48rem) {
+  html:has(#site-menu:popover-open) {
+    overflow: hidden;
+  }
 }
