@@ -51,7 +51,7 @@ const columns: { motion: string; duration: number; tiles: ImageMetadata[] }[] =
           <div
             data-gallery-track
             class:list={['flex flex-col', motion]}
-            style={`--duration: ${duration}s`}
+            style={`--duration: ${slant ? duration * 1.45 : duration}s`}
           >
             {[...tiles, ...tiles, ...tiles, ...tiles].map((tile) => (
               <div
