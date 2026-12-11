@@ -54,7 +54,7 @@ const checks = (await getCollection('checks')).sort(
               ))}
             </ul>
           </fieldset>
-          <div data-report class="report-reveal mt-4 pl-5">
+          <div data-report class="report-reveal mt-4 pl-5 lg:pr-17">
             <InlineField
               id={`${id}-email`}
               name="email"
@@ -69,8 +69,7 @@ const checks = (await getCollection('checks')).sort(
             <label class="group mt-0.5 flex min-h-11 w-fit cursor-pointer items-center gap-2.5">
               <Checkbox name="audit" value="yes" size="sm" checked />
               <span class="text-ocean text-base font-normal">
-                Include a free technical audit (Performance, SEO, AEO &
-                Accessibility)
+                Free technical audit (Performance, SEO, AEO & Accessibility)
               </span>
             </label>
           </div>
