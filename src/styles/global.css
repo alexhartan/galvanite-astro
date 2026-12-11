@@ -182,6 +182,7 @@
   --ease-in-soft: cubic-bezier(0.32, 0, 0.67, 0);
   --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-premium: cubic-bezier(0.25, 0.1, 0.15, 1);
 
   --animate-marquee: marquee 120s linear infinite;
   --animate-marquee-slow: marquee 168s linear infinite;
@@ -1164,7 +1165,7 @@
     inset: 0;
     z-index: -1;
     opacity: 0;
-    transition: opacity 500ms var(--ease-out-soft);
+    transition: opacity 750ms var(--ease-premium);
     pointer-events: none;
   }
   &::before {
@@ -1204,9 +1205,9 @@
   border-radius: 9999px;
   clip-path: inset(0 0 0 calc(100% - 2.5rem) round 1.25rem);
   transition:
-    opacity 300ms var(--ease-out-soft),
-    clip-path 450ms var(--ease-out-soft),
-    background-color 450ms var(--ease-out-soft);
+    opacity 450ms var(--ease-premium),
+    clip-path 675ms var(--ease-premium),
+    background-color 675ms var(--ease-premium);
   &:hover {
     clip-path: inset(0 round 1.25rem);
     background: white;
