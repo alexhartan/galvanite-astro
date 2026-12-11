@@ -10,7 +10,7 @@ interface Props {
 const { ctaHref = '#contact' } = Astro.props;
 const links = [
   { href: '#work', label: 'Work' },
-  { href: '#engagements', label: 'Packages' },
+  { href: '#engagements', label: 'Pricing' },
   { href: '#why', label: 'Why Galvanite' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -49,7 +49,7 @@ const links = [
             <li>
               <a
                 href={href}
-                class="text-white/80 hover:text-white group-data-light:text-ink/70 group-data-light:hover:text-ink focus-visible:outline-current motion-ui focus-ring flex min-h-11 items-center text-sm font-medium transition-colors"
+                class="text-frost hover:text-white group-data-light:text-ink/70 group-data-light:hover:text-ink focus-visible:outline-current motion-ui focus-ring flex min-h-11 items-center text-sm font-medium transition-colors"
               >
                 {label}
               </a>
