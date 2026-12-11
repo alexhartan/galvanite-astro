@@ -103,7 +103,7 @@
   --text-panel: calc(var(--text-section) * 0.8333);
   --text-panel--line-height: var(--leading-heading);
   --text-panel--letter-spacing: var(--tracking-headline);
-  --text-stat: 3rem;
+  --text-stat: 2.7rem;
   --text-stat--letter-spacing: -0.025em;
   --text-stat-label: 0.9375rem;
   --text-stat-label--line-height: 1.1;
