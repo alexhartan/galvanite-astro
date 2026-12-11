@@ -9,6 +9,8 @@ export function initSitePreview(form: HTMLFormElement) {
   const boxes = [...form.querySelectorAll<HTMLInputElement>('[name="issues"]')];
   const shot = form.querySelector<HTMLImageElement>('[data-shot]');
   const message = form.querySelector<HTMLElement>('[data-url-message]');
+  const report = form.querySelector<HTMLElement>('[data-report]');
+  const email = form.querySelector<HTMLInputElement>('[name="email"]');
   if (!url || !screen || !laptop || !shot || !message) return;
   const sync = () => {
     for (const box of boxes) {
@@ -40,6 +42,16 @@ export function initSitePreview(form: HTMLFormElement) {
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (
+      email &&
+      report?.contains(event.submitter) &&
+      document.activeElement !== url
+    ) {
+      const valid = email.checkValidity() && email.value.trim() !== '';
+      email.setAttribute('aria-invalid', String(!valid));
+      if (!valid) email.focus();
+      return;
+    }
     const value = url.value.trim();
     if (!DOMAIN.test(value)) {
       setError(true);
@@ -54,5 +66,17 @@ export function initSitePreview(form: HTMLFormElement) {
     screen.setAttribute('aria-busy', 'true');
     load();
   });
-  url.addEventListener('input', () => setError(false));
+  url.addEventListener('input', () => {
+    setError(false);
+    if (!email) return;
+    const domain = url.value
+      .trim()
+      .replace(/^https?:\/\//i, '')
+      .replace(/^www\./i, '')
+      .split(/[/?#]/)[0];
+    email.placeholder = `email@${domain || 'yourwebsite.com'}`;
+  });
+  email?.addEventListener('input', () =>
+    email.setAttribute('aria-invalid', 'false'),
+  );
 }

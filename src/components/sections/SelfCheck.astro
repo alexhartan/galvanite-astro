@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Checkbox from '../ui/Checkbox.astro';
 import Container from '../ui/Container.astro';
 import GridMark from '../ui/GridMark.astro';
+import InlineField from '../ui/InlineField.astro';
 import Laptop from '../ui/Laptop.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
@@ -39,15 +40,15 @@ const checks = (await getCollection('checks')).sort(
             {heading}
           </h2>
         </hgroup>
-        <div class="relative pt-6 lg:col-start-1">
+        <div class="relative pt-2 lg:col-start-1">
           <div class="bg-line absolute top-0 -left-page-bleed h-px w-screen"></div>
           <GridMark class="absolute top-0 left-0" />
           <fieldset>
             <legend class="sr-only">Select the issues that ring true</legend>
-            <ul class="ml-5 grid gap-3 sm:grid-cols-2" role="list">
+            <ul class="grid sm:grid-cols-2" role="list">
               {checks.map(({ id: key, data }) => (
                 <li>
-                  <label class="group has-checked:border-glacier has-checked:bg-glacier-tint rounded-surface motion-ui flex h-full cursor-pointer items-center gap-4 border border-transparent p-5 transition-colors">
+                  <label class="group flex h-full cursor-pointer items-center gap-4 py-5 pr-5">
                     <Checkbox name="issues" value={key} />
                     <span class="text-graphite/80 group-hover:text-graphite group-has-checked:text-ocean motion-ui text-sm leading-snug font-medium text-balance transition-colors">
                       {data.statement}
@@ -57,6 +58,26 @@ const checks = (await getCollection('checks')).sort(
               ))}
             </ul>
           </fieldset>
+          <div data-report class="report-reveal mt-4">
+            <InlineField
+              id={`${id}-email`}
+              name="email"
+              type="email"
+              label="Work email"
+              placeholder="email@yourwebsite.com"
+              autocomplete="email"
+              inputmode="email"
+              action="Send the Report"
+              compact
+            />
+            <label class="group mt-0.5 flex min-h-11 w-fit cursor-pointer items-center gap-2.5">
+              <Checkbox name="audit" value="yes" size="sm" checked />
+              <span class="text-ocean text-base">
+                Include a free technical audit (SEO, AEO, Performance &
+                Accessibility)
+              </span>
+            </label>
+          </div>
         </div>
         <Laptop
           id={`${id}-url`}

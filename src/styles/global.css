@@ -1044,6 +1044,26 @@
   }
 }
 
+@utility report-reveal {
+  display: none;
+  transition:
+    opacity 400ms var(--ease-out-soft),
+    translate 400ms var(--ease-out-soft);
+  [data-site-preview]:has([name='issues']:checked):has(
+      [name='website']:not(:placeholder-shown)
+    )
+    & {
+    display: block;
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 @utility laptop-issues {
   top: calc(165 / 353 * 100%);
   right: calc(31 / 601 * 100%);
