@@ -101,7 +101,8 @@
   --text-panel: calc(var(--text-section) * 0.8333);
   --text-panel--line-height: var(--leading-heading);
   --text-panel--letter-spacing: var(--tracking-headline);
-  --text-stat: 3rem;
+  --text-stat: 2.8125rem;
+  --text-stat--letter-spacing: -0.01em;
   --text-stat-label: 1.0625rem;
   --text-stat-label--line-height: 1.1;
   --text-statement: clamp(2rem, 3.23vw, 3.875rem);
@@ -606,6 +607,12 @@
 
 @utility bleed-r {
   margin-right: calc(
+    -1 * (max(0px, (100vw - var(--container-page)) / 2) + var(--spacing-gutter))
+  );
+}
+
+@utility right-bleed {
+  right: calc(
     -1 * (max(0px, (100vw - var(--container-page)) / 2) + var(--spacing-gutter))
   );
 }
