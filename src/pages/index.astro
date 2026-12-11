@@ -54,9 +54,9 @@ const link = (id: SectionId) => {
   <Pricing label={label('engagements')} {...pricing} />
   <SectionLink {...link('why')} />
   <WhyGalvanite label={label('why')} {...why} />
+  <SelfCheck {...check} />
   <SectionLink {...link('faq')} />
   <Faq label={label('faq')} {...faq} />
-  <SelfCheck {...check} />
   <SiteFooter slot="footer" {...footer} />
   <SceneTuner />
 </BaseLayout>
