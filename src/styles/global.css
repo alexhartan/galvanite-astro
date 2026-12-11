@@ -65,7 +65,7 @@
   --text-answer: 0.8625rem;
   --text-faq: 1.1875rem;
   --text-faq--line-height: 1.556;
-  --text-feature: 0.8125rem;
+  --text-feature: 0.9rem;
   --text-copy-xs: 0.675rem;
   --text-copy-xs--line-height: 1.333;
   --text-copy-sm: 0.7875rem;
@@ -1209,11 +1209,21 @@
   clip-path: inset(0 0 0 calc(100% - 2.5rem) round 1.25rem);
   transition:
     opacity 400ms var(--ease-premium),
-    clip-path 600ms var(--ease-premium),
-    background-color 600ms var(--ease-premium);
+    clip-path 600ms var(--ease-premium);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: white;
+    opacity: 0;
+    transition: opacity 600ms var(--ease-premium);
+  }
   &:hover {
     clip-path: inset(0 round 1.25rem);
-    background: white;
+  }
+  &:hover::before {
+    opacity: 1;
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;
