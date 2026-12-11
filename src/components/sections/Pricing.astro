@@ -49,8 +49,8 @@ const tiers = {
 ---
 
 <Section id={id} tone="dark" data-scene-path={JSON.stringify(camera)}>
-  <SectionFrame inverted />
-  <div data-guide class="border-line-dark relative border-t">
+  <SectionFrame inverted top={false} />
+  <div data-guide class="relative">
     <Container class="pb-12 lg:pb-36">
       <Eyebrow id={`${id}-label`} inverted>
         {label}

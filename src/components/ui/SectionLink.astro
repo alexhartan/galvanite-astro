@@ -10,7 +10,7 @@ const { href, label, position, dark = false } = Astro.props;
 
 <div
   data-section-link={href}
-  class="pointer-events-none absolute inset-x-0 top-(--top) z-20 h-(--height) pb-(--offset) max-rail:hidden"
+  class="pointer-events-none absolute inset-x-0 hidden top-(--top) z-20 h-(--height) pb-(--offset)"
   style={`--slot: ${position}`}
 >
   <div class="h-(--lead)"></div>
