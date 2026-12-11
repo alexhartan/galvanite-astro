@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
+import GridMark from '../ui/GridMark.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
 interface Props {
@@ -37,7 +38,9 @@ const answer = 'text-graphite/80 text-answer px-5 pb-5 text-pretty prose-links';
         <h3 class="text-assess text-ocean pb-5 font-normal lg:pb-6">
           {heading}
         </h3>
-        <div class="grid gap-x-8 px-4 lg:grid-cols-2">
+        <div class="relative grid gap-x-8 px-4 pt-2 lg:grid-cols-2">
+          <div class="bg-line absolute top-0 -left-page-bleed h-px w-screen"></div>
+          <GridMark class="absolute top-0 left-0" />
           {columns.map((column) => (
             <div class="grid">
               <ul role="list" class="col-start-1 row-start-1">
