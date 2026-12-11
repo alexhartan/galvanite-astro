@@ -64,6 +64,80 @@ const links = [
       >
         Book a Call
       </CtaButton>
+      <button
+        type="button"
+        popovertarget="site-menu"
+        aria-label="Open menu"
+        class="group-data-light:text-ink focus-visible:outline-current motion-ui focus-ring pointer-events-auto -mr-2.5 -ml-2 flex size-11 cursor-pointer items-center justify-center text-white transition-colors md:hidden"
+      >
+        <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true">
+          <path d="M3 9h18M3 15h18" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </button>
+    </div>
+    <div
+      id="site-menu"
+      popover
+      class="mobile-menu from-space-950 to-space-900 pointer-events-auto fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto border-0 bg-linear-to-br p-0 text-white md:hidden"
+    >
+      <Container class="flex min-h-full flex-col pt-5.5 pb-10">
+        <div class="flex h-11 items-center justify-between">
+          <a
+            href={import.meta.env.BASE_URL}
+            aria-label="Galvanite home"
+            class="focus-visible:outline-current rounded-surface focus-ring -m-0.5 inline-flex size-11 items-center justify-center"
+          >
+            <Logo />
+          </a>
+          <button
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="hide"
+            aria-label="Close menu"
+            class="focus-visible:outline-current focus-ring -mr-2.5 flex size-11 cursor-pointer items-center justify-center"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              class="size-6"
+              aria-hidden="true"
+            >
+              <path
+                d="M5.5 5.5l13 13M18.5 5.5l-13 13"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+            </svg>
+          </button>
+        </div>
+        <nav aria-label="Mobile" class="mt-16">
+          <ul role="list" class="border-line-dark border-t">
+            {links.map(({ href, label }, index) => (
+              <li
+                data-menu-item
+                class="border-line-dark border-b"
+                style={`--delay: ${80 + index * 60}ms`}
+              >
+                <a
+                  href={href}
+                  class="text-section focus-visible:outline-current focus-ring text-frost hover:text-white motion-ui flex min-h-11 items-center py-5 transition-colors"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div
+          data-menu-item
+          class="mt-auto pt-12"
+          style={`--delay: ${80 + links.length * 60}ms`}
+        >
+          <CtaButton href={ctaHref} link="h-12 px-8">
+            Book a Call
+          </CtaButton>
+        </div>
+      </Container>
     </div>
     <GridMark
       inverted
@@ -77,4 +151,10 @@ const links = [
 
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   if (nav) initNavTone(nav);
+  const menu = document.querySelector<HTMLElement>('#site-menu');
+  menu
+    ?.querySelectorAll('a')
+    .forEach((link) =>
+      link.addEventListener('click', () => menu.hidePopover()),
+    );
 </script>
