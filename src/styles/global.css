@@ -81,6 +81,8 @@
   --text-benefit-xl: calc(var(--text-benefit) * 1.05);
   --text-benefit-xl--line-height: 1.04;
   --text-benefit-xl--letter-spacing: var(--tracking-snug);
+  --text-quote: 1.375rem;
+  --text-quote--line-height: 1.4;
   --text-card: clamp(1.3125rem, 5.35cqw, 2.375rem);
   --text-card--line-height: 1.13;
   --text-card--letter-spacing: var(--tracking-title);
