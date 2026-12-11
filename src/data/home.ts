@@ -44,7 +44,7 @@ export const wins = {
     },
     {
       value: '3.62x',
-      label: 'Boost in organic search traffic,\nwithin the first two months',
+      label: 'Boost in organic search traffic,\nwithin two months',
       href: '#',
     },
   ],

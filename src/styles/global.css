@@ -103,7 +103,7 @@
   --text-panel--letter-spacing: var(--tracking-headline);
   --text-stat: 2.8125rem;
   --text-stat--letter-spacing: -0.01em;
-  --text-stat-label: 1.0625rem;
+  --text-stat-label: 0.9375rem;
   --text-stat-label--line-height: 1.1;
   --text-statement: clamp(2rem, 3.23vw, 3.875rem);
   --text-statement--line-height: var(--leading-statement);
