@@ -27,10 +27,9 @@ for (const { text, strong } of parts) {
     }
   }
 }
-const reveal = letterIndex + 6;
 ---
 
-<p data-reveal class={className} style={`--n: ${reveal}`}>
+<p data-reveal class={className} style={`--count: ${letterIndex}`}>
   <span class="sr-only">{fullText}</span>
   {words.map((item) =>
     'space' in item ? (

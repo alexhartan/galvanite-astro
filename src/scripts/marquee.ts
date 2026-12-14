@@ -1,4 +1,5 @@
 import { reducedMotion } from './env';
+import { lab } from './lab';
 
 const BASE_SPEED = 40;
 const SCROLL_BOOST = 0.8;
@@ -49,7 +50,7 @@ export function initMarquee(root: HTMLElement) {
     track.style.setProperty('--x', `${(x + enter).toFixed(2)}px`);
     slides.forEach((slide, index) => {
       slide.style.translate = squeeze
-        ? `${(-index * gap * squeeze).toFixed(2)}px 0`
+        ? `${((lab.reverse ? slides.length / 2 - 1 - index : -index) * gap * squeeze).toFixed(2)}px 0`
         : '';
     });
   };
@@ -78,7 +79,7 @@ export function initMarquee(root: HTMLElement) {
           ? 0
           : BASE_SPEED * (1 + boost * SCROLL_BOOST);
       speed += (target - speed) * (1 - Math.exp(-SPEED_EASE * dt));
-      x -= speed * dt;
+      x -= speed * dt * (lab.reverse ? -1 : 1);
       paint();
     }
     frame = visible ? requestAnimationFrame(step) : 0;
@@ -150,8 +151,11 @@ export function initMarquee(root: HTMLElement) {
   measure();
   const box = root.getBoundingClientRect();
   if (!reducedMotion.matches && box.top > window.innerHeight) {
-    enter = enterFrom = window.innerWidth - box.left;
-    enterTo = (track.parentElement?.clientWidth ?? 0) / 3;
+    const width = track.parentElement?.clientWidth ?? 0;
+    enter = enterFrom = lab.reverse
+      ? -(box.left + width)
+      : window.innerWidth - box.left;
+    enterTo = (lab.reverse ? -width : width) / 3;
     gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     squeeze = 1;
     paint();

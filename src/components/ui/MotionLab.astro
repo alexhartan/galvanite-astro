@@ -1,0 +1,120 @@
+---
+const ranges = [
+  { key: 'revealWave', label: 'Reveal wave', min: 1, max: 24, step: 1 },
+  { key: 'revealSpeed', label: 'Reveal speed', min: 0.5, max: 10, step: 0.1 },
+  { key: 'revealRange', label: 'Reveal scroll', min: 0.2, max: 3, step: 0.05 },
+  { key: 'flareSpread', label: 'Flare spread', min: 0, max: 1, step: 0.01 },
+];
+const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
+---
+
+<details
+  data-lab
+  hidden
+  class="bg-space-950/85 fixed bottom-4 left-4 z-40 w-80 rounded-xl text-sm text-white backdrop-blur-md"
+>
+  <summary class="flex min-h-11 cursor-pointer items-center px-4 font-semibold">
+    Motion lab
+  </summary>
+  <div class="grid gap-2 px-4 pb-4">
+    <label class="flex min-h-11 cursor-pointer items-center gap-2">
+      <input type="checkbox" data-lab-key="reverse" class="size-4" />
+      Reverse case study marquee
+    </label>
+    {ranges.map(({ key, label, min, max, step }) => (
+      <label class={row}>
+        <span>{label}</span>
+        <input
+          type="range"
+          data-lab-key={key}
+          min={min}
+          max={max}
+          step={step}
+          class="min-h-11 w-full"
+        />
+        <output data-lab-out={key} class="text-right tabular-nums" />
+      </label>
+    ))}
+    <p class="text-2xs text-white/60">
+      Marquee and reveal changes apply after reload.
+    </p>
+    <div class="flex gap-2">
+      <button
+        type="button"
+        data-lab-reset
+        class="min-h-11 flex-1 cursor-pointer rounded-lg bg-white/10 hover:bg-white/20"
+      >
+        Reset
+      </button>
+      <button
+        type="button"
+        data-lab-reload
+        class="min-h-11 flex-1 cursor-pointer rounded-lg bg-white/10 hover:bg-white/20"
+      >
+        Reload
+      </button>
+      <button
+        type="button"
+        data-lab-hide
+        class="min-h-11 flex-1 cursor-pointer rounded-lg bg-white/10 hover:bg-white/20"
+      >
+        Hide
+      </button>
+    </div>
+  </div>
+</details>
+
+<script>
+  import { LAB_DEFAULTS, lab, setLab, type Lab } from '../../scripts/lab';
+
+  const panel = document.querySelector<HTMLDetailsElement>('[data-lab]');
+  const FLAG = 'galvanite-lab-open';
+  const params = new URLSearchParams(location.search);
+  const flag = (on?: boolean) => {
+    try {
+      if (on === true) localStorage.setItem(FLAG, '1');
+      if (on === false) localStorage.removeItem(FLAG);
+      return localStorage.getItem(FLAG) === '1';
+    } catch {
+      return Boolean(on);
+    }
+  };
+  const open = params.has('lab') ? flag(true) : flag();
+  if (panel && (open || params.has('lab'))) {
+    panel.hidden = false;
+    const inputs = [
+      ...panel.querySelectorAll<HTMLInputElement>('[data-lab-key]'),
+    ];
+    const sync = () => {
+      for (const input of inputs) {
+        const key = input.dataset.labKey as keyof Lab;
+        if (input.type === 'checkbox') input.checked = Boolean(lab[key]);
+        else input.value = String(lab[key]);
+        const out = panel.querySelector(`[data-lab-out="${key}"]`);
+        if (out) out.textContent = String(lab[key]);
+      }
+    };
+    for (const input of inputs) {
+      input.addEventListener('input', () => {
+        const key = input.dataset.labKey as keyof Lab;
+        setLab({
+          [key]:
+            input.type === 'checkbox' ? input.checked : Number(input.value),
+        });
+        sync();
+      });
+    }
+    panel.querySelector('[data-lab-reset]')?.addEventListener('click', () => {
+      setLab({ ...LAB_DEFAULTS });
+      sync();
+    });
+    panel
+      .querySelector('[data-lab-reload]')
+      ?.addEventListener('click', () => location.reload());
+    panel.querySelector('[data-lab-hide]')?.addEventListener('click', () => {
+      flag(false);
+      panel.hidden = true;
+    });
+    sync();
+  }
+</script>

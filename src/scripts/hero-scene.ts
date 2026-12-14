@@ -1,3 +1,4 @@
+import { lab } from './lab';
 import savedCamera from './hero-camera.json';
 import savedSteps from './home-steps.json';
 import { reducedMotion } from './env';
@@ -244,6 +245,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
   const uStarZoom = uniform('uStarZoom');
   const uIntro = uniform('uIntro');
   const uTime = uniform('uTime');
+  const uFlareSpread = uniform('uFlareSpread');
   const uCamPan = uniform('uCamPan');
   const uCamRot = uniform('uCamRot');
   const uCamZoom = uniform('uCamZoom');
@@ -274,6 +276,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
       gl.uniform1f(uSun, pose.sunrise);
       gl.uniform1f(uIntro, intro);
       gl.uniform1f(uTime, time);
+      gl.uniform1f(uFlareSpread, lab.flareSpread);
       gl.uniform2f(uPointer, pointerX, pointerY);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },

@@ -1,6 +1,6 @@
 import { reducedMotion } from './env';
+import { lab } from './lab';
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-const OMEGA = 3;
 const large = window.matchMedia('(min-width: 120rem)');
 
 export function initReveal(element: HTMLElement) {
@@ -16,7 +16,9 @@ export function initReveal(element: HTMLElement) {
     const top = section.getBoundingClientRect().top;
     const start = height * 0.75;
     const range =
-      section === element ? height * 0.35 : start * (large.matches ? 0.55 : 1);
+      (section === element
+        ? height * 0.35
+        : start * (large.matches ? 0.55 : 1)) * lab.revealRange;
     const end =
       window.scrollY + height >= document.documentElement.scrollHeight - 2;
     target = Math.max(
@@ -32,8 +34,9 @@ export function initReveal(element: HTMLElement) {
   const step = (now: number) => {
     const dt = Math.min((now - last) / 1000, 1 / 30);
     last = now;
+    const omega = lab.revealSpeed;
     velocity +=
-      (OMEGA * OMEGA * (target - position) - 2 * OMEGA * velocity) * dt;
+      (omega * omega * (target - position) - 2 * omega * velocity) * dt;
     position += velocity * dt;
     if (Math.abs(target - position) < 0.0005 && Math.abs(velocity) < 0.001) {
       position = target;
