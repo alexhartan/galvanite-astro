@@ -1,0 +1,9 @@
+{
+  "reverse": false,
+  "sayDuration": 900,
+  "sayStagger": 70,
+  "sayRise": 100,
+  "sayBeat": 220,
+  "sayTrigger": 30,
+  "flareSpread": 0.5
+}
