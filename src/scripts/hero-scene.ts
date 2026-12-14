@@ -177,6 +177,7 @@ function blend(a: Shot, b: Shot, t: number, fade = t): Shot {
 }
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+const VIGNETTE_FADE = 0.12;
 const smoothstep = (min: number, max: number, value: number) => {
   const t = clamp01((value - min) / (max - min));
   return t * t * (3 - 2 * t);
@@ -246,6 +247,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
   const uIntro = uniform('uIntro');
   const uTime = uniform('uTime');
   const uFlareSpread = uniform('uFlareSpread');
+  const uVignette = uniform('uVignette');
   const uCamPan = uniform('uCamPan');
   const uCamRot = uniform('uCamRot');
   const uCamZoom = uniform('uCamZoom');
@@ -265,6 +267,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
       pointerY: number,
       pose: CameraPose,
       stars: CameraPath['stars'],
+      vignette = 1,
     ) {
       gl.uniform2f(uStars, stars.x, stars.y);
       gl.uniform1f(uStarRot, stars.rotation);
@@ -277,6 +280,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
       gl.uniform1f(uIntro, intro);
       gl.uniform1f(uTime, time);
       gl.uniform1f(uFlareSpread, lab.flareSpread);
+      gl.uniform1f(uVignette, vignette);
       gl.uniform2f(uPointer, pointerX, pointerY);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
@@ -465,6 +469,9 @@ export function initHeroScene(
         pointer.y,
         shot.pose,
         shot.stars,
+        zoneActive
+          ? 0
+          : 1 - smoothstep(0, window.innerHeight * VIGNETTE_FADE, scroll),
       );
       mirror?.(alpha);
       canvas.toggleAttribute('data-ready', true);
