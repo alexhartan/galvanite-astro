@@ -628,23 +628,28 @@
   right: -100vw;
 }
 
-@utility say-mask {
-  overflow-y: clip;
-  padding-block: 0.08em 0.14em;
-  margin-block: -0.08em -0.14em;
-}
-
-@utility say-word {
-  --say-delay: calc(var(--w) * var(--say-stagger) + var(--b) * var(--say-beat));
-  transition:
-    translate var(--say-duration) var(--ease-out-expo) var(--say-delay),
-    opacity calc(var(--say-duration) * 0.6) var(--ease-out-soft)
-      var(--say-delay);
-  [data-say='hidden'] & {
-    translate: 0 var(--say-rise);
-    opacity: 0;
-    transition: none;
-  }
+@utility reveal-letter {
+  --span: var(--reveal-wave, 6);
+  --t: clamp(
+    0,
+    (var(--p, 1) * (var(--count) + var(--span)) - var(--i)) / var(--span),
+    1
+  );
+  --edge: color-mix(
+    in oklab,
+    var(--color-glacier) calc(clamp(0, var(--t) / 0.12, 1) * 100%),
+    transparent
+  );
+  --wave: color-mix(
+    in oklab,
+    var(--color-azure-deep) calc(clamp(0, (var(--t) - 0.12) / 0.13, 1) * 100%),
+    var(--edge)
+  );
+  color: color-mix(
+    in oklab,
+    currentColor calc(clamp(0, var(--t) * 5 - 3, 1) * 100%),
+    var(--wave)
+  );
 }
 
 @utility motion-ui {
@@ -1301,6 +1306,16 @@
   initial-value: white;
 }
 
+@utility headline-display {
+  font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--font-weight-extralight);
+  @variant lg {
+    font-size: var(--text-display-mission);
+  }
+}
+
 @utility work-theme {
   transition:
     background-color 600ms var(--ease-premium),
@@ -1308,7 +1323,7 @@
     --color-ocean 600ms var(--ease-premium),
     --color-line 600ms var(--ease-premium),
     --color-grid 600ms var(--ease-premium);
-  & [data-say-text] {
+  & [data-reveal] {
     transition: opacity 600ms var(--ease-premium);
   }
   @media (hover: hover) and (pointer: fine) {
@@ -1318,7 +1333,7 @@
       --color-line: var(--color-line-dark);
       --color-grid: white;
       background-color: var(--color-space-950);
-      & [data-say-text] {
+      & [data-reveal] {
         opacity: 0.3;
       }
       & .group\/case:not(:hover) .case-photo {

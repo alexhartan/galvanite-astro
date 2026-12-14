@@ -18,13 +18,11 @@ const read = (): Lab => {
 
 export const lab: Lab = read();
 
-const apply = () => {
-  const style = document.documentElement.style;
-  style.setProperty('--say-duration', `${lab.sayDuration}ms`);
-  style.setProperty('--say-stagger', `${lab.sayStagger}ms`);
-  style.setProperty('--say-rise', `${lab.sayRise}%`);
-  style.setProperty('--say-beat', `${lab.sayBeat}ms`);
-};
+const apply = () =>
+  document.documentElement.style.setProperty(
+    '--reveal-wave',
+    String(lab.revealWave),
+  );
 apply();
 
 export function setLab(patch: Partial<Lab>) {
