@@ -20,6 +20,7 @@ uniform float uStarLock;
 uniform float uStarZoom;
 uniform float uIntro;
 uniform float uTime;
+uniform float uFlareSpread;
 
 const float RADIUS = 0.95;
 
@@ -187,13 +188,14 @@ void main() {
   float flare = uIntro * breath * emerge;
   float spread = smoothstep(0.2, 0.6, p);
   vec3 pink = vec3(1.0, 0.8, 0.86);
-  vec3 flares = ghost(screen, sunScreen + axis * 0.25 * p, 0.04 + 0.42 * p, 0.05, 0.18, pink);
-  flares += ghost(screen, sunScreen + axis * 0.04 * p, 0.35 * p, 0.04, 0.2 * rise, pink);
-  flares += ghost(screen, sunScreen + axis * 0.45, 0.17, 0.18, 0.28, vec3(0.9, 0.9, 1.0)) * spread;
-  flares += ghost(screen, sunScreen + axis * 0.72, 0.035, 0.5, 0.3, vec3(0.5, 1.0, 0.9)) * spread;
-  flares += ghost(screen, sunScreen + axis * 1.2, 0.225, 0.26, 0.32, pink) * spread;
-  flares += ghost(screen, sunScreen + axis * 1.55, 0.06, 0.3, 0.3, vec3(0.75, 0.7, 1.0)) * spread;
-  flares += ghost(screen, sunScreen - axis * 0.25, 0.17, 0.14, 0.24, vec3(0.9, 0.92, 1.0)) * spread;
+  float far = 2.0 * uFlareSpread;
+  vec3 flares = ghost(screen, sunScreen + axis * 0.25 * p * far, 0.04 + 0.42 * p, 0.05, 0.18, pink);
+  flares += ghost(screen, sunScreen + axis * 0.04 * p * far, 0.35 * p, 0.04, 0.2 * rise, pink);
+  flares += ghost(screen, sunScreen + axis * 0.45 * far, 0.17, 0.18, 0.28, vec3(0.9, 0.9, 1.0)) * spread;
+  flares += ghost(screen, sunScreen + axis * 0.72 * far, 0.035, 0.5, 0.3, vec3(0.5, 1.0, 0.9)) * spread;
+  flares += ghost(screen, sunScreen + axis * 1.2 * far, 0.225, 0.26, 0.32, pink) * spread;
+  flares += ghost(screen, sunScreen + axis * 1.55 * far, 0.06, 0.3, 0.3, vec3(0.75, 0.7, 1.0)) * spread;
+  flares += ghost(screen, sunScreen - axis * 0.25 * far, 0.17, 0.14, 0.24, vec3(0.9, 0.92, 1.0)) * spread;
   col += flares * flare;
 
   col *= 1.0 - 0.35 * smoothstep(0.6, 1.5, length((screen - pivot) / pivot));

@@ -629,7 +629,12 @@
 }
 
 @utility reveal-letter {
-  --t: clamp(0, (var(--p, 1) * var(--n) - var(--i)) / 6, 1);
+  --span: var(--reveal-wave, 6);
+  --t: clamp(
+    0,
+    (var(--p, 1) * (var(--count) + var(--span)) - var(--i)) / var(--span),
+    1
+  );
   --edge: color-mix(
     in oklab,
     var(--color-glacier) calc(clamp(0, var(--t) / 0.12, 1) * 100%),
@@ -1165,7 +1170,7 @@
     inset: 0;
     z-index: -1;
     opacity: 0;
-    transition: opacity 650ms var(--ease-premium);
+    transition: opacity 575ms var(--ease-premium);
     pointer-events: none;
   }
   &::before {
@@ -1205,8 +1210,8 @@
   border-radius: 9999px;
   clip-path: inset(0 0 0 calc(100% - 2.5rem) round 1.25rem);
   transition:
-    opacity 400ms var(--ease-premium),
-    clip-path 600ms var(--ease-premium);
+    opacity 350ms var(--ease-premium),
+    clip-path 525ms var(--ease-premium);
   &::before {
     content: '';
     position: absolute;
@@ -1214,7 +1219,7 @@
     z-index: -1;
     background: white;
     opacity: 0;
-    transition: opacity 600ms var(--ease-premium);
+    transition: opacity 525ms var(--ease-premium);
   }
   &:hover {
     clip-path: inset(0 round 1.25rem);
