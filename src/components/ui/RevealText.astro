@@ -5,60 +5,56 @@ interface Props {
 }
 const { parts, class: className } = Astro.props;
 const fullText = parts.map(({ text }) => text).join('');
-let letterIndex = 0;
-type Run = { strong?: boolean; letters: { char: string; index: number }[] };
-const words: ({ space: string } | { runs: Run[] })[] = [];
-let word: { runs: Run[] } | null = null;
+type Run = { strong?: boolean; text: string };
+const words: (
+  { space: string } | { runs: Run[]; index: number; beat: number }
+)[] = [];
+let word: { runs: Run[]; index: number; beat: number } | null = null;
+let count = 0;
+let beat = 0;
 for (const { text, strong } of parts) {
+  if (strong) beat = 1;
   for (const part of text.split(/(\s+)/).filter(Boolean)) {
     if (/^\s+$/.test(part)) {
       words.push({ space: part });
       word = null;
       continue;
     }
-    const run = {
-      strong,
-      letters: [...part].map((char) => ({ char, index: letterIndex++ })),
-    };
-    if (word) word.runs.push(run);
+    if (word) word.runs.push({ strong, text: part });
     else {
-      word = { runs: [run] };
+      word = { runs: [{ strong, text: part }], index: count++, beat };
       words.push(word);
     }
   }
 }
 ---
 
-<p data-reveal class={className} style={`--count: ${letterIndex}`}>
+<p data-say-text class={className}>
   <span class="sr-only">{fullText}</span>
   {words.map((item) =>
     'space' in item ? (
       item.space
     ) : (
-      <span class="inline-block whitespace-nowrap" aria-hidden="true">
-        {item.runs.map(({ strong, letters }) => {
-          const Tag = strong ? 'strong' : 'span';
-          return (
-            <Tag class:list={[strong && 'font-medium']}>
-              {letters.map(({ char, index }) => (
-                <span class="reveal-letter" style={`--i: ${index}`}>
-                  {char}
-                </span>
-              ))}
-            </Tag>
-          );
-        })}
+      <span class="say-mask inline-block" aria-hidden="true">
+        <span
+          class="say-word inline-block whitespace-nowrap"
+          style={`--w: ${item.index}; --b: ${item.beat}`}
+        >
+          {item.runs.map(({ strong, text }) =>
+            strong ? <strong class="font-medium">{text}</strong> : text,
+          )}
+        </span>
       </span>
     ),
   )}
 </p>
 
 <script>
-  import { initReveal } from '../../scripts/letter-reveal';
+  import { initSay } from '../../scripts/say-reveal';
 
   for (const element of document.querySelectorAll<HTMLElement>(
-    '[data-reveal]',
+    '[data-say-text]',
   )) {
-    initReveal(element);
+    initSay(element);
   }
 </script>

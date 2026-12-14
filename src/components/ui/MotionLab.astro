@@ -1,10 +1,49 @@
 ---
 const ranges = [
-  { key: 'revealWave', label: 'Reveal wave', min: 1, max: 24, step: 1 },
-  { key: 'revealSpeed', label: 'Reveal speed', min: 0.5, max: 10, step: 0.1 },
-  { key: 'revealRange', label: 'Reveal scroll', min: 0.2, max: 3, step: 0.05 },
-  { key: 'flareSpread', label: 'Flare spread', min: 0, max: 1, step: 0.01 },
+  {
+    key: 'sayDuration',
+    label: 'Word duration',
+    min: 300,
+    max: 1600,
+    step: 10,
+    unit: 'ms',
+  },
+  {
+    key: 'sayStagger',
+    label: 'Word stagger',
+    min: 0,
+    max: 200,
+    step: 5,
+    unit: 'ms',
+  },
+  { key: 'sayRise', label: 'Rise depth', min: 0, max: 120, step: 5, unit: '%' },
+  {
+    key: 'sayBeat',
+    label: 'Emphasis beat',
+    min: 0,
+    max: 800,
+    step: 10,
+    unit: 'ms',
+  },
+  {
+    key: 'sayTrigger',
+    label: 'Trigger point',
+    min: 0,
+    max: 60,
+    step: 1,
+    unit: '%',
+  },
+  {
+    key: 'flareSpread',
+    label: 'Flare spread',
+    min: 0,
+    max: 1,
+    step: 0.01,
+    unit: '',
+  },
 ];
+const button =
+  'min-h-11 flex-1 cursor-pointer rounded-lg bg-white/10 px-2 hover:bg-white/20';
 const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
 ---
 
@@ -38,7 +77,7 @@ const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
       <input type="checkbox" data-lab-key="reverse" class="size-4" />
       Reverse case study marquee
     </label>
-    {ranges.map(({ key, label, min, max, step }) => (
+    {ranges.map(({ key, label, min, max, step, unit }) => (
       <label class={row}>
         <span>{label}</span>
         <input
@@ -49,40 +88,46 @@ const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
           step={step}
           class="min-h-11 w-full"
         />
-        <output data-lab-out={key} class="text-right tabular-nums" />
+        <output
+          data-lab-out={key}
+          data-unit={unit}
+          class="text-right tabular-nums"
+        />
       </label>
     ))}
     <p class="text-2xs text-white/60">
-      Marquee and reveal changes apply after reload.
+      Mission reveal changes apply on Replay. Marquee changes apply after
+      reload.
     </p>
     <div class="flex gap-2">
-      <button
-        type="button"
-        data-lab-reset
-        class="min-h-11 flex-1 cursor-pointer rounded-lg bg-white/10 hover:bg-white/20"
-      >
-        Reset
+      <button type="button" data-lab-replay class={button}>
+        Replay
       </button>
-      <button
-        type="button"
-        data-lab-reload
-        class="min-h-11 flex-1 cursor-pointer rounded-lg bg-white/10 hover:bg-white/20"
-      >
+      <button type="button" data-lab-reload class={button}>
         Reload
       </button>
-      <button
-        type="button"
-        data-lab-hide
-        class="min-h-11 flex-1 cursor-pointer rounded-lg bg-white/10 hover:bg-white/20"
-      >
+      <button type="button" data-lab-hide class={button}>
         Hide
       </button>
     </div>
+    <div class="flex gap-2">
+      <button type="button" data-lab-set class={button}>
+        Set default
+      </button>
+      <button type="button" data-lab-load class={button}>
+        Load default
+      </button>
+    </div>
+    <button type="button" data-lab-push class={button}>
+      Push to homepage
+    </button>
+    <p data-lab-note role="status" class="text-2xs min-h-5 text-white/70"></p>
   </div>
 </details>
 
 <script>
   import { LAB_DEFAULTS, lab, setLab, type Lab } from '../../scripts/lab';
+  import { reducedMotion } from '../../scripts/env';
 
   const panel = document.querySelector<HTMLDetailsElement>('[data-lab]');
   const FLAG = 'galvanite-lab-open';
@@ -97,6 +142,10 @@ const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
     }
   };
   const open = params.has('lab') ? flag(true) : flag();
+  const DEFAULT_KEY = 'galvanite-lab-default';
+  const TOKEN_KEY = 'github-token';
+  const DISPATCH_URL =
+    'https://api.github.com/repos/alexhartan/galvanite-astro/actions/workflows/camera-default.yml/dispatches';
   const AUTH_KEY = 'scene-tuner-auth';
   const AUTH_HASH =
     'd46f97c0094d06735e9be9a1d3409ce2c4d73ca09981a6d1736d1a47cd5bb588';
@@ -125,8 +174,8 @@ const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
         const key = input.dataset.labKey as keyof Lab;
         if (input.type === 'checkbox') input.checked = Boolean(lab[key]);
         else input.value = String(lab[key]);
-        const out = panel.querySelector(`[data-lab-out="${key}"]`);
-        if (out) out.textContent = String(lab[key]);
+        const out = panel.querySelector<HTMLElement>(`[data-lab-out="${key}"]`);
+        if (out) out.textContent = `${lab[key]}${out.dataset.unit ?? ''}`;
       }
     };
     for (const input of inputs) {
@@ -139,10 +188,68 @@ const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
         sync();
       });
     }
-    panel.querySelector('[data-lab-reset]')?.addEventListener('click', () => {
-      setLab({ ...LAB_DEFAULTS });
-      sync();
+    const note = panel.querySelector('[data-lab-note]')!;
+    const say = (text: string) => {
+      note.textContent = text;
+      setTimeout(() => {
+        if (note.textContent === text) note.textContent = '';
+      }, 4000);
+    };
+    panel.querySelector('[data-lab-replay]')?.addEventListener('click', () => {
+      if (reducedMotion.matches) say('Reduced motion is on.');
+      window.dispatchEvent(new CustomEvent('lab-replay'));
     });
+    panel.querySelector('[data-lab-set]')?.addEventListener('click', () => {
+      try {
+        localStorage.setItem(DEFAULT_KEY, JSON.stringify(lab));
+        say('Default set.');
+      } catch {
+        say('Could not set default.');
+      }
+    });
+    panel.querySelector('[data-lab-load]')?.addEventListener('click', () => {
+      let saved: Partial<Lab> | null = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(DEFAULT_KEY) ?? 'null');
+      } catch {}
+      setLab({ ...LAB_DEFAULTS, ...saved });
+      sync();
+      say(saved ? 'Default loaded.' : 'Homepage values loaded.');
+    });
+    panel
+      .querySelector('[data-lab-push]')
+      ?.addEventListener('click', async () => {
+        let token = '';
+        try {
+          token = localStorage.getItem(TOKEN_KEY) ?? '';
+        } catch {}
+        if (!token) {
+          token =
+            prompt('GitHub token (Actions: read and write)')?.trim() ?? '';
+          if (!token) return;
+        }
+        say('Publishing...');
+        const response = await fetch(DISPATCH_URL, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            ref: 'main',
+            inputs: { lab: JSON.stringify(lab) },
+          }),
+        }).catch(() => null);
+        try {
+          if (response?.ok) localStorage.setItem(TOKEN_KEY, token);
+          else if (response) localStorage.removeItem(TOKEN_KEY);
+        } catch {}
+        say(
+          response?.ok
+            ? 'Publishing, live in about 1 minute.'
+            : 'Could not publish.',
+        );
+      });
     panel
       .querySelector('[data-lab-reload]')
       ?.addEventListener('click', () => location.reload());

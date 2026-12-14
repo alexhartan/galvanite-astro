@@ -628,28 +628,23 @@
   right: -100vw;
 }
 
-@utility reveal-letter {
-  --span: var(--reveal-wave, 6);
-  --t: clamp(
-    0,
-    (var(--p, 1) * (var(--count) + var(--span)) - var(--i)) / var(--span),
-    1
-  );
-  --edge: color-mix(
-    in oklab,
-    var(--color-glacier) calc(clamp(0, var(--t) / 0.12, 1) * 100%),
-    transparent
-  );
-  --wave: color-mix(
-    in oklab,
-    var(--color-azure-deep) calc(clamp(0, (var(--t) - 0.12) / 0.13, 1) * 100%),
-    var(--edge)
-  );
-  color: color-mix(
-    in oklab,
-    currentColor calc(clamp(0, var(--t) * 5 - 3, 1) * 100%),
-    var(--wave)
-  );
+@utility say-mask {
+  overflow-y: clip;
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
+}
+
+@utility say-word {
+  --say-delay: calc(var(--w) * var(--say-stagger) + var(--b) * var(--say-beat));
+  transition:
+    translate var(--say-duration) var(--ease-out-expo) var(--say-delay),
+    opacity calc(var(--say-duration) * 0.6) var(--ease-out-soft)
+      var(--say-delay);
+  [data-say='hidden'] & {
+    translate: 0 var(--say-rise);
+    opacity: 0;
+    transition: none;
+  }
 }
 
 @utility motion-ui {
