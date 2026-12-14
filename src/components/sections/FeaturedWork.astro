@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import CaseCard from '../ui/CaseCard.astro';
 import Container from '../ui/Container.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import GridMark from '../ui/GridMark.astro';
 
 interface Props {
   id?: string;
@@ -26,10 +25,7 @@ const cases = (await getCollection('caseStudies')).sort(
     data-parallax-frame="[data-guide]"
     class="translate-y-(--shift)"
   >
-    <div class="border-line relative border-t pt-12 lg:pt-20">
-      <Container class="pointer-events-none absolute inset-x-0 top-0">
-        <GridMark class="left-gutter absolute top-0" />
-      </Container>
+    <div class="relative">
       <Container>
         <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
       </Container>
