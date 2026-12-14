@@ -30,7 +30,7 @@ export const mission = {
 };
 
 export const wins = {
-  heading: 'Notable client wins',
+  heading: 'Client Wins',
   stats: [
     {
       value: '$120M+',
@@ -50,7 +50,7 @@ export const wins = {
   ],
 };
 
-export const pricing = { heading: 'Ways to work together' };
+export const pricing = { heading: "Let's Work Together" };
 
 export const why = {
   heading: 'Built with intent',
