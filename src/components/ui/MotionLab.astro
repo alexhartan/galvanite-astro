@@ -16,7 +16,24 @@ const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
   <summary class="flex min-h-11 cursor-pointer items-center px-4 font-semibold">
     Motion lab
   </summary>
-  <div class="grid gap-2 px-4 pb-4">
+  <form data-lab-login hidden class="grid gap-2 px-4 pb-4">
+    <label for="lab-password">Password</label>
+    <input
+      id="lab-password"
+      type="password"
+      autocomplete="current-password"
+      required
+      class="min-h-11 w-full rounded-lg bg-white/10 px-3 focus-visible:outline-2 focus-visible:outline-white"
+    />
+    <p data-lab-status role="status" class="text-2xs min-h-5 text-white/70"></p>
+    <button
+      type="submit"
+      class="min-h-11 cursor-pointer rounded-lg bg-white/10 hover:bg-white/20"
+    >
+      Unlock
+    </button>
+  </form>
+  <div data-lab-controls hidden class="grid gap-2 px-4 pb-4">
     <label class="flex min-h-11 cursor-pointer items-center gap-2">
       <input type="checkbox" data-lab-key="reverse" class="size-4" />
       Reverse case study marquee
@@ -80,8 +97,26 @@ const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
     }
   };
   const open = params.has('lab') ? flag(true) : flag();
-  if (panel && (open || params.has('lab'))) {
-    panel.hidden = false;
+  const AUTH_KEY = 'scene-tuner-auth';
+  const AUTH_HASH =
+    'd46f97c0094d06735e9be9a1d3409ce2c4d73ca09981a6d1736d1a47cd5bb588';
+  const hash = async (value: string) =>
+    [
+      ...new Uint8Array(
+        await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)),
+      ),
+    ]
+      .map((byte) => byte.toString(16).padStart(2, '0'))
+      .join('');
+  const authed = () => {
+    try {
+      return localStorage.getItem(AUTH_KEY) === AUTH_HASH;
+    } catch {
+      return false;
+    }
+  };
+  const start = (panel: HTMLDetailsElement) => {
+    panel.querySelector<HTMLElement>('[data-lab-controls]')!.hidden = false;
     const inputs = [
       ...panel.querySelectorAll<HTMLInputElement>('[data-lab-key]'),
     ];
@@ -116,5 +151,29 @@ const row = 'grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2';
       panel.hidden = true;
     });
     sync();
+  };
+  if (panel && open) {
+    panel.hidden = false;
+    if (authed()) start(panel);
+    else {
+      const login = panel.querySelector<HTMLFormElement>('[data-lab-login]')!;
+      const input = login.querySelector('input')!;
+      const status = login.querySelector('[data-lab-status]')!;
+      login.hidden = false;
+      panel.open = true;
+      login.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if ((await hash(input.value)) !== AUTH_HASH) {
+          status.textContent = 'Wrong password.';
+          input.select();
+          return;
+        }
+        try {
+          localStorage.setItem(AUTH_KEY, AUTH_HASH);
+        } catch {}
+        login.remove();
+        start(panel);
+      });
+    }
   }
 </script>
