@@ -21,6 +21,7 @@ uniform float uStarZoom;
 uniform float uIntro;
 uniform float uTime;
 uniform float uFlareSpread;
+uniform float uVignette;
 
 const float RADIUS = 0.95;
 
@@ -135,8 +136,8 @@ void main() {
   col += vec3(0.025, 0.045, 0.12) * smoothstep(0.35, 0.85, fbm(skyUv * 1.7 + 4.0));
   float scatter = exp(-ds * mix(5.0, 1.5, rise)) * power;
   float starlight = stars(skyUv, 46.0) + 0.55 * stars(skyUv + 3.7, 110.0);
-  col += vec3(0.8, 0.88, 1.0) * starlight * 1.5 * (1.0 - smoothstep(0.02, 0.4, p)) / (1.0 + scatter / breath * 6.0);
-  col += vec3(0.78, 0.9, 1.0) * sparkle(skyUv, 46.0) * 0.9 * (1.0 - smoothstep(0.02, 0.4, p)) / (1.0 + scatter / breath * 6.0);
+  vec3 sky = vec3(0.8, 0.88, 1.0) * starlight * 1.5 * (1.0 - smoothstep(0.02, 0.4, p)) / (1.0 + scatter / breath * 6.0);
+  sky += vec3(0.78, 0.9, 1.0) * sparkle(skyUv, 46.0) * 0.9 * (1.0 - smoothstep(0.02, 0.4, p)) / (1.0 + scatter / breath * 6.0);
   col += vec3(0.12, 0.3, 0.8) * scatter * 1.3;
   col += vec3(0.05, 0.13, 0.36) * rise * power * 0.1;
 
@@ -197,6 +198,10 @@ void main() {
   flares += ghost(screen, sunScreen + axis * 1.55 * far, 0.06, 0.3, 0.3, vec3(0.75, 0.7, 1.0)) * spread;
   flares += ghost(screen, sunScreen - axis * 0.25 * far, 0.17, 0.14, 0.24, vec3(0.9, 0.92, 1.0)) * spread;
   col += flares * flare;
+
+  float across = abs(dot(screen - sunScreen, vec2(0.5, 0.8660254))) / (0.5 * aspect);
+  col = mix(col, vec3(0.0228, 0.0331, 0.0749), clamp(across, 0.0, 1.0) * uVignette);
+  col += sky;
 
   col *= 1.0 - 0.35 * smoothstep(0.6, 1.5, length((screen - pivot) / pivot));
 

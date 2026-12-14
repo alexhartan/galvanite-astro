@@ -1280,3 +1280,48 @@
     overflow: hidden;
   }
 }
+
+@property --color-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1d3961;
+}
+
+@property --color-ocean {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #305785;
+}
+
+@property --color-line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --color-grid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: white;
+}
+
+@utility work-theme {
+  transition:
+    background-color 600ms var(--ease-premium),
+    --color-ink 600ms var(--ease-premium),
+    --color-ocean 600ms var(--ease-premium),
+    --color-line 600ms var(--ease-premium),
+    --color-grid 600ms var(--ease-premium);
+  @media (hover: hover) and (pointer: fine) {
+    &:has(.group\/case:hover) {
+      --color-ink: white;
+      --color-ocean: var(--color-frost);
+      --color-line: var(--color-line-dark);
+      --color-grid: white;
+      background-color: var(--color-space-950);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
