@@ -33,7 +33,6 @@ export function initReveal(element: HTMLElement) {
     );
     observer.observe(element);
   };
-  element.style.setProperty('--rev', lab.reverse ? '1' : '0');
   paint(0);
   watch();
   window.addEventListener('lab-change', () => {

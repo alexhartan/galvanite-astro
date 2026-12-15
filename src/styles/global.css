@@ -630,10 +630,9 @@
 
 @utility reveal-letter {
   --span: var(--reveal-wave, 6);
-  --k: calc(var(--i) + var(--rev, 0) * (var(--count) - 1 - 2 * var(--i)));
   --t: clamp(
     0,
-    (var(--p, 1) * (var(--count) + var(--span)) - var(--k)) / var(--span),
+    (var(--p, 1) * (var(--count) + var(--span)) - var(--i)) / var(--span),
     1
   );
   --edge: color-mix(
@@ -1351,7 +1350,7 @@
         opacity: 0.3;
       }
       & .group\/case:not(:hover) .case-title {
-        opacity: 0.15;
+        opacity: 0;
       }
       &::before {
         opacity: 1;
