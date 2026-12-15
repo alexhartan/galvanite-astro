@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
-import alex from '../../assets/team/alex.png';
+import { Picture } from 'astro:assets';
+import photo from '../../assets/team/alex-faq.avif';
 import CtaButton from '../ui/CtaButton.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
@@ -17,6 +17,7 @@ interface Props {
     heading: string;
     name: string;
     role: string;
+    alt: string;
     cta: string;
     href: string;
   };
@@ -78,21 +79,26 @@ const answer =
           </div>
           <aside
             aria-labelledby={`${id}-contact`}
-            class="bg-radial-[ellipse_50%_133%_at_50%_0%] from-space-800 via-space-900 to-space-950 flex flex-col self-start rounded-3xl p-8 text-white lg:col-span-5 lg:mt-3 lg:p-10"
+            class="bg-space-950 relative isolate flex aspect-4/5 flex-col justify-end self-start overflow-clip rounded-2xl p-7 text-white lg:col-span-5"
           >
-            <Image
-              src={alex}
-              alt=""
-              width={96}
-              height={96}
-              class="size-24 rounded-full"
+            <Picture
+              src={photo}
+              alt={contact.alt}
+              formats={['avif', 'webp']}
+              widths={[400, 600, 800]}
+              sizes="(min-width: 64rem) 40vw, 100vw"
+              class="absolute inset-0 -z-10 size-full object-cover"
             />
-            <h4 id={`${id}-contact`} class="headline-section mt-16 lg:mt-24">
+            <div
+              aria-hidden="true"
+              class="from-space-950 via-space-950/80 absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-15% via-50%"
+            ></div>
+            <h4 id={`${id}-contact`} class="headline-section whitespace-nowrap">
               {contact.heading}
             </h4>
-            <p class="mt-8 font-medium">{contact.name}</p>
+            <p class="mt-6 font-medium">{contact.name}</p>
             <p class="text-frost text-sm">{contact.role}</p>
-            <CtaButton href={contact.href} class="mt-8">
+            <CtaButton href={contact.href} class="mt-7">
               {contact.cta}
             </CtaButton>
           </aside>
