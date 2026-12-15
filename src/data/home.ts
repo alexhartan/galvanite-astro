@@ -70,10 +70,11 @@ export const check = {
 export const faq = {
   heading: 'Common Questions',
   contact: {
-    heading: 'Do you have more questions?',
+    heading: 'More questions?',
     name: 'Alex Hartan',
     role: 'Founder, Galvanite',
-    cta: 'Ask me directly',
+    alt: 'Alex Hartan, founder of Galvanite',
+    cta: 'Ask Me Directly',
     href: 'mailto:alex@galvanite.io',
   },
 };
