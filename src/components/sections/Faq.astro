@@ -1,5 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import alex from '../../assets/team/alex.png';
+import CtaButton from '../ui/CtaButton.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
@@ -10,8 +13,15 @@ interface Props {
   id?: string;
   label: string;
   heading: string;
+  contact: {
+    heading: string;
+    name: string;
+    role: string;
+    cta: string;
+    href: string;
+  };
 }
-const { id = 'faq', label, heading } = Astro.props;
+const { id = 'faq', label, heading, contact } = Astro.props;
 const faqs = await Promise.all(
   (await getCollection('faqs'))
     .sort((a, b) => a.data.order - b.data.order)
@@ -19,11 +29,8 @@ const faqs = await Promise.all(
 );
 const question =
   'text-ink/80 group-has-open:text-ink focus-visible:outline-azure-deep flex min-h-11 cursor-pointer list-none text-balance items-center px-4 py-3 text-faq font-normal tracking-tight transition-colors duration-300 group-hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2';
-const columns = [
-  faqs.slice(0, Math.ceil(faqs.length / 2)),
-  faqs.slice(Math.ceil(faqs.length / 2)),
-];
-const answer = 'text-graphite/80 text-answer pr-4 pb-4 pl-6 text-pretty prose-links';
+const answer =
+  'text-graphite/80 text-answer pr-4 pb-4 pl-6 text-pretty prose-links';
 ---
 
 <Section id={id}>
@@ -36,48 +43,59 @@ const answer = 'text-graphite/80 text-answer pr-4 pb-4 pl-6 text-pretty prose-li
       <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
       <div class="pt-33 pb-30 lg:py-40">
         <h3 class="text-assess text-ocean pb-3 font-normal">{heading}</h3>
-        <div class="relative grid gap-x-8 px-4 lg:grid-cols-2">
+        <div class="relative grid gap-x-8 gap-y-12 px-4 lg:grid-cols-12">
           <div class="bg-line absolute top-0 -left-page-bleed h-px w-screen"></div>
           <GridMark class="absolute top-0 left-0" />
-          {columns.map((column, index) => (
-            <div class="grid">
-              <ul role="list" class="col-start-1 row-start-1">
-                {column.map(({ data, Content }) => (
-                  <li
-                    class:list={[
-                      'group before:bg-line relative has-open:z-10 before:absolute before:inset-x-2 before:top-0 before:h-px pointer-fine:hover:z-20',
-                      index === 0
-                        ? 'first:before:hidden'
-                        : 'lg:first:before:hidden',
-                    ]}
-                  >
-                    <div
-                      aria-hidden="true"
-                      class="rounded-surface bg-white motion-ui pointer-events-none absolute inset-x-0 top-0 -bottom-px border border-line opacity-0 transition-opacity group-has-open:opacity-100 pointer-fine:group-hover:opacity-100"
-                    />
-                    <details name="faq" class="details-expand relative">
-                      <summary class={question}>{data.question}</summary>
-                      <div class={answer}>
-                        <Content />
-                      </div>
-                    </details>
-                  </li>
-                ))}
-              </ul>
-              <div aria-hidden="true" class="invisible col-start-1 row-start-1">
-                {column.map(({ data }) => (
-                  <p class={question}>{data.question}</p>
-                ))}
-                <div class="grid">
-                  {column.map(({ Content }) => (
-                    <div class:list={[answer, 'col-start-1 row-start-1']}>
+          <div class="grid lg:col-span-7">
+            <ul role="list" class="col-start-1 row-start-1">
+              {faqs.map(({ data, Content }) => (
+                <li class="group before:bg-line relative first:before:hidden has-open:z-10 before:absolute before:inset-x-2 before:top-0 before:h-px pointer-fine:hover:z-20">
+                  <div
+                    aria-hidden="true"
+                    class="rounded-surface bg-white motion-ui pointer-events-none absolute inset-x-0 top-0 -bottom-px border border-line opacity-0 transition-opacity group-has-open:opacity-100 pointer-fine:group-hover:opacity-100"
+                  />
+                  <details name="faq" class="details-expand relative">
+                    <summary class={question}>{data.question}</summary>
+                    <div class={answer}>
                       <Content />
                     </div>
-                  ))}
-                </div>
+                  </details>
+                </li>
+              ))}
+            </ul>
+            <div aria-hidden="true" class="invisible col-start-1 row-start-1">
+              {faqs.map(({ data }) => (
+                <p class={question}>{data.question}</p>
+              ))}
+              <div class="grid">
+                {faqs.map(({ Content }) => (
+                  <div class:list={[answer, 'col-start-1 row-start-1']}>
+                    <Content />
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
+          </div>
+          <aside
+            aria-labelledby={`${id}-contact`}
+            class="bg-radial-[ellipse_50%_133%_at_50%_0%] from-space-800 via-space-900 to-space-950 flex flex-col self-start rounded-3xl p-8 text-white lg:col-span-5 lg:mt-3 lg:p-10"
+          >
+            <Image
+              src={alex}
+              alt=""
+              width={96}
+              height={96}
+              class="size-24 rounded-full"
+            />
+            <h4 id={`${id}-contact`} class="headline-section mt-16 lg:mt-24">
+              {contact.heading}
+            </h4>
+            <p class="mt-8 font-medium">{contact.name}</p>
+            <p class="text-frost text-sm">{contact.role}</p>
+            <CtaButton href={contact.href} class="mt-8">
+              {contact.cta}
+            </CtaButton>
+          </aside>
         </div>
       </div>
     </Container>
