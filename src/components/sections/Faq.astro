@@ -15,6 +15,7 @@ interface Props {
   heading: string;
   contact: {
     heading: string;
+    text: string;
     name: string;
     role: string;
     alt: string;
@@ -79,7 +80,7 @@ const answer =
           </div>
           <aside
             aria-labelledby={`${id}-contact`}
-            class="bg-space-950 relative isolate flex aspect-4/5 flex-col justify-end self-start overflow-clip rounded-2xl p-7 text-white lg:col-span-5"
+            class="bg-space-950 relative isolate flex aspect-square flex-col justify-end self-start overflow-clip rounded-2xl p-7 text-white lg:col-span-5"
           >
             <Picture
               src={photo}
@@ -87,7 +88,7 @@ const answer =
               formats={['avif', 'webp']}
               widths={[400, 600, 800]}
               sizes="(min-width: 64rem) 40vw, 100vw"
-              class="absolute inset-0 -z-10 size-full object-cover"
+              class="absolute inset-0 -z-10 size-full object-cover object-top"
             />
             <div
               aria-hidden="true"
@@ -96,9 +97,14 @@ const answer =
             <h4 id={`${id}-contact`} class="headline-section whitespace-nowrap">
               {contact.heading}
             </h4>
-            <p class="mt-6 font-medium">{contact.name}</p>
-            <p class="text-frost text-sm">{contact.role}</p>
-            <CtaButton href={contact.href} class="mt-7">
+            <p class="text-answer mt-4 font-light text-pretty text-white/80">
+              {contact.text}
+            </p>
+            <p class="mt-6 font-medium">
+              {contact.name}{' '}
+              <span class="font-light text-white/80">– {contact.role}</span>
+            </p>
+            <CtaButton href={contact.href} variant="secondary" class="mt-7">
               {contact.cta}
             </CtaButton>
           </aside>
