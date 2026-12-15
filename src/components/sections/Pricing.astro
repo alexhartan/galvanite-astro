@@ -51,7 +51,7 @@ const tiers = {
 <Section id={id} tone="dark" data-scene-path={JSON.stringify(camera)}>
   <SectionFrame inverted top={false} />
   <div data-guide class="relative">
-    <Container class="@container pb-12 lg:pb-36">
+    <Container class="pb-12 lg:pb-36">
       <Eyebrow id={`${id}-label`} inverted>
         {label}
       </Eyebrow>
@@ -59,7 +59,7 @@ const tiers = {
         <SplitHeading
           as="h3"
           lead={heading}
-          class="headline-display text-center"
+          class="headline-section text-center"
         />
         <div class="lg:grid-rows-offer mt-14 grid gap-6 lg:grid-cols-3 lg:gap-0">
           {engagements.map(({ data }, index) => {
