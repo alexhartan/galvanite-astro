@@ -67,7 +67,16 @@ export const check = {
   heading: 'Let’s see where the gap is',
 };
 
-export const faq = { heading: 'Common Questions' };
+export const faq = {
+  heading: 'Common Questions',
+  contact: {
+    heading: 'Do you have more questions?',
+    name: 'Alex Hartan',
+    role: 'Founder, Galvanite',
+    cta: 'Ask me directly',
+    href: 'mailto:alex@galvanite.io',
+  },
+};
 
 export const closing = {
   lead: 'It’s time to build a brand',
