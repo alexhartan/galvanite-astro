@@ -64,7 +64,7 @@ export function initMarquee(root: HTMLElement) {
     if (!drag) {
       boost *= Math.exp(-BOOST_DECAY * dt);
       if (enterAt && enter) {
-        const t = Math.min((now - enterAt) / ENTER_MS, 1);
+        const t = Math.min(Math.max((now - enterAt) / ENTER_MS, 0), 1);
         const left = Math.pow(1 - t, 3);
         enter = enterTo + (enterFrom - enterTo) * left;
         squeeze = Math.pow(left, 0.45);
@@ -75,7 +75,9 @@ export function initMarquee(root: HTMLElement) {
         }
       }
       const target =
-        paused || reducedMotion.matches || (enter && !enterAt)
+        paused ||
+        reducedMotion.matches ||
+        (enter && (!enterAt || now < enterAt))
           ? 0
           : BASE_SPEED * (1 + boost * SCROLL_BOOST);
       speed += (target - speed) * (1 - Math.exp(-SPEED_EASE * dt));
@@ -159,11 +161,18 @@ export function initMarquee(root: HTMLElement) {
     gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     squeeze = 1;
     paint();
+    window.addEventListener(
+      'reveal-start',
+      () => {
+        enterAt ||= performance.now() + lab.revealDuration / 2;
+      },
+      { once: true },
+    );
     new IntersectionObserver(
       ([entry], observer) => {
         if (!entry?.isIntersecting) return;
         observer.disconnect();
-        enterAt = performance.now();
+        enterAt ||= performance.now();
         speed = BASE_SPEED;
       },
       { threshold: 0.35 },

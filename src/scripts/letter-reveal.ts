@@ -26,12 +26,14 @@ export function initReveal(element: HTMLElement) {
         if (!entry?.isIntersecting) return;
         observer?.disconnect();
         element.dataset.revealed = '';
+        window.dispatchEvent(new CustomEvent('reveal-start'));
         play();
       },
       { rootMargin: `0px 0px -${lab.revealTrigger}% 0px` },
     );
     observer.observe(element);
   };
+  element.style.setProperty('--rev', lab.reverse ? '1' : '0');
   paint(0);
   watch();
   window.addEventListener('lab-change', () => {
