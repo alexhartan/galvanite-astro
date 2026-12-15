@@ -40,7 +40,7 @@ export function initMarquee(root: HTMLElement) {
   } | null = null;
 
   const wrap = () => {
-    if (!loop) return;
+    if (!loop || enter) return;
     while (-x >= loop) x += loop;
     lead = Math.min(lead, Math.max(x, 0));
     while (x > lead) x -= loop;
@@ -154,10 +154,13 @@ export function initMarquee(root: HTMLElement) {
   const box = root.getBoundingClientRect();
   if (!reducedMotion.matches && box.top > window.innerHeight) {
     const width = track.parentElement?.clientWidth ?? 0;
-    enter = enterFrom = lab.reverse
-      ? -(box.left + width)
-      : window.innerWidth - box.left;
-    enterTo = (lab.reverse ? -width : width) / 3;
+    if (lab.reverse) {
+      enter = enterFrom = -2 * loop;
+      enterTo = -width / 3 - loop;
+    } else {
+      enter = enterFrom = window.innerWidth - box.left;
+      enterTo = width / 3;
+    }
     gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     squeeze = 1;
     paint();
