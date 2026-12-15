@@ -1,5 +1,5 @@
 {
-  "reverse": false,
+  "reverse": true,
   "revealDuration": 3600,
   "revealWave": 6,
   "revealTrigger": 30,
