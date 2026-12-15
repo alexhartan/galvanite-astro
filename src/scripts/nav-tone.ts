@@ -12,7 +12,7 @@ export function initNavTone(nav: HTMLElement) {
       .elementsFromPoint(window.innerWidth / 2, y)
       .map((element) => element.closest('section'))
       .find(Boolean);
-    const dark = Boolean(section?.matches(DARKENED));
+    const dark = Boolean(document.querySelector(DARKENED));
     nav.toggleAttribute(
       'data-light',
       section?.dataset.tone === 'light' && !dark,
