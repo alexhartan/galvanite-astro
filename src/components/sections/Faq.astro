@@ -16,8 +16,6 @@ interface Props {
   contact: {
     heading: string;
     text: string;
-    name: string;
-    role: string;
     alt: string;
     cta: string;
     href: string;
@@ -80,7 +78,7 @@ const answer =
           </div>
           <aside
             aria-labelledby={`${id}-contact`}
-            class="bg-space-950 relative isolate flex aspect-square flex-col justify-end self-start overflow-clip rounded-2xl p-7 text-white lg:col-span-5"
+            class="bg-space-950 @container relative isolate flex aspect-square flex-col justify-end self-start overflow-clip rounded-2xl p-7 text-white lg:col-span-5"
           >
             <Picture
               src={photo}
@@ -97,14 +95,10 @@ const answer =
             <h4 id={`${id}-contact`} class="headline-section whitespace-nowrap">
               {contact.heading}
             </h4>
-            <p class="text-answer mt-4 font-light text-pretty text-white/80">
+            <p class="text-ask mt-2 font-light text-balance">
               {contact.text}
             </p>
-            <p class="mt-6 font-medium">
-              {contact.name}{' '}
-              <span class="font-light text-white/80">– {contact.role}</span>
-            </p>
-            <CtaButton href={contact.href} variant="secondary" class="mt-7">
+            <CtaButton href={contact.href} class="mt-4">
               {contact.cta}
             </CtaButton>
           </aside>
