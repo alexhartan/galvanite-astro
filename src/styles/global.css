@@ -1190,6 +1190,7 @@
   &::after {
     z-index: 1;
     border-bottom: 2px solid rgb(255 255 255 / 0.5);
+    border-right: 1px solid rgb(255 255 255 / 0.5);
   }
   &:hover::before,
   &:hover::after,
@@ -1314,6 +1315,13 @@
   @variant lg {
     font-size: var(--text-display-mission);
   }
+}
+
+@utility headline-section {
+  font-size: var(--text-headline);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--font-weight-extralight);
 }
 
 @utility work-theme {
