@@ -630,9 +630,10 @@
 
 @utility reveal-letter {
   --span: var(--reveal-wave, 6);
+  --k: calc(var(--i) + var(--rev, 0) * (var(--count) - 1 - 2 * var(--i)));
   --t: clamp(
     0,
-    (var(--p, 1) * (var(--count) + var(--span)) - var(--i)) / var(--span),
+    (var(--p, 1) * (var(--count) + var(--span)) - var(--k)) / var(--span),
     1
   );
   --edge: color-mix(
@@ -1211,8 +1212,8 @@
   border-radius: 9999px;
   clip-path: inset(0 0 0 calc(100% - 2.5rem) round 1.25rem);
   transition:
-    opacity 350ms var(--ease-premium),
-    clip-path 525ms var(--ease-premium);
+    opacity 250ms var(--ease-premium),
+    clip-path 375ms var(--ease-premium);
   &::before {
     content: '';
     position: absolute;
@@ -1220,7 +1221,7 @@
     z-index: -1;
     background: white;
     opacity: 0;
-    transition: opacity 525ms var(--ease-premium);
+    transition: opacity 375ms var(--ease-premium);
   }
   &:hover {
     clip-path: inset(0 round 1.25rem);
