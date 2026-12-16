@@ -26,14 +26,18 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
     data-cta
     data-loading={loading}
     class:list={[
-      'bg-ocean shadow-cta rounded-lg cursor-pointer hover:bg-signal/35 hover:shadow-cta-hover focus-visible:outline-signal relative isolate flex w-full overflow-clip p-px transition-[background-color,box-shadow,scale] focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-97',
+      'shadow-cta rounded-lg cursor-pointer hover:shadow-cta-hover focus-visible:outline-signal relative isolate flex w-full overflow-clip p-px transition-[background-color,box-shadow,scale] focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-97',
+      primary ? 'bg-ocean hover:bg-signal/35' : 'bg-ocean/33 hover:bg-ocean',
       motion,
     ]}
   >
     {primary && <span aria-hidden="true" class="cta-beam" />}
     <span
       class:list={[
-        'bg-space-900 rounded-lg group-hover/cta:bg-signal group-hover/cta:text-space-900 relative flex w-full items-center justify-center overflow-clip font-semibold text-white transition-colors in-aria-busy:cursor-wait',
+        'rounded-lg relative flex w-full items-center justify-center overflow-clip font-semibold transition-colors in-aria-busy:cursor-wait',
+        primary
+          ? 'bg-space-900 group-hover/cta:bg-signal group-hover/cta:text-space-900 text-white'
+          : 'bg-space-900/33 text-frost group-hover/cta:bg-space-900 group-hover/cta:text-white',
         motion,
         link,
       ]}
