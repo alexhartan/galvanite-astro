@@ -5,6 +5,7 @@ interface Props {
   link?: string;
   loading?: string;
   variant?: 'primary' | 'secondary';
+  newTab?: boolean;
 }
 const {
   href,
@@ -12,6 +13,7 @@ const {
   link = 'h-12',
   loading,
   variant = 'primary',
+  newTab,
 } = Astro.props;
 const Tag = href ? 'a' : 'button';
 const primary = variant === 'primary';
@@ -23,6 +25,8 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
   <span class:list={['group/cta flex', className]}>
     <Tag
       href={href}
+      target={newTab ? '_blank' : undefined}
+      rel={newTab ? 'noopener' : undefined}
       type={href ? undefined : 'submit'}
       data-cta
       data-loading={loading}
@@ -87,6 +91,8 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
   <span class:list={['flex', className]}>
     <Tag
       href={href}
+      target={newTab ? '_blank' : undefined}
+      rel={newTab ? 'noopener' : undefined}
       type={href ? undefined : 'submit'}
       data-cta
       data-loading={loading}
