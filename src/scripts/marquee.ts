@@ -120,7 +120,7 @@ export function initMarquee(root: HTMLElement) {
   const release = (event: PointerEvent) => {
     if (!drag || event.pointerId !== drag.id) return;
     if (drag.moved > DRAG_PX) {
-      speed = -drag.v;
+      speed = lab.reverse ? drag.v : -drag.v;
       track.addEventListener(
         'click',
         (click) => {

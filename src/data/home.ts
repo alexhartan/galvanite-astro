@@ -1,3 +1,5 @@
+export const booking = 'https://calendly.com/alexhartan/discovery';
+
 export const sections = [
   { id: 'intro', label: 'Our Mission' },
   { id: 'work', label: 'Featured Work' },

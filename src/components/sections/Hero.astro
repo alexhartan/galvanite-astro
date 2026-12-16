@@ -1,4 +1,5 @@
 ---
+import { booking } from '../../data/home';
 import Container from '../ui/Container.astro';
 import CtaButton from '../ui/CtaButton.astro';
 import SplitHeading from '../ui/SplitHeading.astro';
@@ -59,7 +60,11 @@ const {
           {description}
         </p>
         <div class="relative mt-8 flex flex-wrap gap-4">
-          <CtaButton href="#contact" link="h-12 px-8">
+          <CtaButton
+            loading="Opening calendar..."
+            href={booking}
+            link="h-12 px-8"
+          >
             Book a Call
           </CtaButton>
           {secondary && (
