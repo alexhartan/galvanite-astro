@@ -239,8 +239,30 @@
   );
   animation: cta-beam 3.6s linear infinite;
   pointer-events: none;
+  @supports (offset-path: border-box) {
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 5rem;
+    height: 0.75rem;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-signal) 25%, transparent) 40%,
+      var(--color-signal)
+    );
+    offset-path: border-box;
+    offset-rotate: auto;
+    animation-name: cta-beam-path;
+  }
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+  }
+}
+
+@keyframes cta-beam-path {
+  to {
+    offset-distance: 100%;
   }
 }
 
@@ -664,23 +686,6 @@
   --tw-tracking: var(--tracking-widest);
   text-transform: uppercase;
   letter-spacing: var(--tracking-widest);
-}
-
-@utility offer-featured {
-  clip-path: inset(0 round var(--radius-2xl));
-  transition: clip-path 300ms var(--ease-out-soft);
-  @variant lg {
-    @media (hover: hover) {
-      :where(.group\/offers):has([data-standard]:hover) & {
-        clip-path: inset(
-          0 0 calc(var(--spacing) * 20) 0 round var(--radius-2xl)
-        );
-      }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
 }
 
 @utility reveal-on-hover {
