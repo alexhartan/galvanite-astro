@@ -233,18 +233,47 @@
   left: -100%;
   width: 300%;
   background: linear-gradient(
-    100deg,
-    transparent 38%,
-    color-mix(in oklab, var(--color-glacier) 45%, transparent) 45%,
+    135deg,
+    transparent 42%,
+    color-mix(in oklab, var(--color-glacier) 45%, transparent) 47%,
     white 50%,
-    color-mix(in oklab, var(--color-glacier) 45%, transparent) 55%,
-    transparent 62%
+    color-mix(in oklab, var(--color-glacier) 45%, transparent) 53%,
+    transparent 58%
   );
-  translate: calc(var(--shine, 0) * 100% / 3) 0;
-  transition: translate 900ms var(--ease-out-soft);
+  translate: -40% 0;
+  animation: cta-shine 5s infinite;
   pointer-events: none;
   @media (prefers-reduced-motion: reduce) {
-    transition: none;
+    animation: none;
+  }
+}
+@utility cta-shine-hover {
+  animation: none;
+  *:hover > & {
+    animation: cta-shine-sweep 750ms var(--ease-in-out-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *:hover > & {
+      animation: none;
+    }
+  }
+}
+@keyframes cta-shine-sweep {
+  from {
+    translate: -40% 0;
+  }
+  to {
+    translate: 40% 0;
+  }
+}
+@keyframes cta-shine {
+  0% {
+    translate: -40% 0;
+    animation-timing-function: var(--ease-in-out-soft);
+  }
+  15%,
+  to {
+    translate: 40% 0;
   }
 }
 
