@@ -73,9 +73,9 @@ export const faq = {
   heading: 'Common Questions',
   contact: {
     heading: 'Got a burning question?',
-    text: 'Reach out to me and I’ll answer personally.',
+    text: 'Reach out and I’ll answer personally.',
     alt: 'Alex Hartan, founder of Galvanite',
-    cta: 'Ask Alex Directly',
+    cta: 'Ask Me Anything',
     href: 'mailto:alex@galvanite.io',
   },
 };

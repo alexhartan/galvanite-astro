@@ -63,7 +63,7 @@
   --text-dialog--line-height: var(--leading-heading);
   --text-dialog--letter-spacing: var(--tracking-display);
   --text-answer: 0.9375rem;
-  --text-ask: clamp(0.9375rem, 5cqi, 1.0625rem);
+  --text-ask: clamp(0.875rem, 5cqi, 1rem);
   --text-faq: 1.3125rem;
   --text-faq--line-height: 1.556;
   --text-feature: 0.9rem;
@@ -1192,7 +1192,6 @@
   &::after {
     z-index: 1;
     border-bottom: 2px solid rgb(255 255 255 / 0.5);
-    border-right: 1px solid rgb(255 255 255 / 0.5);
   }
   &:hover::before,
   &:hover::after,
