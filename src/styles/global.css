@@ -666,6 +666,23 @@
   letter-spacing: var(--tracking-widest);
 }
 
+@utility offer-featured {
+  clip-path: inset(0 round var(--radius-2xl));
+  transition: clip-path 300ms var(--ease-out-soft);
+  @variant lg {
+    @media (hover: hover) {
+      :where(.group\/offers):has([data-standard]:hover) & {
+        clip-path: inset(
+          0 0 calc(var(--spacing) * 20) 0 round var(--radius-2xl)
+        );
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 @utility reveal-on-hover {
   @variant lg {
     opacity: 0;
