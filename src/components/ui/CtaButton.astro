@@ -35,7 +35,7 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
         motion,
       ]}
     >
-      <span aria-hidden="true" class="cta-beam" />
+      <span aria-hidden="true" class="cta-shine" data-cta-shine />
       <span
         class:list={[
           'rounded-lg relative flex w-full items-center justify-center overflow-clip font-semibold transition-colors in-aria-busy:cursor-wait bg-navy group-hover/cta:bg-signal group-hover/cta:text-space-900 text-white',
@@ -97,7 +97,7 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
       data-cta
       data-loading={loading}
       class:list={[
-        'bg-navy/50 text-frost hover:border-midnight hover:bg-navy border-transparent focus-visible:outline-signal relative flex w-full cursor-pointer overflow-clip rounded-lg border font-semibold transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 in-aria-busy:cursor-wait',
+        'bg-white/8 inset-ring-white/10 hover:bg-white/14 hover:inset-ring-white/20 focus-visible:outline-signal relative flex w-full cursor-pointer overflow-clip rounded-lg p-px font-semibold text-white inset-ring transition-[background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-4 in-aria-busy:cursor-wait',
         motion,
       ]}
     >
@@ -178,6 +178,37 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
         } else window.location.href = href;
       }, DELAY);
     });
+  }
+  const shines = [
+    ...document.querySelectorAll<HTMLElement>('[data-cta-shine]'),
+  ];
+  if (shines.length && !reducedMotion.matches) {
+    let pointer = window.innerWidth / 2;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      for (const shine of shines) {
+        const box = shine.parentElement!.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) continue;
+        const x = (box.left + box.width / 2 - pointer) / window.innerWidth;
+        const y = (box.top + box.height / 2) / window.innerHeight - 0.5;
+        const shift = Math.max(-1, Math.min(1, (x + y) * 1.6));
+        shine.style.setProperty('--shine', shift.toFixed(3));
+      }
+    };
+    const queue = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        pointer = event.clientX;
+        queue();
+      },
+      { passive: true },
+    );
+    window.addEventListener('scroll', queue, { passive: true });
+    update();
   }
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) links.forEach(reset);
