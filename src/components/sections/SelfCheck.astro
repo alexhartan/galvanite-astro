@@ -26,7 +26,7 @@ const checks = (await getCollection('checks')).sort(
         data-site-preview
         class="group/assess grid gap-x-20 lg:grid-cols-2"
       >
-        <hgroup class="pb-3 lg:col-start-2">
+        <hgroup class="pb-3">
           <p class="text-azure-deep caps text-xs">{eyebrow}</p>
           <h2
             id={`${id}-heading`}
@@ -35,9 +35,10 @@ const checks = (await getCollection('checks')).sort(
             {heading}
           </h2>
         </hgroup>
-        <div class="relative pt-2 lg:col-start-2">
-          <div class="bg-line absolute top-0 -left-page-bleed h-px w-screen lg:hidden"></div>
-          <GridMark class="absolute top-0 left-0 lg:hidden" />
+        <div class="relative pt-2 lg:col-start-1">
+          <div class="bg-line absolute top-0 -left-page-bleed h-px w-screen"></div>
+          <div class="bg-line absolute top-0 -bottom-52 left-0 w-px max-lg:hidden"></div>
+          <GridMark class="absolute top-0 left-0" />
           <fieldset>
             <legend class="sr-only">Select the issues that ring true</legend>
             <ul class="grid pl-5 sm:grid-cols-2" role="list">
@@ -73,16 +74,11 @@ const checks = (await getCollection('checks')).sort(
             </label>
           </div>
         </div>
-        <div class="relative max-lg:mt-12 lg:col-start-1 lg:row-start-2">
-          <div class="bg-line absolute top-0 -left-page-bleed h-px w-screen max-lg:hidden"></div>
-          <div class="bg-line absolute top-0 -bottom-52 left-0 w-px max-lg:hidden"></div>
-          <GridMark class="absolute top-0 left-0 max-lg:hidden" />
-          <Laptop
-            id={`${id}-url`}
-            issues={checks.map(({ id: key, data }) => ({ key, tag: data.tag }))}
-            class="laptop-pull"
-          />
-        </div>
+        <Laptop
+          id={`${id}-url`}
+          issues={checks.map(({ id: key, data }) => ({ key, tag: data.tag }))}
+          class="laptop-pull max-lg:mt-12 lg:col-start-2 lg:row-start-2 lg:self-start"
+        />
       </form>
     </Container>
   </div>
