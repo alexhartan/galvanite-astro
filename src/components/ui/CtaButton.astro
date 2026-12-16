@@ -4,7 +4,7 @@ interface Props {
   class?: string;
   link?: string;
   loading?: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'signal' | 'secondary';
   newTab?: boolean;
 }
 const {
@@ -16,7 +16,8 @@ const {
   newTab,
 } = Astro.props;
 const Tag = href ? 'a' : 'button';
-const primary = variant === 'primary';
+const primary = variant !== 'secondary';
+const signal = variant === 'signal';
 const motion = 'ease-out-soft duration-300 motion-reduce:transition-none';
 const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
 ---
@@ -31,14 +32,21 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
       data-cta
       data-loading={loading}
       class:list={[
-        'rounded-lg cursor-pointer hover:shadow-cta-hover focus-visible:outline-signal relative isolate flex w-full overflow-clip p-px transition-[background-color,box-shadow,scale] focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-97 bg-space-800 hover:bg-signal/35',
+        'rounded-lg cursor-pointer hover:shadow-cta-hover focus-visible:outline-signal relative isolate flex w-full overflow-clip p-px transition-[background-color,box-shadow,scale] focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-97',
+        signal ? 'bg-signal' : 'bg-space-800 hover:bg-signal/35',
         motion,
       ]}
     >
-      <span aria-hidden="true" class="cta-shine" data-cta-shine />
+      <span
+        aria-hidden="true"
+        class:list={['cta-shine', signal && 'cta-shine-hover']}
+      />
       <span
         class:list={[
-          'rounded-lg relative flex w-full items-center justify-center overflow-clip font-semibold transition-colors in-aria-busy:cursor-wait bg-navy group-hover/cta:bg-signal group-hover/cta:text-space-900 text-white',
+          'rounded-lg relative flex w-full items-center justify-center overflow-clip font-semibold transition-colors in-aria-busy:cursor-wait',
+          signal
+            ? 'bg-signal text-space-900'
+            : 'bg-navy group-hover/cta:bg-signal group-hover/cta:text-space-900 text-white',
           motion,
           link,
         ]}
@@ -97,7 +105,7 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
       data-cta
       data-loading={loading}
       class:list={[
-        'bg-white/8 inset-ring-white/10 hover:bg-white/14 hover:inset-ring-white/20 focus-visible:outline-signal relative flex w-full cursor-pointer overflow-clip rounded-lg p-px font-semibold text-white inset-ring transition-[background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-4 in-aria-busy:cursor-wait',
+        'bg-sky/12 inset-ring-sky/20 hover:bg-sky/20 hover:inset-ring-sky/30 focus-visible:outline-signal relative flex w-full cursor-pointer overflow-clip rounded-lg p-px font-semibold text-white inset-ring transition-[background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-4 in-aria-busy:cursor-wait',
         motion,
       ]}
     >
@@ -178,37 +186,6 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
         } else window.location.href = href;
       }, DELAY);
     });
-  }
-  const shines = [
-    ...document.querySelectorAll<HTMLElement>('[data-cta-shine]'),
-  ];
-  if (shines.length && !reducedMotion.matches) {
-    let pointer = window.innerWidth / 2;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      for (const shine of shines) {
-        const box = shine.parentElement!.getBoundingClientRect();
-        if (box.bottom < 0 || box.top > window.innerHeight) continue;
-        const x = (box.left + box.width / 2 - pointer) / window.innerWidth;
-        const y = (box.top + box.height / 2) / window.innerHeight - 0.5;
-        const shift = Math.max(-1, Math.min(1, (x + y) * 1.6));
-        shine.style.setProperty('--shine', shift.toFixed(3));
-      }
-    };
-    const queue = () => {
-      frame ||= requestAnimationFrame(update);
-    };
-    window.addEventListener(
-      'pointermove',
-      (event) => {
-        pointer = event.clientX;
-        queue();
-      },
-      { passive: true },
-    );
-    window.addEventListener('scroll', queue, { passive: true });
-    update();
   }
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) links.forEach(reset);
