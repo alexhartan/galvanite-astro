@@ -91,15 +91,15 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
       data-cta
       data-loading={loading}
       class:list={[
-        'border-ocean/33 bg-space-900/33 text-frost hover:border-ocean hover:bg-space-900 focus-visible:outline-signal relative flex w-full cursor-pointer items-center justify-center overflow-clip rounded-lg border font-semibold transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 in-aria-busy:cursor-wait',
+        'border-ocean/33 bg-space-900/33 text-frost hover:border-ocean hover:bg-space-900 focus-visible:outline-signal relative flex w-full cursor-pointer overflow-clip rounded-lg border font-semibold transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 in-aria-busy:cursor-wait',
         motion,
-        link,
       ]}
     >
       <span
         class:list={[
-          'transition-[opacity,translate] in-aria-busy:-translate-y-2 in-aria-busy:opacity-0',
+          'flex w-full items-center justify-center transition-[opacity,translate] in-aria-busy:-translate-y-2 in-aria-busy:opacity-0',
           motion,
+          link,
         ]}
       >
         <slot />
