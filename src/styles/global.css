@@ -240,28 +240,29 @@
   pointer-events: none;
 }
 @utility cta-shine {
-  --shine: var(--color-sky);
-  --shine-edge: color-mix(in oklab, var(--color-azure-deep) 60%, transparent);
   position: absolute;
   inset-block: 0;
   left: -100%;
   width: 300%;
   background: linear-gradient(
     135deg,
-    transparent 42%,
-    var(--shine-edge) 47%,
-    var(--shine) 50%,
-    var(--shine-edge) 53%,
-    transparent 58%
+    transparent 38%,
+    color-mix(in oklab, white 25%, transparent) 44%,
+    white 48%,
+    var(--color-signal) 51%,
+    transparent 54%
   );
   translate: -40% 0;
-  animation: cta-shine 3s infinite;
+  opacity: 0;
+  pointer-events: none;
   [data-cta]:hover & {
-    --shine: white;
-    --shine-edge: color-mix(in oklab, white 50%, transparent);
+    opacity: 1;
+    animation: cta-shine 3s 0.5s infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    animation: none;
+    [data-cta]:hover & {
+      animation: none;
+    }
   }
 }
 @keyframes cta-shine {
