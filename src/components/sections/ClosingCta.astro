@@ -1,4 +1,5 @@
 ---
+import { booking } from '../../data/home';
 import CtaButton from '../ui/CtaButton.astro';
 import Container from '../ui/Container.astro';
 import SplitHeading from '../ui/SplitHeading.astro';
@@ -18,7 +19,7 @@ const {
   lead,
   emphasis,
   description,
-  ctaHref = '#contact',
+  ctaHref = booking,
 } = Astro.props;
 ---
 
@@ -36,7 +37,11 @@ const {
           class="text-statement lg:text-statement-lg leading-none font-extralight text-white"
         />
         <p class="max-w-lead text-frost mt-4">{description}</p>
-        <CtaButton href={ctaHref} class="relative mt-8 w-full max-w-80">
+        <CtaButton
+          loading="Opening calendar..."
+          href={ctaHref}
+          class="relative mt-8 w-full max-w-80"
+        >
           Book a Call
         </CtaButton>
       </div>

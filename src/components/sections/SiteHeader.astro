@@ -1,4 +1,5 @@
 ---
+import { booking } from '../../data/home';
 import CtaButton from '../ui/CtaButton.astro';
 import Container from '../ui/Container.astro';
 import GridMark from '../ui/GridMark.astro';
@@ -7,7 +8,7 @@ import Logo from '../ui/Logo.astro';
 interface Props {
   ctaHref?: string;
 }
-const { ctaHref = '#contact' } = Astro.props;
+const { ctaHref = booking } = Astro.props;
 const links = [
   { href: '#work', label: 'Work' },
   { href: '#engagements', label: 'Pricing' },
@@ -62,6 +63,7 @@ const links = [
         </ul>
       </nav>
       <CtaButton
+        loading="Opening calendar..."
         href={ctaHref}
         class="pointer-events-auto"
         link="h-11 px-5 text-sm"
@@ -137,7 +139,11 @@ const links = [
           class="mt-auto pt-12"
           style={`--delay: ${80 + links.length * 60}ms`}
         >
-          <CtaButton href={ctaHref} link="h-12 px-8">
+          <CtaButton
+            loading="Opening calendar..."
+            href={ctaHref}
+            link="h-12 px-8"
+          >
             Book a Call
           </CtaButton>
         </div>

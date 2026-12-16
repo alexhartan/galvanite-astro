@@ -244,6 +244,28 @@
   }
 }
 
+@utility cta-ripple {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.2;
+  translate: -50% -50%;
+  scale: 0;
+  pointer-events: none;
+  animation: cta-ripple 520ms var(--ease-out-soft) forwards;
+}
+
+@keyframes cta-ripple {
+  to {
+    scale: 2.8;
+    opacity: 0;
+  }
+}
+
 @keyframes cta-beam {
   to {
     rotate: 360deg;
