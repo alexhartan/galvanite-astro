@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { Picture } from 'astro:assets';
-import photo from '../../assets/team/alex-faq.avif';
+import photo from '../../assets/team/alex-faq.jpg';
 import CtaButton from '../ui/CtaButton.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
@@ -30,7 +30,7 @@ const faqs = await Promise.all(
 const question =
   'text-ink/80 group-has-open:text-ink focus-visible:outline-azure-deep flex min-h-11 cursor-pointer list-none text-balance items-center px-4 py-3 text-faq font-normal tracking-tight transition-colors duration-300 group-hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2';
 const answer =
-  'text-graphite/80 text-answer pr-4 pb-4 pl-6 text-pretty prose-links';
+  'text-graphite/80 text-answer space-y-3 pr-4 pb-4 pl-6 text-pretty prose-links';
 ---
 
 <Section id={id}>
@@ -78,13 +78,13 @@ const answer =
           </div>
           <aside
             aria-labelledby={`${id}-contact`}
-            class="bg-space-950 @container relative isolate flex aspect-3/4 flex-col justify-end self-start overflow-clip rounded-2xl p-7 text-white lg:col-span-4 lg:col-start-9"
+            class="bg-space-950 @container relative isolate flex aspect-square flex-col justify-end self-start overflow-clip rounded-2xl p-7 text-white lg:col-span-4 lg:col-start-9"
           >
             <Picture
               src={photo}
               alt={contact.alt}
               formats={['avif', 'webp']}
-              widths={[400, 600, 800]}
+              widths={[400, 560, 720]}
               sizes="(min-width: 64rem) 40vw, 100vw"
               class="absolute inset-0 -z-10 size-full object-cover object-top"
             />
