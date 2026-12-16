@@ -243,16 +243,16 @@
     inset: auto;
     top: 0;
     left: 0;
-    width: 5rem;
-    height: 0.75rem;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      color-mix(in oklab, var(--color-signal) 25%, transparent) 40%,
-      var(--color-signal)
+    width: 4rem;
+    height: 4rem;
+    background: radial-gradient(
+      closest-side,
+      var(--color-signal),
+      color-mix(in oklab, var(--color-signal) 25%, transparent) 55%,
+      transparent
     );
     offset-path: border-box;
-    offset-rotate: auto;
+    offset-rotate: 0deg;
     animation-name: cta-beam-path;
   }
   @media (prefers-reduced-motion: reduce) {
