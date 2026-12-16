@@ -1,8 +1,8 @@
 import { reducedMotion } from './env';
 import { lab } from './lab';
 
-const ease = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const ease = (t: number) => 1 - (1 - t) ** 3;
+export const HALFWAY = 1 - 0.5 ** (1 / 3);
 
 export function initReveal(element: HTMLElement) {
   if (reducedMotion.matches) return;
