@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { Picture } from 'astro:assets';
-import photo from '../../assets/team/alex-faq.jpg';
+import photo from '../../assets/team/alex-faq.webp';
 import CtaButton from '../ui/CtaButton.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
@@ -78,13 +78,13 @@ const answer =
           </div>
           <aside
             aria-labelledby={`${id}-contact`}
-            class="bg-space-950 @container relative isolate flex aspect-square flex-col justify-end self-start overflow-clip rounded-2xl p-7 text-white lg:col-span-4 lg:col-start-9"
+            class="bg-space-950 @container relative isolate flex aspect-4/5 flex-col justify-end self-start overflow-clip rounded-2xl p-4 text-white lg:col-span-4 lg:col-start-9"
           >
             <Picture
               src={photo}
               alt={contact.alt}
               formats={['avif', 'webp']}
-              widths={[400, 560, 720]}
+              widths={[400, 576]}
               sizes="(min-width: 64rem) 40vw, 100vw"
               class="absolute inset-0 -z-10 size-full object-cover object-top"
             />
@@ -92,7 +92,7 @@ const answer =
               aria-hidden="true"
               class="from-space-950 via-space-950/80 absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-linear-to-t from-15% via-50%"
             ></div>
-            <h4 id={`${id}-contact`} class="text-ask font-bold">
+            <h4 id={`${id}-contact`} class="text-ask">
               {contact.heading}
             </h4>
             <p class="text-ask">{contact.text}</p>
