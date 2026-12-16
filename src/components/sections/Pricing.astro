@@ -33,7 +33,7 @@ const tiers = {
   standard,
   premium: { ...standard, mark: 'text-signal' },
   featured: {
-    box: 'bg-white z-10 ease-premium origin-(--origin) transition-transform duration-600 hover:scale-103',
+    box: 'bg-white z-10 offer-featured',
     name: 'text-ocean',
     muted: 'text-ink',
     price: 'text-price-lg text-ink mt-price-featured font-semibold',
@@ -57,7 +57,7 @@ const tiers = {
           lead={heading}
           class="headline-section text-center"
         />
-        <div class="lg:grid-rows-offer mt-14 grid gap-6 lg:grid-cols-3 lg:gap-0">
+        <div class="lg:grid-rows-offer group/offers mt-14 grid gap-6 lg:grid-cols-3 lg:gap-0">
           {engagements.map(({ data }, index) => {
             const tier = tiers[data.tier];
             const first = index === 0;
@@ -66,9 +66,7 @@ const tiers = {
             );
             return (
               <article
-                style={
-                  data.tier === 'featured' ? '--origin: 50% 46%' : undefined
-                }
+                data-standard={data.tier === 'featured' ? undefined : ''}
                 class:list={[
                   'group relative flex flex-col text-balance lg:row-span-3 lg:grid lg:grid-rows-subgrid',
                   tier.box,
@@ -131,17 +129,18 @@ const tiers = {
                 </div>
                 {data.tier === 'featured' ? (
                   <CtaButton
-                    loading="Opening calendar..."
+                    loading="Scheduling..."
                     href={ctaHref}
-                    class="relative mt-auto"
+                    class="motion-ui relative mx-8 mt-auto mb-8 transition-opacity lg:pointer-fine:group-has-[[data-standard]:hover]/offers:opacity-0"
                   >
                     Book a Call with Alex
                   </CtaButton>
                 ) : (
                   <CtaButton
-                    loading="Opening calendar..."
+                    loading="Scheduling..."
                     href={ctaHref}
-                    class="relative mt-auto transition-opacity motion-ui reveal-on-hover"
+                    variant="secondary"
+                    class="relative mx-8 mt-auto mb-8 transition-opacity motion-ui reveal-on-hover"
                   >
                     Book a Call with Alex
                   </CtaButton>

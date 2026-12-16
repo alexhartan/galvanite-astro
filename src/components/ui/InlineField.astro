@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import CtaButton from './CtaButton.astro';
 
 interface Props {
   id: string;
@@ -27,7 +28,7 @@ const {
 } = Astro.props;
 ---
 
-<div class="border-line-control hover:border-sky/50 focus-within:border-sky field-error:border-alert/60 rounded-surface motion-ui flex flex-col gap-1.5 border bg-white p-1.5 transition-colors sm:flex-row">
+<div class="border-line-control hover:border-sky/50 focus-within:border-sky field-error:border-alert/60 motion-ui flex rounded-3xl sm:rounded-full flex-col gap-1.5 border bg-white p-1.5 transition-colors sm:flex-row">
   <label for={id} class="sr-only">
     {label}
   </label>
@@ -40,15 +41,9 @@ const {
     autocomplete={autocomplete}
     inputmode={inputmode}
     placeholder={placeholder}
-    class="text-ocean placeholder:text-ocean/33 min-h-11 min-w-0 flex-1 bg-transparent px-2.5 text-2xl font-normal outline-none"
+    class="text-ocean placeholder:text-ocean/33 min-h-11 min-w-0 flex-1 bg-transparent px-4 text-2xl font-normal outline-none"
   />
-  <button
-    type="submit"
-    class:list={[
-      'bg-signal text-ink focus-visible:outline-ocean motion-ui focus-ring min-h-11 cursor-pointer text-sm font-semibold transition-opacity hover:opacity-90',
-      compact ? 'px-7' : 'px-12',
-    ]}
-  >
+  <CtaButton link={compact ? 'h-11 px-6 text-sm' : 'h-11 px-8 text-sm'}>
     {action}
-  </button>
+  </CtaButton>
 </div>
