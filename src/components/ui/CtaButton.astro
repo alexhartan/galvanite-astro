@@ -3,44 +3,48 @@ interface Props {
   href: string;
   class?: string;
   link?: string;
-  variant?: 'primary' | 'secondary';
 }
-const {
-  href,
-  class: className,
-  link = 'h-12',
-  variant = 'primary',
-} = Astro.props;
-const tone = {
-  primary: { base: 'bg-signal text-ink', fill: 'bg-space-900' },
-  secondary: { base: 'bg-ink/60 text-frost', fill: 'bg-space-900' },
-}[variant];
-const motion =
-  'ease-in-out-soft transition duration-300 motion-reduce:transition-none';
+const { href, class: className, link = 'h-12' } = Astro.props;
+const motion = 'ease-out-soft duration-300 motion-reduce:transition-none';
+const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
 ---
 
 <span class:list={['group/cta flex', className]}>
   <a
     href={href}
     class:list={[
-      'relative isolate z-10 flex w-full items-center justify-center font-semibold group-hover/cta:text-white focus-visible:outline-current focus-ring',
-      tone.base,
+      'bg-ocean shadow-cta hover:bg-signal/35 hover:shadow-cta-hover focus-visible:outline-signal relative isolate flex w-full overflow-clip p-px transition-[background-color,box-shadow,scale] focus-visible:outline-2 focus-visible:outline-offset-4 active:scale-97',
       motion,
-      link,
     ]}
   >
+    <span aria-hidden="true" class="cta-beam"></span>
     <span
-      aria-hidden="true"
       class:list={[
-        'absolute inset-0 -z-10 origin-left scale-x-0 group-hover/cta:scale-x-100 group-focus-within/cta:scale-x-100',
-        tone.fill,
+        'bg-space-900 group-hover/cta:bg-signal group-hover/cta:text-space-900 relative flex w-full items-center justify-center gap-1 font-semibold text-white transition-colors',
         motion,
+        link,
       ]}
-    ></span>
-    <span
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 ring-1 ring-line-dark ring-inset"
-    ></span>
-    <slot />
+    >
+      <slot />
+      <span
+        aria-hidden="true"
+        class="relative flex size-4 shrink-0 items-center justify-center overflow-clip"
+      >
+        {[
+          'group-hover/cta:translate-x-4.5',
+          'absolute -translate-x-4.5 group-hover/cta:translate-x-0',
+        ].map((move) => (
+          <svg class:list={[arrow, move]} viewBox="0 0 16 16" fill="none">
+            <path
+              d="M3.5 8h9m0 0-4-4m4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        ))}
+      </span>
+    </span>
   </a>
 </span>

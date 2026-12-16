@@ -9,7 +9,7 @@ const { stats } = Astro.props;
 const motion = 'motion-ui duration-350 ease-premium';
 ---
 
-<div data-results class="relative">
+<div class="relative">
   <ColumnLines
     class="sm:grid-cols-3"
     columns={['hidden sm:block', 'hidden sm:block', '']}
@@ -19,8 +19,8 @@ const motion = 'motion-ui duration-350 ease-premium';
     mark="z-20"
   />
   <ul role="list" class="grid sm:grid-cols-3">
-    {stats.map(({ value, label, href }, index) => (
-      <li class="relative" style={`--delay: ${index * 150}ms`}>
+    {stats.map(({ value, label, href }) => (
+      <li class="relative">
         <a
           href={href}
           class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip px-8 pt-31.25 pb-10 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
@@ -60,19 +60,15 @@ const motion = 'motion-ui duration-350 ease-premium';
                 'text-stat text-frost group-hover:text-white group-focus-visible:text-white motion-ui ease-premium origin-bottom-left leading-none font-medium transition-[color,scale] duration-525 group-hover:scale-115 group-focus-visible:scale-115',
               ]}
             >
-              <span class="reveal-line-mask block">
-                <span class="reveal-rise block">{value}</span>
-              </span>
+              {value}
             </span>
-            <span class="reveal-fade">
-              <span
-                class:list={[
-                  'text-stat-label max-w-stat-label text-stat-muted group-hover:text-frost group-focus-visible:text-frost block font-medium text-balance transition-colors',
-                  motion,
-                ]}
-              >
-                {label}
-              </span>
+            <span
+              class:list={[
+                'text-stat-label max-w-stat-label text-stat-muted group-hover:text-frost group-focus-visible:text-frost block font-medium text-balance transition-colors',
+                motion,
+              ]}
+            >
+              {label}
             </span>
           </span>
         </a>
@@ -80,11 +76,3 @@ const motion = 'motion-ui duration-350 ease-premium';
     ))}
   </ul>
 </div>
-
-<script>
-  import { initImageReveal } from '../../scripts/image-reveal';
-
-  for (const root of document.querySelectorAll<HTMLElement>('[data-results]')) {
-    initImageReveal(root, '0px');
-  }
-</script>

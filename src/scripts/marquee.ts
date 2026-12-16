@@ -1,5 +1,6 @@
 import { reducedMotion } from './env';
 import { lab } from './lab';
+import { HALFWAY } from './letter-reveal';
 
 const BASE_SPEED = 40;
 const SCROLL_BOOST = 0.8;
@@ -167,19 +168,20 @@ export function initMarquee(root: HTMLElement) {
     window.addEventListener(
       'reveal-start',
       () => {
-        enterAt ||= performance.now() + lab.revealDuration / 2;
+        enterAt ||= performance.now() + lab.revealDuration * HALFWAY;
       },
       { once: true },
     );
-    new IntersectionObserver(
-      ([entry], observer) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        enterAt ||= performance.now();
-        speed = BASE_SPEED;
-      },
-      { threshold: 0.35 },
-    ).observe(root);
+    if (!document.querySelector('[data-reveal]'))
+      new IntersectionObserver(
+        ([entry], observer) => {
+          if (!entry?.isIntersecting) return;
+          observer.disconnect();
+          enterAt ||= performance.now();
+          speed = BASE_SPEED;
+        },
+        { threshold: 0.35 },
+      ).observe(root);
   } else {
     speed = BASE_SPEED;
   }
