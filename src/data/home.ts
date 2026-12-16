@@ -52,7 +52,7 @@ export const wins = {
   ],
 };
 
-export const pricing = { heading: "Let's Work Together" };
+export const pricing = { heading: 'Work Together' };
 
 export const why = {
   heading: 'Built with intent',
@@ -72,8 +72,8 @@ export const check = {
 export const faq = {
   heading: 'Common Questions',
   contact: {
-    heading: 'Ask Alex',
-    text: 'Got a question? Reach out and I’ll answer it asap.',
+    heading: 'Got a burning question?',
+    text: 'Reach out to me and I’ll answer personally.',
     alt: 'Alex Hartan, founder of Galvanite',
     cta: 'Ask Alex Directly',
     href: 'mailto:alex@galvanite.io',
