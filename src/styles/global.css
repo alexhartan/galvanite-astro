@@ -247,25 +247,6 @@
     animation: none;
   }
 }
-@utility cta-shine-hover {
-  animation: none;
-  *:hover > & {
-    animation: cta-shine-sweep 750ms var(--ease-in-out-soft);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *:hover > & {
-      animation: none;
-    }
-  }
-}
-@keyframes cta-shine-sweep {
-  from {
-    translate: -40% 0;
-  }
-  to {
-    translate: 40% 0;
-  }
-}
 @keyframes cta-shine {
   0% {
     translate: -40% 0;
