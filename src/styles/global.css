@@ -188,7 +188,6 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-premium: cubic-bezier(0.25, 0.1, 0.15, 1);
 
-  --shadow-cta: 0 0.5rem 1.5rem -0.375rem rgb(10 13 24 / 0.55);
   --shadow-cta-hover: 0 0.75rem 2rem -0.375rem
     color-mix(in oklab, var(--color-signal) 22%, transparent);
   --animate-marquee: marquee 120s linear infinite;
@@ -229,12 +228,13 @@
 }
 
 @utility cta-beam {
+  --beam: var(--color-glacier);
   position: absolute;
   inset: -150%;
   background: conic-gradient(
     transparent 0deg 280deg,
-    color-mix(in oklab, var(--color-signal) 25%, transparent) 315deg,
-    var(--color-signal) 350deg,
+    color-mix(in oklab, var(--beam) 25%, transparent) 315deg,
+    var(--beam) 350deg,
     transparent 360deg
   );
   animation: cta-beam 3.6s linear infinite;
@@ -247,22 +247,42 @@
     height: 4rem;
     background: radial-gradient(
       closest-side,
-      var(--color-signal),
-      color-mix(in oklab, var(--color-signal) 25%, transparent) 55%,
+      var(--beam),
+      color-mix(in oklab, var(--beam) 25%, transparent) 55%,
       transparent
     );
     offset-path: border-box;
     offset-rotate: 0deg;
-    animation-name: cta-beam-path;
+    animation: cta-beam-idle 6.6s linear infinite;
+    *:hover > & {
+      animation: cta-beam-path 3.6s linear infinite;
+    }
+  }
+  *:hover > & {
+    --beam: var(--color-signal);
   }
   @media (prefers-reduced-motion: reduce) {
-    animation: none;
+    &,
+    *:hover > & {
+      animation: none;
+    }
   }
 }
 
 @keyframes cta-beam-path {
   to {
     offset-distance: 100%;
+  }
+}
+@keyframes cta-beam-idle {
+  54.5% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  54.6%,
+  to {
+    offset-distance: 100%;
+    opacity: 0;
   }
 }
 
