@@ -227,7 +227,21 @@
   }
 }
 
+@utility cta-ring {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  overflow: clip;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
 @utility cta-shine {
+  --shine: var(--color-sky);
+  --shine-edge: color-mix(in oklab, var(--color-azure-deep) 60%, transparent);
   position: absolute;
   inset-block: 0;
   left: -100%;
@@ -235,14 +249,17 @@
   background: linear-gradient(
     135deg,
     transparent 42%,
-    color-mix(in oklab, var(--color-glacier) 45%, transparent) 47%,
-    white 50%,
-    color-mix(in oklab, var(--color-glacier) 45%, transparent) 53%,
+    var(--shine-edge) 47%,
+    var(--shine) 50%,
+    var(--shine-edge) 53%,
     transparent 58%
   );
   translate: -40% 0;
-  animation: cta-shine 5s infinite;
-  pointer-events: none;
+  animation: cta-shine 3s infinite;
+  [data-cta]:hover & {
+    --shine: white;
+    --shine-edge: color-mix(in oklab, white 50%, transparent);
+  }
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
@@ -252,7 +269,7 @@
     translate: -40% 0;
     animation-timing-function: var(--ease-in-out-soft);
   }
-  15%,
+  33.333%,
   to {
     translate: 40% 0;
   }

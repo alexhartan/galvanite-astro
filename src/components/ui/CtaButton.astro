@@ -36,7 +36,6 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
         motion,
       ]}
     >
-      <span aria-hidden="true" class="cta-shine" />
       <span
         class:list={[
           'rounded-lg relative flex w-full items-center justify-center overflow-clip font-semibold transition-colors in-aria-busy:cursor-wait',
@@ -46,6 +45,9 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
         ]}
         data-cta-surface
       >
+        <span aria-hidden="true" class="cta-ring">
+          <span class="cta-shine" />
+        </span>
         <span
           class:list={[
             'relative z-10 flex items-center gap-1 transition-[opacity,translate] in-aria-busy:-translate-y-2 in-aria-busy:opacity-0',
@@ -99,7 +101,7 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
       data-cta
       data-loading={loading}
       class:list={[
-        'bg-sky/12 inset-ring-sky/20 hover:bg-sky/20 hover:inset-ring-sky/30 focus-visible:outline-signal relative flex w-full cursor-pointer overflow-clip rounded-lg p-px font-semibold text-white inset-ring transition-[background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-4 in-aria-busy:cursor-wait',
+        'bg-sky/8 inset-ring-sky/14 hover:bg-sky/20 hover:inset-ring-sky/30 focus-visible:outline-signal relative flex w-full cursor-pointer overflow-clip rounded-lg p-px font-medium text-white inset-ring transition-[background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-4 in-aria-busy:cursor-wait',
         motion,
       ]}
     >
