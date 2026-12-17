@@ -1,6 +1,6 @@
 import { onScrollFrame } from './env';
 
-const DARKENED = '.work-theme:has(.group\\/case:hover)';
+const DARKENED = '.work-theme:has([data-hover])';
 
 export function initNavTone(nav: HTMLElement) {
   const logo = nav.querySelector<HTMLElement>('[data-nav-logo]');
@@ -20,9 +20,5 @@ export function initNavTone(nav: HTMLElement) {
     nav.toggleAttribute('data-case', dark);
   };
   onScrollFrame(update);
-  const onCase = (event: Event) => {
-    if ((event.target as Element | null)?.closest?.('[data-slide]')) update();
-  };
-  document.addEventListener('pointerover', onCase, { passive: true });
-  document.addEventListener('pointerout', onCase, { passive: true });
+  document.addEventListener('case-hover', update);
 }

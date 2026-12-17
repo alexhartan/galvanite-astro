@@ -6,6 +6,7 @@ import { FRAGMENT, VERTEX } from './hero-shader';
 
 const SMOOTHING_MS = 320;
 const INTRO_MS = 2200;
+const SKY_MS = 600;
 const MAX_DPR = 1.5;
 const SLOW_FRAME_MS = 40;
 const TARGET_FRAME_MS = 20;
@@ -357,6 +358,7 @@ export function initHeroScene(
     : null;
   let zoneActive = false;
   let skyOnly = false;
+  let sky = 0;
 
   const content = hero?.querySelector<HTMLElement>('[data-hero-content]');
   const measure = () => {
@@ -387,7 +389,7 @@ export function initHeroScene(
       target = clamp01(window.scrollY / height);
       visible = target < 1;
     }
-    if (skyOnly) visible = true;
+    if (skyOnly || sky > 0) visible = true;
     if (progress < 0) progress = target;
     scrollTarget = window.scrollY;
   };
@@ -458,9 +460,18 @@ export function initHeroScene(
               easings['ease-in'](clamp01((now - entry) / ENTRY_FADE_MS)),
             )
           : base;
-      const alpha = skyOnly
-        ? 1
-        : clamp01(((shot as { opacity?: number }).opacity ?? 100) / 100);
+      if (sky !== +skyOnly) {
+        const step = still ? 1 : (delta || 16) / SKY_MS;
+        sky = skyOnly ? Math.min(1, sky + step) : Math.max(0, sky - step);
+        if (!skyOnly && sky === 0) {
+          hero?.toggleAttribute('data-sky', false);
+          measure();
+        }
+      }
+      const alpha =
+        skyOnly || sky > 0
+          ? 1
+          : clamp01(((shot as { opacity?: number }).opacity ?? 100) / 100);
       const value = alpha.toFixed(3);
       if (layer && value !== fade) {
         fade = value;
@@ -477,7 +488,7 @@ export function initHeroScene(
         zoneActive
           ? 0
           : 1 - smoothstep(0, window.innerHeight * VIGNETTE_FADE, scroll),
-        skyOnly ? 1 : 0,
+        0.5 - 0.5 * Math.cos(Math.PI * sky),
       );
       mirror?.(alpha);
       canvas.toggleAttribute('data-ready', true);
@@ -485,7 +496,8 @@ export function initHeroScene(
 
     const settled =
       Math.abs(target - progress) < 0.0002 &&
-      Math.abs(scrollTarget - scroll) < 0.5;
+      Math.abs(scrollTarget - scroll) < 0.5 &&
+      sky === +skyOnly;
     if (
       visible &&
       !document.hidden &&
@@ -530,7 +542,7 @@ export function initHeroScene(
 
   document.addEventListener('scene-sky', (event) => {
     skyOnly = (event as CustomEvent<boolean>).detail;
-    hero?.toggleAttribute('data-sky', skyOnly);
+    if (skyOnly) hero?.toggleAttribute('data-sky', true);
     update();
   });
   window.addEventListener('scroll', update, { passive: true });
