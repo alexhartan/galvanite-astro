@@ -834,7 +834,6 @@
     opacity 300ms var(--ease-out-soft),
     translate var(--case-open);
   @variant case-open {
-    color: white;
     opacity: 1;
     translate: 0 calc(-1 * var(--case-lift));
   }
