@@ -268,7 +268,7 @@
   background: linear-gradient(
     135deg,
     transparent 34%,
-    color-mix(in oklab, var(--color-ink) 70%, transparent) 50%,
+    color-mix(in oklab, var(--color-space-800) 50%, transparent) 50%,
     transparent 58%
   );
 }
