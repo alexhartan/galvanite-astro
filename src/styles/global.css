@@ -771,16 +771,37 @@
   right: calc(-1 * var(--case-pad));
   bottom: calc(var(--case-lift) + 0.22 * var(--text-card) - var(--case-pad));
   clip-path: inset(
-    0 var(--case-pad) calc(100% - var(--case-media)) var(--case-pad)
+    0 var(--case-pad) calc(100% - var(--case-media)) var(--case-pad) round
+      var(--radius-lg)
   );
   pointer-events: none;
   transition:
     clip-path var(--case-open),
     background-color 300ms var(--ease-out-soft);
   @variant case-open {
-    clip-path: inset(0);
+    clip-path: inset(0 round var(--radius-lg));
     pointer-events: auto;
     background-color: black;
+  }
+}
+
+@utility case-glow {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--case-pad));
+  right: calc(-1 * var(--case-pad));
+  bottom: calc(var(--case-lift) + 0.22 * var(--text-card) - var(--case-pad));
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1.5rem 4rem -1rem
+    color-mix(in oklab, var(--color-glacier) 35%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-premium);
+  @variant case-open {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
