@@ -264,6 +264,14 @@
     }
   }
 }
+@utility cta-shine-fill {
+  background: linear-gradient(
+    135deg,
+    transparent 34%,
+    color-mix(in oklab, var(--color-ink) 70%, transparent) 50%,
+    transparent 58%
+  );
+}
 @keyframes cta-shine {
   0% {
     translate: -40% 0;
@@ -1338,23 +1346,13 @@
   & [data-reveal] {
     transition: opacity 600ms var(--ease-premium);
   }
-  &::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background-color: var(--color-space-950);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 600ms var(--ease-premium);
-  }
   @media (hover: hover) and (pointer: fine) {
     &:has(.group\/case:hover) {
       --color-ink: white;
       --color-ocean: var(--color-frost);
       --color-line: var(--color-line-dark);
       --color-grid: white;
-      background-color: var(--color-space-950);
+      background-color: transparent;
       & [data-reveal] {
         opacity: 0.3;
       }
@@ -1363,9 +1361,6 @@
       }
       & .group\/case:not(:hover) .case-title {
         opacity: 0;
-      }
-      &::before {
-        opacity: 1;
       }
     }
   }

@@ -22,6 +22,7 @@ uniform float uIntro;
 uniform float uTime;
 uniform float uFlareSpread;
 uniform float uVignette;
+uniform float uSky;
 
 const float RADIUS = 0.95;
 
@@ -134,6 +135,7 @@ void main() {
   float diagonal = clamp(screen.x / aspect * 0.7 + (1.0 - screen.y) * 0.3, 0.0, 1.0);
   vec3 col = mix(vec3(0.008, 0.011, 0.028), vec3(0.022, 0.036, 0.09), diagonal);
   col += vec3(0.025, 0.045, 0.12) * smoothstep(0.35, 0.85, fbm(skyUv * 1.7 + 4.0));
+  vec3 night = col;
   float scatter = exp(-ds * mix(5.0, 1.5, rise)) * power;
   float starlight = stars(skyUv, 46.0) + 0.55 * stars(skyUv + 3.7, 110.0);
   vec3 sky = vec3(0.8, 0.88, 1.0) * starlight * 1.5 * (1.0 - smoothstep(0.02, 0.4, p)) / (1.0 + scatter / breath * 6.0);
@@ -202,6 +204,8 @@ void main() {
   float across = abs(dot(screen - sunScreen, vec2(0.5, 0.8660254))) / (0.5 * aspect);
   col = mix(col, vec3(0.0228, 0.0331, 0.0749), clamp(across, 0.0, 1.0) * uVignette);
   col += sky;
+  night += vec3(0.8, 0.88, 1.0) * starlight * 1.5 + vec3(0.78, 0.9, 1.0) * sparkle(skyUv, 46.0) * 0.9;
+  col = mix(col, night, uSky);
 
   col *= 1.0 - 0.35 * smoothstep(0.6, 1.5, length((screen - pivot) / pivot));
 
