@@ -267,7 +267,7 @@
 @keyframes cta-shine {
   0% {
     translate: -40% 0;
-    animation-timing-function: var(--ease-in-out-soft);
+    animation-timing-function: var(--ease-in-soft);
   }
   33.333%,
   to {
