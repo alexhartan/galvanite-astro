@@ -739,7 +739,7 @@
 
 @custom-variant case-open {
   @media (hover: hover) and (pointer: fine) {
-    &:is(:where(.group\/case):hover *) {
+    &:is(:where(.group\/case[data-hover]) *) {
       @slot;
     }
   }
@@ -1347,7 +1347,7 @@
     transition: opacity 600ms var(--ease-premium);
   }
   @media (hover: hover) and (pointer: fine) {
-    &:has(.group\/case:hover) {
+    &:has(.group\/case[data-hover]) {
       --color-ink: white;
       --color-ocean: var(--color-frost);
       --color-line: var(--color-line-dark);
@@ -1356,10 +1356,10 @@
       & [data-reveal] {
         opacity: 0.3;
       }
-      & .group\/case:not(:hover) .case-photo {
+      & .group\/case:not([data-hover]) .case-photo {
         opacity: 0.3;
       }
-      & .group\/case:not(:hover) .case-title {
+      & .group\/case:not([data-hover]) .case-title {
         opacity: 0;
       }
     }
