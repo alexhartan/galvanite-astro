@@ -35,4 +35,20 @@ const { id = 'intro', label, statement } = Astro.props;
 
 <script>
   import '../../scripts/parallax';
+
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let leave = 0;
+  const sky = (on: boolean) =>
+    document.dispatchEvent(new CustomEvent('scene-sky', { detail: on }));
+  const card = (target: EventTarget | null) =>
+    target instanceof Element ? target.closest('.case-card') : null;
+  document.addEventListener('pointerover', (event) => {
+    if (!fine.matches || !card(event.target)) return;
+    clearTimeout(leave);
+    sky(true);
+  });
+  document.addEventListener('pointerout', (event) => {
+    if (!card(event.target) || card(event.relatedTarget)) return;
+    leave = window.setTimeout(() => sky(false), 600);
+  });
 </script>

@@ -248,6 +248,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
   const uTime = uniform('uTime');
   const uFlareSpread = uniform('uFlareSpread');
   const uVignette = uniform('uVignette');
+  const uSky = uniform('uSky');
   const uCamPan = uniform('uCamPan');
   const uCamRot = uniform('uCamRot');
   const uCamZoom = uniform('uCamZoom');
@@ -268,6 +269,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
       pose: CameraPose,
       stars: CameraPath['stars'],
       vignette = 1,
+      sky = 0,
     ) {
       gl.uniform2f(uStars, stars.x, stars.y);
       gl.uniform1f(uStarRot, stars.rotation);
@@ -281,6 +283,7 @@ async function createRenderer(canvas: HTMLCanvasElement) {
       gl.uniform1f(uTime, time);
       gl.uniform1f(uFlareSpread, lab.flareSpread);
       gl.uniform1f(uVignette, vignette);
+      gl.uniform1f(uSky, sky);
       gl.uniform2f(uPointer, pointerX, pointerY);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
@@ -353,6 +356,7 @@ export function initHeroScene(
     ? document.querySelector<HTMLElement>('[data-scene-end]')
     : null;
   let zoneActive = false;
+  let skyOnly = false;
 
   const content = hero?.querySelector<HTMLElement>('[data-hero-content]');
   const measure = () => {
@@ -383,6 +387,7 @@ export function initHeroScene(
       target = clamp01(window.scrollY / height);
       visible = target < 1;
     }
+    if (skyOnly) visible = true;
     if (progress < 0) progress = target;
     scrollTarget = window.scrollY;
   };
@@ -453,9 +458,9 @@ export function initHeroScene(
               easings['ease-in'](clamp01((now - entry) / ENTRY_FADE_MS)),
             )
           : base;
-      const alpha = clamp01(
-        ((shot as { opacity?: number }).opacity ?? 100) / 100,
-      );
+      const alpha = skyOnly
+        ? 1
+        : clamp01(((shot as { opacity?: number }).opacity ?? 100) / 100);
       const value = alpha.toFixed(3);
       if (layer && value !== fade) {
         fade = value;
@@ -472,6 +477,7 @@ export function initHeroScene(
         zoneActive
           ? 0
           : 1 - smoothstep(0, window.innerHeight * VIGNETTE_FADE, scroll),
+        skyOnly ? 1 : 0,
       );
       mirror?.(alpha);
       canvas.toggleAttribute('data-ready', true);
@@ -522,6 +528,11 @@ export function initHeroScene(
     update();
   });
 
+  document.addEventListener('scene-sky', (event) => {
+    skyOnly = (event as CustomEvent<boolean>).detail;
+    hero?.toggleAttribute('data-sky', skyOnly);
+    update();
+  });
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   document.addEventListener('visibilitychange', update);
