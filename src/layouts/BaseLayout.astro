@@ -55,6 +55,7 @@ const schema = {
       type="application/ld+json"
       set:html={JSON.stringify(schema)}
     />
+    <slot name="head" />
   </head>
   <body class="text-space-950 bg-white font-sans antialiased">
     <a
