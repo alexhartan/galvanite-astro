@@ -43,6 +43,35 @@ const link = (id: SectionId) => {
   title="Data/AI Brand & Web Studio, Seed to Series A | Galvanite"
   description="Positioning, brand and websites for Data/AI startups, Seed to Series A. Clients include Tobiko Data and Quotient AI, both acquired within months of launch."
 >
+  <script is:inline slot="head">
+    addEventListener('pagereveal', (e) => {
+      try {
+        const from = sessionStorage.getItem('case-return');
+        sessionStorage.removeItem('case-return');
+        const t = e.viewTransition;
+        if (!from || !t) return;
+        document.getElementById('work')?.scrollIntoView({ behavior: 'instant' });
+        const photo = [
+          ...document.querySelectorAll(
+            `.case-card a[href="${from}"] .case-photo`,
+          ),
+        ].find((el) => {
+          const r = el.getBoundingClientRect();
+          return (
+            r.right > 0 &&
+            r.left < innerWidth &&
+            r.bottom > 0 &&
+            r.top < innerHeight
+          );
+        });
+        if (!photo) return;
+        photo.style.viewTransitionName = 'case-hero';
+        t.finished.finally(() =>
+          photo.style.removeProperty('view-transition-name'),
+        );
+      } catch {}
+    });
+  </script>
   <SiteHeader slot="header" />
   <Hero {...hero} steps />
   <SectionLink {...link('work')} />
