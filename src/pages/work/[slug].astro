@@ -1,0 +1,27 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CaseHero from '../../components/sections/CaseHero.astro';
+import SiteHeader from '../../components/sections/SiteHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('caseStudies');
+  return cases.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'caseStudies'>;
+}
+const { data } = Astro.props.entry;
+---
+
+<BaseLayout
+  title={`${data.client} Case Study | Galvanite`}
+  description={`${data.client}: ${data.headline}. ${data.scope.join(', ')} by Galvanite.`}
+>
+  <SiteHeader slot="header" />
+  <CaseHero data={data} />
+</BaseLayout>
