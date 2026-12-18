@@ -33,7 +33,9 @@ const logoHeight = data.logo
       <div class="case-frame bg-black">
         <div class="case-photo">
           <Picture
-            src={data.image}
+            src={data.image.src}
+            width={data.image.width}
+            height={data.image.height}
             alt={data.imageAlt}
             formats={['avif', 'webp']}
             widths={[400, 600, 800, 1200]}
@@ -50,7 +52,9 @@ const logoHeight = data.logo
     <div class="case-media">
       {data.logo && (
         <Image
-          src={data.logo}
+          src={data.logo.src}
+          width={data.logo.width}
+          height={data.logo.height}
           alt=""
           class="case-reveal case-logo"
           style={`--logo-h: ${logoHeight}cqw`}

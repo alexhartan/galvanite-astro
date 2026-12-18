@@ -23,7 +23,9 @@ const { data } = Astro.props;
   </Container>
   <div class="vt-case relative min-h-0 flex-1 bg-black lg:absolute lg:top-nav lg:right-0 lg:bottom-0 lg:w-1/2">
     <Picture
-      src={data.image}
+      src={data.image.src}
+      width={data.image.width}
+      height={data.image.height}
       alt={data.imageAlt}
       formats={['avif', 'webp']}
       widths={[480, 720, 900, data.image.width]}
