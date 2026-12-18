@@ -192,6 +192,7 @@
     color-mix(in oklab, var(--color-signal) 16%, transparent);
   --animate-marquee: marquee 120s linear infinite;
   --animate-marquee-slow: marquee 168s linear infinite;
+  --animate-marquee-quotes: marquee 90s linear infinite;
   --animate-marquee-up: marquee-y 90s linear infinite;
   --animate-marquee-down: marquee-y 90s linear infinite reverse;
   --animate-art-orbit: art-orbit 24s linear infinite;
@@ -793,11 +794,19 @@
   transition: filter 150ms var(--ease-out-soft);
   @variant case-open {
     filter: drop-shadow(
-      0 1.5rem 2.5rem color-mix(in oklab, var(--color-glacier) 55%, transparent)
+      0 1.5rem 2.5rem
+        color-mix(in oklab, var(--color-azure-deep) 75%, transparent)
     );
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+  }
+}
+
+@utility hover-pause {
+  &:hover,
+  &:focus-within {
+    animation-play-state: paused;
   }
 }
 
