@@ -792,16 +792,20 @@
   right: calc(-1 * var(--case-pad));
   bottom: calc(var(--case-lift) + 0.22 * var(--text-card) - var(--case-pad));
   border-radius: var(--radius-lg);
-  box-shadow: 0 1.5rem 4rem -1rem
-    color-mix(in oklab, var(--color-glacier) 35%, transparent);
+  background-color: color-mix(in oklab, var(--color-glacier) 45%, transparent);
+  filter: blur(2.5rem);
+  translate: 0 1.5rem;
+  scale: 0.94;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 600ms var(--ease-premium);
   @variant case-open {
     opacity: 1;
+    transition: opacity 400ms var(--ease-premium) 550ms;
   }
   @media (prefers-reduced-motion: reduce) {
-    transition: none;
+    @variant case-open {
+      transition: none;
+    }
   }
 }
 
