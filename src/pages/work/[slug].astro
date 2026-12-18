@@ -20,7 +20,7 @@ const { data } = Astro.props.entry;
 
 <BaseLayout
   title={`${data.client} Case Study | Galvanite`}
-  description={`${data.client}: ${data.shortHeadline}. ${data.scope.join(', ')} by Galvanite.`}
+  description={`${data.client}: ${data.title}. ${data.scope.join(', ')} by Galvanite.`}
 >
   <SiteHeader slot="header" />
   <CaseHero data={data} />
