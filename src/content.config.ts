@@ -13,7 +13,7 @@ const asset = z.object({
 const caseStudies = defineCollection({
   loader: async () => {
     const query = `*[_type == "caseStudy" && defined(slug.current)]{
-      "id": slug.current, title, client, shortHeadline, longHeadline, summary, order, scope, stats,
+      "id": slug.current, client, shortHeadline, longHeadline, summary, order, scope, stats,
       "image": image.asset->{ "src": url, "width": metadata.dimensions.width, "height": metadata.dimensions.height },
       "imageAlt": image.alt,
       "logo": logo.asset->{ "src": url, "width": metadata.dimensions.width, "height": metadata.dimensions.height }
@@ -25,7 +25,6 @@ const caseStudies = defineCollection({
     return (await res.json()).result;
   },
   schema: z.object({
-    title: z.string(),
     client: z.string(),
     shortHeadline: z.string(),
     longHeadline: z.string(),
