@@ -11,6 +11,7 @@
   --color-midnight: #1b2540;
   --color-ink: #1d3961;
   --color-ocean: #305785;
+  --color-ocean-base: #305785;
   --color-ocean-50: #ecf2f9;
   --color-azure-deep: #2e6aa3;
   --color-sky: #76b1db;
@@ -861,12 +862,16 @@
 
 @utility case-title {
   margin-top: calc(var(--case-gap) - 0.21em);
+  color: var(--color-ocean-base);
   opacity: 0.9;
-  transition: translate var(--case-open);
+  transition:
+    color 600ms var(--ease-premium),
+    translate var(--case-open);
   @variant case-open {
     transition:
       color 300ms var(--ease-out-soft),
       translate var(--case-open);
+    color: white;
     opacity: 1;
     translate: 0 calc(-1 * var(--case-lift));
   }
@@ -1393,6 +1398,9 @@
       }
       & .group\/case:not([data-hover]) .case-title {
         color: transparent;
+      }
+      & .group\/case[data-hover] .case-title {
+        color: white;
       }
     }
   }
