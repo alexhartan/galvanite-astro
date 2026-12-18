@@ -47,6 +47,10 @@ export function initMarquee(root: HTMLElement) {
     while (x > lead) x -= loop;
   };
   const paint = () => {
+    if (track.dataset.x) {
+      x = Number(track.dataset.x);
+      delete track.dataset.x;
+    }
     wrap();
     track.style.setProperty('--x', `${(x + enter).toFixed(2)}px`);
     slides.forEach((slide, index) => {
