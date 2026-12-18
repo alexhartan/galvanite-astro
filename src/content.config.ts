@@ -2,21 +2,40 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const SANITY_QUERY_URL =
+  'https://bw3vdidj.api.sanity.io/v2025-01-01/data/query/production';
+const asset = z.object({
+  src: z.url(),
+  width: z.number(),
+  height: z.number(),
+});
+
 const caseStudies = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/case-studies' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      client: z.string(),
-      headline: z.string(),
-      summary: z.string(),
-      order: z.number(),
-      scope: z.array(z.string()),
-      image: image(),
-      imageAlt: z.string(),
-      logo: image().optional(),
-      stats: z.array(z.string()).min(1),
-    }),
+  loader: async () => {
+    const query = `*[_type == "caseStudy" && defined(slug.current)]{
+      "id": slug.current, title, client, headline, summary, order, scope, stats,
+      "image": image.asset->{ "src": url, "width": metadata.dimensions.width, "height": metadata.dimensions.height },
+      "imageAlt": image.alt,
+      "logo": logo.asset->{ "src": url, "width": metadata.dimensions.width, "height": metadata.dimensions.height }
+    }`;
+    const res = await fetch(
+      `${SANITY_QUERY_URL}?query=${encodeURIComponent(query)}&perspective=published`,
+    );
+    if (!res.ok) throw new Error(`Sanity query failed: ${res.status}`);
+    return (await res.json()).result;
+  },
+  schema: z.object({
+    title: z.string(),
+    client: z.string(),
+    headline: z.string(),
+    summary: z.string(),
+    order: z.number(),
+    scope: z.array(z.string()),
+    image: asset,
+    imageAlt: z.string(),
+    logo: asset.nullish(),
+    stats: z.array(z.string()).min(1),
+  }),
 });
 
 const benefits = defineCollection({
