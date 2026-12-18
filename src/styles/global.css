@@ -862,13 +862,10 @@
 @utility case-title {
   margin-top: calc(var(--case-gap) - 0.21em);
   opacity: 0.9;
-  transition:
-    opacity 300ms var(--ease-out-soft),
-    translate var(--case-open);
+  transition: translate var(--case-open);
   @variant case-open {
     transition:
       color 300ms var(--ease-out-soft),
-      opacity 300ms var(--ease-out-soft),
       translate var(--case-open);
     opacity: 1;
     translate: 0 calc(-1 * var(--case-lift));
@@ -1395,7 +1392,7 @@
         opacity: 0.3;
       }
       & .group\/case:not([data-hover]) .case-title {
-        opacity: 0;
+        color: transparent;
       }
     }
   }
