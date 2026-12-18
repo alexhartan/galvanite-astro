@@ -168,6 +168,9 @@
     calc((100vw - var(--container-page)) / 2 + var(--spacing-gutter)),
     25rem
   );
+  --spacing-edge-bleed: calc(
+    max(0px, (100vw - var(--container-page)) / 2) + var(--spacing-gutter)
+  );
   --spacing-slide: 85cqi;
   --spacing-slide-sm: 60cqi;
   --spacing-slide-lg: calc(50cqi - 1.25rem);

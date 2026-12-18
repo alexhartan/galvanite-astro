@@ -22,32 +22,34 @@ const testimonials = (await getCollection('testimonials')).sort(
 );
 ---
 
-<Section
-  id={id}
-  tone="dark"
-  labelledby={`${id}-heading`}
-  class="pt-35 pb-24 lg:pt-49 lg:pb-28"
->
-  <SectionFrame inverted top={false} />
-  <Container class="pb-3">
-    <h2 id={`${id}-heading`} class="headline-section">
-      {heading}
-    </h2>
-  </Container>
+<Section id={id} tone="dark" labelledby={`${id}-heading`}>
+  <div class="relative pt-35 pb-3 lg:pt-49">
+    <SectionFrame inverted top={false} />
+    <Container>
+      <h2 id={`${id}-heading`} class="headline-section">
+        {heading}
+      </h2>
+    </Container>
+  </div>
   <div data-guide class="relative border-t border-line-dark">
     <Container class="pointer-events-none absolute inset-0">
       <GridMark inverted class="absolute top-0 left-gutter" />
     </Container>
+    <div class="relative pb-20">
+      <SectionFrame inverted top={false} />
+      <Container class="@container">
+        <Eyebrow id={`${id}-label`} inverted>
+          {label}
+        </Eyebrow>
+        <div id="results">
+          <StatGrid stats={stats} />
+        </div>
+      </Container>
+    </div>
     <Container class="@container">
-      <Eyebrow id={`${id}-label`} inverted>
-        {label}
-      </Eyebrow>
-      <div id="results" class="mb-20">
-        <StatGrid stats={stats} />
-      </div>
       <div class="relative">
-        <div class="bg-line-dark absolute top-0 -left-page-bleed h-px w-screen"></div>
-        <div class="bg-line-dark absolute bottom-0 -left-page-bleed h-px w-screen"></div>
+        <div class="bg-line-dark absolute top-0 -left-edge-bleed h-px w-screen"></div>
+        <div class="bg-line-dark absolute bottom-0 -left-edge-bleed h-px w-screen"></div>
         <GridMark inverted class="absolute top-0 left-0" />
         <GridMark inverted class="absolute top-0 left-full" />
         <GridMark inverted class="absolute top-full left-0" />
@@ -55,9 +57,9 @@ const testimonials = (await getCollection('testimonials')).sort(
         <div
           role="region"
           aria-label="Testimonials"
-          class="-mx-page-bleed overflow-clip motion-reduce:overflow-x-auto"
+          class="-mx-edge-bleed overflow-clip motion-reduce:overflow-x-auto"
         >
-          <div class="motion-safe:animate-marquee-quotes hover-pause ml-page-bleed flex w-max">
+          <div class="motion-safe:animate-marquee-quotes hover-pause ml-edge-bleed flex w-max">
             {[0, 1].map((copy) => (
               <ul
                 class="flex shrink-0"
@@ -66,7 +68,7 @@ const testimonials = (await getCollection('testimonials')).sort(
               >
                 {testimonials.map(({ data }) => (
                   <li class="w-slide sm:w-slide-sm lg:w-slide-lg shrink-0">
-                    <figure class="group py-9 pr-10 transition-opacity pointer-fine:opacity-90 pointer-fine:hover:opacity-100 lg:pr-16 motion-ui">
+                    <figure class="group pt-11 pr-10 pb-10 transition-opacity pointer-fine:opacity-90 pointer-fine:hover:opacity-100 lg:pr-16 motion-ui">
                       <blockquote class="text-frost group-hover:text-white text-quote font-extralight text-balance transition-colors motion-ui">
                         <p>{data.quote}</p>
                       </blockquote>
@@ -107,9 +109,12 @@ const testimonials = (await getCollection('testimonials')).sort(
           </div>
         </div>
       </div>
-      <div class="mt-12 opacity-40 lg:mt-18">
-        <LogoMarquee class="mask-fade-x overflow-clip" large />
-      </div>
     </Container>
+    <div class="relative pt-12 pb-24 lg:pt-18 lg:pb-28">
+      <SectionFrame inverted top={false} />
+      <Container class="opacity-40">
+        <LogoMarquee class="mask-fade-x overflow-clip" large />
+      </Container>
+    </div>
   </div>
 </Section>
