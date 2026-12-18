@@ -50,20 +50,19 @@ const link = (id: SectionId) => {
         sessionStorage.removeItem('case-return');
         const t = e.viewTransition;
         if (!from || !t) return;
-        document.getElementById('work')?.scrollIntoView({ behavior: 'instant' });
-        const photo = [
-          ...document.querySelectorAll(
-            `.case-card a[href="${from}"] .case-photo`,
-          ),
-        ].find((el) => {
-          const r = el.getBoundingClientRect();
-          return (
-            r.right > 0 &&
-            r.left < innerWidth &&
-            r.bottom > 0 &&
-            r.top < innerHeight
-          );
-        });
+        document
+          .getElementById('work')
+          ?.scrollIntoView({ behavior: 'instant' });
+        const card = document
+          .querySelector(`.case-card:not([aria-hidden]) a[href="${from}"]`)
+          ?.closest('[data-slide]');
+        const track = card?.closest('[data-track]');
+        const first = track?.querySelector('[data-slide]');
+        if (!card || !track || !first) return;
+        const x = first.offsetLeft - card.offsetLeft;
+        track.dataset.x = String(x);
+        track.style.setProperty('--x', `${x}px`);
+        const photo = card.querySelector('.case-photo');
         if (!photo) return;
         photo.style.viewTransitionName = 'case-hero';
         t.finished.finally(() =>
