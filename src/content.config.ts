@@ -7,9 +7,11 @@ const caseStudies = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      client: z.string(),
+      headline: z.string(),
+      summary: z.string(),
       order: z.number(),
       scope: z.array(z.string()),
-      href: z.string().optional(),
       image: image(),
       imageAlt: z.string(),
       logo: image().optional(),

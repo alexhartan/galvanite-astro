@@ -10,10 +10,10 @@ interface Props {
 }
 const { ctaHref = booking } = Astro.props;
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#engagements', label: 'Pricing' },
-  { href: '#why', label: 'Why Galvanite' },
-  { href: '#contact', label: 'Contact' },
+  { href: `${import.meta.env.BASE_URL}#work`, label: 'Work' },
+  { href: `${import.meta.env.BASE_URL}#engagements`, label: 'Pricing' },
+  { href: `${import.meta.env.BASE_URL}#why`, label: 'Why Galvanite' },
+  { href: `${import.meta.env.BASE_URL}#contact`, label: 'Contact' },
 ];
 ---
 

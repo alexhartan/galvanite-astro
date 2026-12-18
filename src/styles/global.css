@@ -785,28 +785,24 @@
   }
 }
 
-@utility case-glow {
+@utility case-halo {
   position: absolute;
-  top: 0;
-  left: calc(-1 * var(--case-pad));
-  right: calc(-1 * var(--case-pad));
-  bottom: calc(var(--case-lift) + 0.22 * var(--text-card) - var(--case-pad));
-  border-radius: var(--radius-lg);
-  background-color: color-mix(in oklab, var(--color-glacier) 45%, transparent);
-  filter: blur(2.5rem);
-  translate: 0 1.5rem;
-  scale: 0.94;
-  opacity: 0;
+  inset: 0;
   pointer-events: none;
+  filter: drop-shadow(0 1.5rem 2.5rem transparent);
+  transition: filter var(--case-open);
   @variant case-open {
-    opacity: 1;
-    transition: opacity 400ms var(--ease-premium) 550ms;
+    filter: drop-shadow(
+      0 1.5rem 2.5rem color-mix(in oklab, var(--color-glacier) 55%, transparent)
+    );
   }
   @media (prefers-reduced-motion: reduce) {
-    @variant case-open {
-      transition: none;
-    }
+    transition: none;
   }
+}
+
+@utility vt-case {
+  view-transition-name: case-hero;
 }
 
 @utility case-photo {
@@ -1391,4 +1387,31 @@
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+::view-transition-group(case-hero) {
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-premium);
+}
+
+::view-transition-image-pair(case-hero) {
+  overflow: clip;
+}
+
+::view-transition-old(case-hero),
+::view-transition-new(case-hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 700ms;
 }
