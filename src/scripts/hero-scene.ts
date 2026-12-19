@@ -330,7 +330,7 @@ export function initHeroScene(
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
   let target = 0;
   let progress = 0;
-  let scrollTarget = window.scrollY;
+  let scrollTarget = canvas.hasAttribute('data-sky-only') ? 0 : window.scrollY;
   let scroll = scrollTarget;
   let visible = true;
   let frame = 0;
@@ -342,6 +342,7 @@ export function initHeroScene(
   let throttled = false;
   let entry = window.scrollY === 0 && !reducedMotion.matches ? -1 : 0;
   let entering = false;
+  const fixed = canvas.hasAttribute('data-sky-only');
 
   const hero = canvas.closest<HTMLElement>('[data-hero]');
   const layer = canvas.closest<HTMLElement>('[data-scene-layer]');
@@ -357,11 +358,19 @@ export function initHeroScene(
     ? document.querySelector<HTMLElement>('[data-scene-end]')
     : null;
   let zoneActive = false;
-  let skyOnly = false;
-  let sky = 0;
+  let skyOnly = fixed;
+  let sky = +fixed;
+  if (fixed) {
+    entry = 0;
+    hero?.toggleAttribute('data-sky', true);
+  }
 
   const content = hero?.querySelector<HTMLElement>('[data-hero-content]');
   const measure = () => {
+    if (fixed) {
+      visible = true;
+      return;
+    }
     if (content) {
       const shift = reducedMotion.matches
         ? 0
@@ -501,7 +510,9 @@ export function initHeroScene(
     if (
       visible &&
       !document.hidden &&
-      (entering || !(settled && (still || !renderer)))
+      (entering ||
+        (fixed && !reducedMotion.matches) ||
+        !(settled && (still || !renderer)))
     ) {
       schedule();
     } else {
@@ -531,7 +542,8 @@ export function initHeroScene(
     window.addEventListener(
       'pointermove',
       (event) => {
-        if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+        if (fixed || reducedMotion.matches || event.pointerType !== 'mouse')
+          return;
         pointer.targetX = (event.clientX / window.innerWidth) * 2 - 1;
         pointer.targetY = (event.clientY / window.innerHeight) * 2 - 1;
       },
