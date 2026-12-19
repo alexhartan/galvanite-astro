@@ -65,7 +65,7 @@ export const why = {
 };
 
 export const check = {
-  eyebrow: 'Brand self-assessment',
+  eyebrow: 'Brand & Website assessment',
   heading: 'Let’s see where the gap is',
 };
 

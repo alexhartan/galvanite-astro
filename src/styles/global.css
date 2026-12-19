@@ -391,6 +391,17 @@
   }
 }
 
+@keyframes depth-pulse {
+  0%,
+  30%,
+  100% {
+    scale: 1;
+  }
+  15% {
+    scale: 1.04;
+  }
+}
+
 @utility depth-contact {
   --pw: 2.4em;
   --sx: 0.452;
@@ -419,6 +430,11 @@
   @media (width < 40rem) {
     --pw: 2.4em;
     --sx: 0.452;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &.depth-tile:not([data-open], :hover) {
+      animation: depth-pulse 4.5s var(--ease-in-out-sine) 2s infinite;
+    }
   }
   & .depth-panel {
     position: absolute;
@@ -1392,9 +1408,6 @@
     --color-ocean 600ms var(--ease-premium),
     --color-line 600ms var(--ease-premium),
     --color-grid 600ms var(--ease-premium);
-  & [data-reveal] {
-    transition: opacity 600ms var(--ease-premium);
-  }
   @media (hover: hover) and (pointer: fine) {
     &:has(.group\/case[data-hover]) {
       --color-ink: white;
@@ -1402,9 +1415,6 @@
       --color-line: var(--color-line-dark);
       --color-grid: white;
       background-color: transparent;
-      & [data-reveal] {
-        opacity: 0.3;
-      }
       & .group\/case:not([data-hover]) .case-photo {
         opacity: 0.3;
       }
