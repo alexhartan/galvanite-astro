@@ -52,10 +52,10 @@ export const wins = {
   ],
 };
 
-export const pricing = { heading: 'Work Together' };
+export const pricing = { heading: 'Closing the Gap' };
 
 export const why = {
-  heading: 'Built with intent',
+  heading: 'Why it works',
   contact: {
     heading: 'One point\nof contact',
     text: 'I keep the studio deliberately small, so you work with me directly, from the first call to launch. No account managers, no junior hand-offs, no telephone game. Vetted specialists join when needed, but strategy, design direction and quality always stay with me.',

@@ -107,7 +107,7 @@
   --text-panel: calc(var(--text-section) * 0.8333);
   --text-panel--line-height: var(--leading-heading);
   --text-panel--letter-spacing: var(--tracking-headline);
-  --text-stat: 2.7rem;
+  --text-stat: 3rem;
   --text-stat--letter-spacing: -0.025em;
   --text-stat-label: 0.9375rem;
   --text-stat-label--line-height: 1.1;
@@ -391,14 +391,26 @@
   }
 }
 
+@property --pulse {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --hover-scale {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
 @keyframes depth-pulse {
   0%,
   30%,
   100% {
-    scale: 1;
+    --pulse: 1;
   }
   15% {
-    scale: 1.04;
+    --pulse: 1.04;
   }
 }
 
@@ -411,7 +423,9 @@
   --lift: calc((1.084em - var(--ph)) / 2 + var(--dy));
   cursor: pointer;
   &.depth-tile {
+    scale: calc(var(--hover-scale) * var(--pulse));
     transition:
+      --hover-scale 350ms var(--ease-in-out-sine),
       translate 350ms var(--ease-out-soft),
       transform 500ms var(--ease-in-out-sine),
       scale 350ms var(--ease-in-out-sine),
@@ -432,8 +446,8 @@
     --sx: 0.452;
   }
   @media (prefers-reduced-motion: no-preference) {
-    &.depth-tile:not([data-open], :hover) {
-      animation: depth-pulse 4.5s var(--ease-in-out-sine) 2s infinite;
+    &.depth-tile:not([data-open]) {
+      animation: depth-pulse 2.25s var(--ease-in-out-sine) 1s infinite;
     }
   }
   & .depth-panel {
@@ -543,7 +557,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     & [data-focus]:not([data-open]):hover {
-      scale: 1.1;
+      --hover-scale: 1.1;
       box-shadow: 0 0 0.35em var(--color-azure-deep);
       & img {
         box-shadow: 0 0 0.15em var(--color-sky);
