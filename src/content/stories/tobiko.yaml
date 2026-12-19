@@ -1,0 +1,106 @@
+client: Tobiko
+title: 'Tobiko Case Study: One Story for Three Products | Galvanite'
+description: 'How Galvanite unified SQLMesh, SQLGlot and Tobiko Cloud under one brand and website. Months later, Fivetran acquired Tobiko.'
+hero:
+  lead: 'Three products engineers loved.'
+  emphasis: 'One story buyers can follow.'
+  description: 'Data engineers already loved all three products, but they looked like disconnected tools. We brought them together under the Tobiko brand and framed them as the clear next step beyond existing tools.'
+cover:
+  label: 'New Tobiko homepage, flat and sharp'
+  image: ../../assets/case-studies/tobiko.jpg
+  alt: 'Tobiko Cloud homepage on a phone, reading “The new standard in data transformations”'
+facts:
+  - { label: Product, value: Data transformation platform }
+  - { label: Stage, value: '[Funding stage at kickoff]' }
+  - { label: Scope, value: 'Positioning, identity, website, collateral' }
+  - { label: Timeline, value: '[Weeks, kickoff to launch]' }
+  - { label: Today, value: Acquired by Fivetran, strong: true }
+problem:
+  heading: 'Engineers knew the tools. Buyers couldn’t connect them.'
+  body:
+    - 'SQLMesh and SQLGlot had earned their reputation with engineers and the Open Source community, but the connection with Tobiko Cloud, the enterprise product, was not clear. Each product told a different story, and was hosted on a different domain. Buyers who saw three disconnected tools had to work out the company for themselves.'
+    - 'Updates were slow and tedious, and even the smallest change needed a developer.'
+  shots:
+    - { label: Old SQLMesh site, caption: SQLMesh old website }
+    - { label: Old SQLGlot site, caption: SQLGlot old website }
+    - { label: Old Tobiko site, caption: Tobiko Cloud old website }
+position:
+  label: Positioning before pixels
+  heading: 'The real challenge: the pain of switching'
+  lead: 'The strategy workshops made it clear: data teams were open to an alternative, but the move felt risky and confusing. A longer feature list wouldn’t fix that, so we settled the position before designing anything.'
+  setAside:
+    title: What we set aside
+    text: 'Jumping straight into execution, treating this as a tactical challenge.'
+  committed:
+    title: What we committed to
+    text: 'Refine the positioning, make the upside unmistakable, and the switch feel safe.'
+decisions:
+  heading: 'One position, three design decisions'
+  items:
+    - title: One home for three products
+      body:
+        - 'Unifying the products under the Tobiko brand. The website became the home for all Tobiko products, where we demonstrated how they are superior to existing alternatives.'
+      media: { label: Product bar and sub-brand logos }
+    - title: Taking Goliath head-on
+      body:
+        - 'When developers heard “data transformations,” they thought of dbt, the category leader. However, it was years behind Tobiko’s products, and the founders knew it. We made a point of showing that the cost of not switching compounded every day.'
+      media: { label: 'New hero headline, close crop' }
+    - title: Products that explained themselves
+      body:
+        - 'Interactive visuals throughout the website reinforced the brand story and demonstrated how the products work and fit together.'
+        - 'This made the value easy to grasp even for non-technical buyers, improving conversions and shortening sales cycles.'
+      media: { label: Interactive pipeline visual }
+compare:
+  heading: 'Before and after'
+  before:
+    title: Before
+    media: { label: 'Old homepage, flat screenshot' }
+    items:
+      - 'Tobiko, disconnected from what the community knew'
+      - Too technical for enterprise buyers
+      - Made the product look too early-stage
+      - A nightmare to maintain and update
+  after:
+    title: After
+    media: { label: 'New homepage, same crop' }
+    items:
+      - A clear lineage between the three products
+      - Makes the benefits clear and the switch feel safe
+      - Demonstrates by showing the products in action
+      - Glowing testimonials and case studies from industry leaders
+beyond:
+  heading: 'A cohesive story, beyond the website'
+  body: 'We unified Tobiko’s identity into a compact Brand Styleguide, covering the core brand alongside SQLMesh and SQLGlot. It makes the connection between the products obvious and gives marketing a shared foundation for booths, badges, and ads.'
+  media: { label: Brand Styleguide spreads }
+  quote:
+    strong: '“Previously, any minor update cost 30 minutes of time from both me and a developer. Now, it’s lightning fast, code-less, and easy.'
+    text: 'Alex worked with such speed and independence that it felt like I just woke up one day to a fully rebuilt site that functions exactly the way I want.”'
+    name: Carol Lu-Vernooij
+    role: CMO, Tobiko
+results:
+  label: Results
+  heading: What Tobiko had after launch
+  items:
+    - title: One story, one voice
+      summary: 'Customers had one place where they could learn about the Tobiko products and the impact on their data workflows.'
+    - title: Updates took minutes
+      summary: 'The marketing team no longer needed developer support, and could make changes in minutes, safely.'
+    - title: Trackable growth
+      summary: 'Tobiko got a real foundation for data-driven marketing, with fast landing pages, reliable tracking, and full HubSpot attribution.'
+exit:
+  heading: 'Acquired by Fivetran, months after the rebrand'
+  text: 'Founded in late 2022. Acquired in under three years.'
+  media: { label: Tobiko and Fivetran logos }
+testimonial:
+  quote: '“Many agencies I’ve worked with in the past required hand-holding and extensive feedback, but not Alex. He had a clear vision and was proactive from day one, going above and beyond to build a cohesive brand and website for our highly technical product.”'
+  name: Carol Lu-Vernooij
+  role: CMO, Tobiko
+  media: { label: Carol’s portrait }
+next:
+  slug: quotient
+  heading: 'Quotient AI: a breakthrough product, finally easy to read'
+  text: 'Acquired by Databricks within two months of the new site.'
+  link: Read the Quotient AI story
+closing:
+  description: 'Book a 30-minute call. We’ll look at your current brand and site, and see exactly what’s holding the product back.'
+  note: 'No pitch. Just a clear read on the gap.'

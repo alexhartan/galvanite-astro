@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import MediaSlot from '../ui/MediaSlot.astro';
+import CaseBlock from './CaseBlock.astro';
+
+type Data = CollectionEntry<'stories'>['data'];
+interface Props {
+  client: string;
+  cover: Data['cover'];
+  facts: Data['facts'];
+}
+const { client, cover, facts } = Astro.props;
+---
+
+<CaseBlock id="overview" class="pt-gutter pb-24 lg:pb-36">
+  <h2 id="overview-heading" class="sr-only">
+    {client} project overview
+  </h2>
+  <MediaSlot
+    media={cover}
+    sizes="(min-width: 83rem) 80rem, 100vw"
+    class="aspect-16/7"
+    eager
+  />
+  <dl class="mt-12 grid gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+    {facts.map(({ label, value, strong }) => (
+      <div class="border-line border-t pt-4">
+        <dt class="caps text-ink/60 text-xs font-semibold">{label}</dt>
+        <dd
+          class:list={[
+            'text-ink mt-2',
+            strong ? 'font-semibold' : 'font-medium',
+          ]}
+        >
+          {value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</CaseBlock>
