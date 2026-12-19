@@ -1,5 +1,5 @@
 ---
-name: Brand Refresh & Full Website
+name: Full Brand & Website Refresh
 order: 3
 tier: premium
 audience: For teams heading into a round or a category push, rebuilding from the ground up.
