@@ -22,7 +22,7 @@ const motion = 'motion-ui duration-350 ease-premium';
     {stats.map(({ value, label, href }) => (
       <li class="relative">
         <a
-          href={href}
+          href={`${import.meta.env.BASE_URL}${href}`}
           class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip rounded-lg px-8 pt-31.25 pb-10 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
         >
           <SparkIcon

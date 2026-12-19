@@ -405,11 +405,11 @@
 
 @keyframes depth-pulse {
   0%,
-  30%,
+  15%,
   100% {
     --pulse: 1;
   }
-  15% {
+  7.5% {
     --pulse: 1.04;
   }
 }
@@ -462,7 +462,7 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     &.depth-tile:not([data-open]) {
-      animation: depth-pulse 2.25s var(--ease-in-out-sine) 1s infinite;
+      animation: depth-pulse 4.5s var(--ease-in-out-sine) 1s infinite;
     }
   }
   & .depth-panel {
