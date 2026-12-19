@@ -37,17 +37,17 @@ export const wins = {
     {
       value: '$120M+',
       label: 'Combined value of client exits,\nlast 2 years',
-      href: '#',
+      href: 'work/tobiko/',
     },
     {
       value: '60 days',
       label: 'From rebrand and launch\nto successful exit',
-      href: '#',
+      href: 'work/quotient/',
     },
     {
       value: '3.62x',
       label: 'Boost in organic search traffic,\nwithin two months',
-      href: '#',
+      href: 'work/lumenstream/',
     },
   ],
 };
