@@ -9,12 +9,11 @@ import CaseOverview from '../../components/sections/CaseOverview.astro';
 import CasePosition from '../../components/sections/CasePosition.astro';
 import CaseProblem from '../../components/sections/CaseProblem.astro';
 import CaseTestimonial from '../../components/sections/CaseTestimonial.astro';
-import ClosingCta from '../../components/sections/ClosingCta.astro';
 import FeatureGrid from '../../components/sections/FeatureGrid.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import SiteFooter from '../../components/sections/SiteFooter.astro';
 import SiteHeader from '../../components/sections/SiteHeader.astro';
-import { closing, footer } from '../../data/home';
+import { footer } from '../../data/home';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -41,6 +40,7 @@ const base = import.meta.env.BASE_URL;
       { label: data.client },
     ]}
     emphasisClass="block font-semibold"
+    scene={false}
     {...data.hero}
   />
   <CaseOverview client={data.client} cover={data.cover} facts={data.facts} />
@@ -53,6 +53,5 @@ const base = import.meta.env.BASE_URL;
   <CaseExit {...data.exit} />
   <CaseTestimonial {...data.testimonial} />
   <CaseNext {...data.next} />
-  <ClosingCta id="closing" {...closing} {...data.closing} />
   <SiteFooter slot="footer" {...footer} />
 </BaseLayout>
