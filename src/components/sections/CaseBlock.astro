@@ -1,0 +1,28 @@
+---
+import Container from '../ui/Container.astro';
+import Section from '../ui/Section.astro';
+import SectionFrame from '../ui/SectionFrame.astro';
+
+interface Props {
+  id: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { id, tone = 'light', class: className = 'py-24 lg:py-36' } = Astro.props;
+const dark = tone === 'dark';
+---
+
+<Section id={id} tone={tone} labelledby={`${id}-heading`}>
+  <SectionFrame edge={false} inverted={dark} />
+  <div
+    data-guide
+    class:list={[
+      'relative border-t',
+      dark ? 'border-line-dark' : 'border-line',
+    ]}
+  >
+    <Container class:list={['@container', className]}>
+      <slot />
+    </Container>
+  </div>
+</Section>

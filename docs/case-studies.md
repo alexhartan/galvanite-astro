@@ -29,3 +29,16 @@ Text.
 ```
 
 Put images in `src/assets/case-studies/<slug>/`. They are optimized at build. A file with no body shows only the hero.
+
+## Case study pages (new format)
+
+The new long-form pages live at `/case-study/<slug>/`. Each one is a YAML file in `src/content/stories/`, for example `tobiko.yaml` becomes `/case-study/tobiko/`. The schema is `stories` in `src/content.config.ts`.
+
+Every picture field (`cover`, `shots`, `media`) has a `label`. Without an `image`, the page shows a placeholder with that label. To add the real picture, put it in `src/assets/case-studies/<slug>/` and add `image` and `alt`:
+
+```yaml
+media:
+  label: Product bar and sub-brand logos
+  image: ../../assets/case-studies/tobiko/product-bar.jpg
+  alt: Tobiko product bar with the SQLMesh and SQLGlot logos
+```

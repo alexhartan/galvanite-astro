@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import MediaSlot from '../ui/MediaSlot.astro';
+import CaseBlock from './CaseBlock.astro';
+
+type Props = CollectionEntry<'stories'>['data']['testimonial'];
+const { quote, name, role, media } = Astro.props;
+---
+
+<CaseBlock id="testimonial">
+  <h2 id="testimonial-heading" class="sr-only">
+    Client testimonial
+  </h2>
+  <figure class="flex flex-col gap-10 lg:flex-row lg:gap-16">
+    <div class="w-55 shrink-0">
+      <MediaSlot media={media} sizes="14rem" class="aspect-square" />
+    </div>
+    <div>
+      <blockquote class="text-panel text-ink font-extralight text-balance">
+        <p>{quote}</p>
+      </blockquote>
+      <figcaption class="mt-8">
+        <p class="text-ink text-sm font-semibold tracking-wider uppercase">
+          {name}
+        </p>
+        <p class="text-azure-deep text-2xs mt-1 font-medium tracking-wider uppercase">
+          {role}
+        </p>
+      </figcaption>
+    </div>
+  </figure>
+</CaseBlock>

@@ -13,6 +13,7 @@ interface Props {
   emphasis: string;
   description: string;
   ctaHref?: string;
+  note?: string;
 }
 const {
   id = 'contact',
@@ -20,6 +21,7 @@ const {
   emphasis,
   description,
   ctaHref = booking,
+  note,
 } = Astro.props;
 ---
 
@@ -44,6 +46,7 @@ const {
         >
           Book a Call
         </CtaButton>
+        {note && <p class="text-frost/70 mt-4 text-sm">{note}</p>}
       </div>
     </Container>
   </div>
