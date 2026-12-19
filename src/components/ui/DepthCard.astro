@@ -40,10 +40,10 @@ const tiles: {
 }[] = [
   { src: far5, x: 1400, y: 300, size: 54, depth: 1 },
   { src: far1, x: 724, y: 89, size: 60, depth: 0.95 },
-  { src: far2, x: 90, y: 430, size: 60, depth: 0.95 },
+  { src: mid1, x: 90, y: 430, size: 60, depth: 0.95 },
   { src: far3, x: 1244, y: 497, size: 70, depth: 0.85 },
   { src: mid2, x: 457, y: 799, size: 70, depth: 0.85 },
-  { src: mid1, x: 560, y: 480, size: 100, depth: 0.6 },
+  { src: far2, x: 560, y: 480, size: 100, depth: 0.6 },
   { src: mid5, x: 893, y: 675, size: 100, depth: 0.6 },
   { src: mid3, x: 1508, y: 591, size: 116, depth: 0.45 },
   { src: far4, x: 237, y: 610, size: 130, depth: 0.4 },
@@ -118,7 +118,8 @@ const tiles: {
             </button>
             <div id="contact-copy" class="depth-copy" inert>
               <p class="text-graphite/80 text-copy-sm max-w-[27.5ch] font-normal text-balance sm:text-copy-xs lg:text-copy-sm 2xl:text-copy-base">
-                {greeting} {text}{emphasis && " "}
+                {greeting} {text}
+                {emphasis && ' '}
                 {emphasis && <strong class="font-semibold">{emphasis}</strong>}
               </p>
             </div>
