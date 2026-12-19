@@ -977,6 +977,18 @@
   & > * + * {
     margin-top: --spacing(5);
   }
+  & h2 {
+    padding-top: --spacing(10);
+    color: var(--color-ocean);
+    font-size: var(--text-section);
+    line-height: var(--text-section--line-height);
+    letter-spacing: var(--text-section--letter-spacing);
+    font-weight: var(--font-weight-light);
+  }
+  & img {
+    width: 100%;
+    height: auto;
+  }
   & h3 {
     padding-top: --spacing(4);
     color: var(--color-ocean);

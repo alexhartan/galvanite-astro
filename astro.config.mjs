@@ -9,7 +9,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
   prefetch: { defaultStrategy: 'hover' },
-  image: { domains: ['cdn.sanity.io'] },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/lab/') && !page.includes('/sandbox/'),

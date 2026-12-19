@@ -1,5 +1,6 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import CaseBody from '../../components/sections/CaseBody.astro';
 import CaseHero from '../../components/sections/CaseHero.astro';
 import SiteHeader from '../../components/sections/SiteHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -15,7 +16,9 @@ export async function getStaticPaths() {
 interface Props {
   entry: CollectionEntry<'caseStudies'>;
 }
-const { data } = Astro.props.entry;
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
 ---
 
 <BaseLayout
@@ -24,4 +27,9 @@ const { data } = Astro.props.entry;
 >
   <SiteHeader slot="header" />
   <CaseHero data={data} />
+  {entry.body?.trim() && (
+    <CaseBody>
+      <Content />
+    </CaseBody>
+  )}
 </BaseLayout>
