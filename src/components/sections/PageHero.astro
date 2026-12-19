@@ -9,6 +9,7 @@ interface Props {
   emphasis?: string;
   description: string;
   emphasisClass?: string;
+  scene?: boolean;
 }
 const {
   crumbs,
@@ -16,6 +17,7 @@ const {
   emphasis,
   description,
   emphasisClass = 'font-semibold',
+  scene = true,
 } = Astro.props;
 ---
 
@@ -24,14 +26,16 @@ const {
   aria-hidden="true"
   class="from-space-950 to-space-900 fixed inset-0 bg-linear-to-br"
 >
-  <canvas
-    data-hero-canvas
-    class="ease-out-soft absolute inset-0 size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100"
-  ></canvas>
+  {scene && (
+    <canvas
+      data-hero-canvas
+      class="ease-out-soft absolute inset-0 size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100"
+    ></canvas>
+  )}
 </div>
 <section
   aria-labelledby="page-title"
-  data-scene-path={JSON.stringify(camera)}
+  data-scene-path={scene ? JSON.stringify(camera) : undefined}
   class="page-hero relative flex flex-col justify-end text-white"
 >
   <Container class="pointer-events-none absolute inset-0">

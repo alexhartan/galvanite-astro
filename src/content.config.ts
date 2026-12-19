@@ -98,7 +98,6 @@ const stories = defineCollection({
         text: z.string(),
         link: z.string(),
       }),
-      closing: z.object({ description: z.string(), note: z.string() }),
     });
   },
 });
