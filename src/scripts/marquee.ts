@@ -55,7 +55,7 @@ export function initMarquee(root: HTMLElement) {
     track.style.setProperty('--x', `${(x + enter).toFixed(2)}px`);
     slides.forEach((slide, index) => {
       slide.style.translate = squeeze
-        ? `${((!lab.reverse ? slides.length / 2 - 1 - index : -index) * gap * squeeze).toFixed(2)}px 0`
+        ? `${((lab.reverse ? slides.length / 2 - 1 - index : -index) * gap * squeeze).toFixed(2)}px 0`
         : '';
     });
   };
@@ -169,7 +169,7 @@ export function initMarquee(root: HTMLElement) {
   const box = root.getBoundingClientRect();
   if (!reducedMotion.matches && box.top > window.innerHeight) {
     const width = track.parentElement?.clientWidth ?? 0;
-    if (!lab.reverse) {
+    if (lab.reverse) {
       enter = enterFrom = -2 * loop;
       enterTo = -width / 3 - loop;
     } else {

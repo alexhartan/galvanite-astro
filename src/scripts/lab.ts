@@ -5,18 +5,7 @@ export type Lab = typeof shipped;
 const KEY = 'galvanite-lab';
 export const LAB_DEFAULTS: Lab = { ...shipped };
 
-const read = (): Lab => {
-  try {
-    return {
-      ...LAB_DEFAULTS,
-      ...JSON.parse(localStorage.getItem(KEY) ?? '{}'),
-    };
-  } catch {
-    return { ...LAB_DEFAULTS };
-  }
-};
-
-export const lab: Lab = read();
+export const lab: Lab = { ...LAB_DEFAULTS };
 
 const apply = () =>
   document.documentElement.style.setProperty(
