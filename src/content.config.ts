@@ -97,6 +97,14 @@ const stories = defineCollection({
           }),
         ),
       }),
+      next: z.object({
+        eyebrow: z.string(),
+        heading: z.string(),
+        body: z.string(),
+        note: z.string(),
+        href: z.string(),
+        picture,
+      }),
       outcome: z.object({
         heading: parts,
         body: z.string(),

@@ -646,7 +646,7 @@
 @utility solution-pin {
   &[data-pin] {
     position: relative;
-    height: calc((var(--count) + 0.15) * 100svh);
+    height: calc(var(--count) * 100svh);
   }
   &[data-pin] [data-stage] {
     position: fixed;
