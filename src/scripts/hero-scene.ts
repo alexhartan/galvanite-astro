@@ -437,7 +437,7 @@ export function initHeroScene(
 
     document.documentElement.style.setProperty(
       '--grid-invert',
-      (zoneActive ? 1 : smoothstep(0.85, 1, target)).toFixed(4),
+      (fixed || zoneActive ? 1 : smoothstep(0.85, 1, target)).toFixed(4),
     );
 
     if (renderer) {

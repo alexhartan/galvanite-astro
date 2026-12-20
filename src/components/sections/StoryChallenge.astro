@@ -10,7 +10,8 @@ import StoryHeading from '../ui/StoryHeading.astro';
 type Props = CollectionEntry<'stories'>['data']['challenge'];
 const { eyebrow, heading, lead, avoided, chosen } = Astro.props;
 const card = 'relative px-8 pt-12 pb-16 lg:px-15 lg:pt-14 lg:pb-16';
-const text = 'text-price mt-10 leading-tight font-medium text-balance';
+const text =
+  'text-3xl mt-10 leading-statement tracking-snug font-medium text-balance';
 ---
 
 <Section id="challenge" tone="dark" labelledby="challenge-heading">

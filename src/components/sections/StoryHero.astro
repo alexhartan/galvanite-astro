@@ -12,11 +12,11 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
 <Section id="story" labelledby="story-heading">
   <div class="pt-nav relative">
     <SectionFrame top={false} />
-    <Container class="pt-16 pb-10 lg:pt-20 lg:pb-12">
+    <Container class="pt-16 pb-8 lg:pt-20 lg:pb-9">
       <p class="text-azure-deep caps text-xs">{eyebrow}</p>
       <h1
         id="story-heading"
-        class="text-headline text-ocean mt-3 font-semibold text-balance lg:w-5/6"
+        class="text-headline text-ocean mt-3 font-semibold text-pretty"
       >
         {heading}
       </h1>
@@ -25,7 +25,7 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
   <div class="border-line relative border-t">
     <SectionFrame />
     <Container class="pt-6 pb-24 lg:pb-32">
-      <p class="text-lead text-graphite/80 text-pretty lg:w-1/2">{lead}</p>
+      <p class="text-graphite/80 text-lg text-pretty lg:w-1/2">{lead}</p>
       <StoryPicture
         picture={cover}
         sizes="(min-width: 83rem) 80rem, 100vw"
@@ -39,7 +39,7 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
             <dd
               class:list={[
                 'text-graphite/90 mt-2 text-xl whitespace-pre-line',
-                strong ? 'font-bold' : 'font-medium',
+                strong ? 'font-bold' : 'font-normal',
               ]}
             >
               {value}

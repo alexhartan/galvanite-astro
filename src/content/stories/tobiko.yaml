@@ -24,10 +24,13 @@ before:
   shots:
     - image: ../../assets/case-studies/tobiko/old-tobiko.jpg
       alt: 'The old Tobiko Cloud homepage'
+      caption: Tobiko Cloud old website
     - image: ../../assets/case-studies/tobiko/old-sqlmesh.jpg
       alt: 'The old SQLMesh homepage'
+      caption: SQLMesh old website
     - image: ../../assets/case-studies/tobiko/old-sqlglot.jpg
       alt: 'The old SQLGlot documentation site'
+      caption: SQLGlot old website
 challenge:
   eyebrow: The real challenge
   heading:
@@ -63,7 +66,7 @@ solutions:
       alt: 'Tobiko Cloud results on a desktop screen: 6x faster, 35% lower costs, 42% productivity boost'
 transformation:
   eyebrow: Before and after
-  heading: The Brand Transformation
+  heading: The Transformation
   before:
     label: 'Before:'
     image: ../../assets/case-studies/tobiko/old-tobiko.jpg
@@ -83,6 +86,7 @@ transformation:
       - Demonstrates by showing the products in action
       - Glowing testimonials and case studies from industry leaders
 brand:
+  eyebrow: The Brand Style Guide
   heading:
     - { text: "A cohesive brand\n" }
     - { text: 'beyond the website', strong: true }

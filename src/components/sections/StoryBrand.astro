@@ -5,12 +5,12 @@ import StoryPicture from '../ui/StoryPicture.astro';
 import StoryBlock from './StoryBlock.astro';
 
 type Props = CollectionEntry<'stories'>['data']['brand'];
-const { heading, body, pictures } = Astro.props;
+const { eyebrow, heading, body, pictures } = Astro.props;
 ---
 
 <StoryBlock id="brand">
   <div class="grid gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-end">
-    <StoryHeading id="brand-heading" parts={heading} />
+    <StoryHeading id="brand-heading" eyebrow={eyebrow} parts={heading} />
     <p class="text-graphite/80 text-pretty">{body}</p>
   </div>
   <ul role="list" class="mt-10 grid gap-5 sm:grid-cols-3">

@@ -19,12 +19,19 @@ const { eyebrow, heading, body, shots } = Astro.props;
   </div>
   <ul role="list" class="mt-16 grid gap-6 sm:grid-cols-3 lg:gap-8">
     {shots.map((shot) => (
-      <li class="border-line overflow-clip rounded-lg border">
-        <StoryPicture
-          picture={shot}
-          sizes="(min-width: 40rem) 33vw, 100vw"
-          class="aspect-video object-cover object-top"
-        />
+      <li>
+        <figure>
+          <div class="border-line overflow-clip rounded-lg border">
+            <StoryPicture
+              picture={shot}
+              sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 33vw, 100vw"
+              class="aspect-video object-cover object-top will-change-transform"
+            />
+          </div>
+          <figcaption class="text-graphite/50 mt-3 text-sm">
+            {shot.caption}
+          </figcaption>
+        </figure>
       </li>
     ))}
   </ul>
