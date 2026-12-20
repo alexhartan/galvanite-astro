@@ -6,12 +6,14 @@ interface Props extends HTMLAttributes<'section'> {
   tone?: 'light' | 'dark';
   labelledby?: string;
   clip?: 'x' | 'all';
+  layer?: 'over' | 'under';
 }
 const {
   id,
   tone = 'light',
   labelledby = `${id}-label`,
   clip = 'x',
+  layer = 'over',
   class: className,
   ...rest
 } = Astro.props;
@@ -22,7 +24,8 @@ const {
   aria-labelledby={labelledby}
   data-tone={tone === 'light' ? 'light' : undefined}
   class:list={[
-    'scroll-mt-nav relative z-10',
+    'scroll-mt-nav relative',
+    layer === 'over' ? 'z-10' : 'z-0',
     clip === 'x' ? 'overflow-x-clip' : 'overflow-clip',
     tone === 'light' ? 'bg-white' : 'text-white',
     className,

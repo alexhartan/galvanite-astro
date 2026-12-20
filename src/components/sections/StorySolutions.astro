@@ -2,7 +2,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Container from '../ui/Container.astro';
-import GridMark from '../ui/GridMark.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 import StoryHeading from '../ui/StoryHeading.astro';
@@ -17,13 +16,14 @@ const { items } = Astro.props;
   id="solution"
   tone="dark"
   labelledby="solution-heading"
-  class="bg-space-900"
+  layer="under"
+  data-nav-clear
 >
   <h2 id="solution-heading" class="sr-only">
     The solution
   </h2>
   <div data-pin-track class="solution-pin" style={`--count: ${items.length}`}>
-    <div data-stage class="relative">
+    <div data-stage class="pointer-events-none relative">
       {items.map(({ eyebrow, heading, body, picture }, index) => (
         <article
           data-current={!index || undefined}
@@ -50,25 +50,24 @@ const { items } = Astro.props;
             />
           </div>
           <div data-copy class="absolute inset-0">
-            <Container class="pt-42 lg:pt-46">
+            <Container class="pt-32">
               <StoryHeading
                 id={`solution-${index}`}
                 eyebrow={eyebrow}
                 parts={heading}
+                eyebrowClass="text-white/80"
                 inverted
               />
-              <p class="mt-6 max-w-md text-pretty text-white/80">{body}</p>
+              <p class="text-answer mt-6 max-w-md text-pretty text-white/80">
+                {body}
+              </p>
             </Container>
           </div>
         </article>
       ))}
       <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="from-space-900/70 absolute inset-x-0 top-0 h-40 bg-linear-to-b to-transparent" />
         <SectionFrame inverted top={false} />
-        <div class="border-line-dark absolute inset-x-0 top-32 border-t lg:top-36">
-          <Container class="relative">
-            <GridMark inverted class="left-gutter absolute top-0" />
-          </Container>
-        </div>
       </div>
     </div>
   </div>
