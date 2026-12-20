@@ -8,16 +8,22 @@ const frames = [
     y: 104,
     w: 64,
     h: 50,
-    lift: 'group-hover:translate-x-5 group-hover:-translate-y-1',
+    lift: 'translate-x-5 -translate-y-1 group-hover:translate-0',
   },
   {
     x: 166,
     y: 104,
     w: 64,
     h: 50,
-    lift: 'group-hover:-translate-x-5 group-hover:-translate-y-1',
+    lift: '-translate-x-5 -translate-y-1 group-hover:translate-0',
   },
-  { x: 112, y: 90, w: 76, h: 64, lift: 'group-hover:-translate-y-2' },
+  {
+    x: 112,
+    y: 90,
+    w: 76,
+    h: 64,
+    lift: '-translate-y-2 group-hover:translate-0',
+  },
 ];
 const line = [ink, motion];
 ---

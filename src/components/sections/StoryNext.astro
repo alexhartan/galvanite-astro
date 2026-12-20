@@ -16,6 +16,7 @@ const { eyebrow, heading, body, note, href, picture } = Astro.props;
       <a
         href={`${import.meta.env.BASE_URL}${href}`}
         data-case-hover
+        style="--case-reveal-out: 500ms; --case-reveal-ease: var(--ease-in-out-soft)"
         class="group group/case case-motion-none focus-ring grid items-center gap-x-8 gap-y-8 rounded-2xl focus-visible:outline-ocean lg:grid-cols-12"
       >
         <div class="relative isolate aspect-3/2 overflow-clip rounded-2xl lg:col-span-6">
@@ -43,7 +44,7 @@ const { eyebrow, heading, body, note, href, picture } = Astro.props;
               <path d="M18.91 17.68h13.77v13.77M32.68 17.68l-15 15" />
             </svg>
           </span>
-          <div class="from-space-950/0 to-space-950/80 ease-out-soft case-open:opacity-100 case-open:duration-700 absolute inset-x-0 bottom-0 flex h-26 items-end bg-linear-to-b px-7 pb-7 opacity-0 transition-opacity duration-200">
+          <div class="from-space-950/0 to-space-950/80 ease-in-out-soft case-open:ease-out-soft case-open:opacity-100 case-open:duration-700 absolute inset-x-0 bottom-0 flex h-26 items-end bg-linear-to-b px-7 pb-4 opacity-0 transition-opacity duration-500">
             <p class="case-reveal text-lg font-semibold text-white">{note}</p>
           </div>
         </div>
