@@ -10,27 +10,41 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<StoryBlock id="solution" class="pt-12 pb-28 lg:pt-14 lg:pb-36">
+<StoryBlock id="solution" class="pt-24 pb-28 lg:pt-28 lg:pb-36">
   <h2 id="solution-heading" class="sr-only">
     The solution
   </h2>
-  <div class="space-y-24 lg:space-y-32">
-    {items.map(({ eyebrow, heading, body, picture }, index) => (
-      <article>
-        <div class="grid gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-end">
-          <StoryHeading
-            id={`solution-${index}`}
-            eyebrow={eyebrow}
-            parts={heading}
-          />
-          <p class="text-graphite/80 text-pretty">{body}</p>
-        </div>
-        <StoryPicture
-          picture={picture}
-          sizes="(min-width: 83rem) 80rem, 100vw"
-          class="mt-8 rounded-2xl"
-        />
-      </article>
-    ))}
+  <div data-pin-track class="solution-pin" style={`--count: ${items.length}`}>
+    <div data-stage>
+      <div data-list class="space-y-24 lg:space-y-32">
+        {items.map(({ eyebrow, heading, body, picture }, index) => (
+          <article style={`--i: ${index}`} data-current={!index || undefined}>
+            <div
+              data-copy
+              class="grid gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-end"
+            >
+              <StoryHeading
+                id={`solution-${index}`}
+                eyebrow={eyebrow}
+                parts={heading}
+              />
+              <p class="text-graphite/80 text-pretty">{body}</p>
+            </div>
+            <div data-slide class="mt-8 overflow-clip rounded-2xl">
+              <StoryPicture
+                picture={picture}
+                sizes="(min-width: 83rem) 80rem, 100vw"
+                class="object-cover"
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
   </div>
 </StoryBlock>
+
+<script>
+  import { initPin } from '../../scripts/pin-solutions';
+  document.querySelectorAll<HTMLElement>('[data-pin-track]').forEach(initPin);
+</script>

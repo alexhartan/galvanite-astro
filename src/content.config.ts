@@ -50,7 +50,7 @@ const stories = defineCollection({
         eyebrow: z.string(),
         heading: parts,
         body: z.array(z.string()),
-        shots: z.array(picture),
+        shots: z.array(picture.extend({ caption: z.string() })),
       }),
       challenge: z.object({
         eyebrow: z.string(),
@@ -74,6 +74,7 @@ const stories = defineCollection({
         after: side,
       }),
       brand: z.object({
+        eyebrow: z.string(),
         heading: parts,
         body: z.string(),
         pictures: z.array(picture),
