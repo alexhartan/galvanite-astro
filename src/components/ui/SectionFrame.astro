@@ -8,6 +8,7 @@ interface Props {
   edge?: boolean | 'always';
   top?: boolean;
   markRight?: boolean;
+  fade?: boolean;
   class?: string;
 }
 const {
@@ -16,9 +17,17 @@ const {
   edge = true,
   top = true,
   markRight = false,
+  fade = false,
   class: className,
 } = Astro.props;
-const line = inverted ? 'bg-line-dark' : 'bg-line';
+const line = fade
+  ? [
+      inverted ? 'from-line-dark' : 'from-line',
+      'bg-linear-to-b from-50% to-transparent',
+    ]
+  : inverted
+    ? 'bg-line-dark'
+    : 'bg-line';
 const right = {
   always: '',
   true: '',
