@@ -99,8 +99,9 @@ brand:
     - image: ../../assets/case-studies/tobiko/brand-booth.jpg
       alt: 'Tobiko conference booth'
 quote:
-  strong: 'Any updates that used to take 30 minutes from me and the developer, now takes minutes. The website is lightning fast, codeless, and easy to manage.'
-  text: 'Alex worked with such speed and independence that it felt like I just woke up one day to a fully rebuilt site that functions exactly the way I want.”'
+  parts:
+    - { text: '“Any updates that used to take 30 minutes from me and the developer, now takes minutes. The website is lightning fast, codeless, and easy to manage.', strong: true }
+    - { text: ' Alex worked with such speed and independence that it felt like I just woke up one day to a fully rebuilt site that functions exactly the way I want.”' }
   name: Carol Lu-Vernooij
   role: CMO of Tobiko Data
   photo: ../../assets/case-studies/tobiko/carol.jpg
@@ -116,3 +117,18 @@ impact:
     - title: Trackable growth
       summary: 'Tobiko now had the foundation for data-driven marketing, with fast landing pages, reliable tracking, and full HubSpot attribution.'
       art: growth
+outcome:
+  heading:
+    - { text: 'Acquired by Fivetran', strong: true }
+    - { text: ",\nfive months later" }
+  body: 'The team leveraged their renewed identity and positioning to accelerate growth, strengthen community presence, and attract industry recognition. This momentum culminated in their acquisition by Fivetran, the global leader in automated data movement.'
+  picture:
+    image: ../../assets/case-studies/tobiko/acquired.jpg
+    alt: 'Tobiko founders holding Rubik’s cubes above the announcement: Tobiko has been acquired by Fivetran'
+closingQuote:
+  parts:
+    - { text: '“Many agencies I’ve worked with in the past required hand-holding and extensive feedback, but not Alex. ' }
+    - { text: 'He had a clear vision and was proactive from day one, going above and beyond to build a cohesive brand and website for our highly technical product.”', strong: true }
+  name: Carol Lu-Vernooij
+  role: CMO of Tobiko Data
+  photo: ../../assets/case-studies/tobiko/carol.jpg
