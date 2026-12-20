@@ -947,8 +947,10 @@
   opacity: 0;
   translate: 0 var(--case-reveal-from, 0.5rem);
   transition:
-    opacity 150ms var(--ease-out-soft),
-    translate 150ms var(--ease-out-soft);
+    opacity var(--case-reveal-out, 150ms)
+      var(--case-reveal-ease, var(--ease-out-soft)),
+    translate var(--case-reveal-out, 150ms)
+      var(--case-reveal-ease, var(--ease-out-soft));
   @variant case-open {
     opacity: 1;
     translate: 0;
