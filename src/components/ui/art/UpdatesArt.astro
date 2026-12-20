@@ -1,0 +1,41 @@
+---
+import ArtStack from './ArtStack.astro';
+import { ink, motion } from './kit';
+
+const frames = [
+  { x: 83, y: 80, w: 120, h: 84, lift: 'group-hover:-translate-x-2' },
+  {
+    x: 166,
+    y: 118,
+    w: 54,
+    h: 54,
+    bare: true,
+    lift: 'group-hover:translate-x-3 group-hover:-translate-y-2',
+  },
+];
+const line = [ink, motion];
+---
+
+<ArtStack id="art-updates" frames={frames}>
+  <g slot="a">
+    <path d="M14 30H56M14 40H70M14 50H44" class:list={line} />
+    <path
+      d="M14 64H84"
+      pathLength="1"
+      class="dash-hidden group-hover:dash-shown stroke-sky group-hover:stroke-azure-deep"
+    />
+  </g>
+  <g slot="b">
+    <circle cx="27" cy="27" r="14" class:list={line} />
+    <g transform="translate(27 27)">
+      <path
+        d="M0 0V-8"
+        class:list={[
+          line,
+          'transform-fill origin-bottom group-hover:rotate-270',
+        ]}
+      />
+    </g>
+    <path d="M27 27H33" class:list={line} />
+  </g>
+</ArtStack>

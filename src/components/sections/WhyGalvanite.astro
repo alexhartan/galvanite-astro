@@ -6,6 +6,7 @@ import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 import DepthCard from '../ui/DepthCard.astro';
+import BenefitCard from '../ui/BenefitCard.astro';
 import ContactArt from '../ui/art/ContactArt.astro';
 import BuildArt from '../ui/art/BuildArt.astro';
 import PerformanceArt from '../ui/art/PerformanceArt.astro';
@@ -67,35 +68,9 @@ const art = {
         {benefits.map(({ data }) => {
           const Art = art[data.art];
           return (
-            <article class="group relative flex flex-col pb-10">
-              <div
-                aria-hidden="true"
-                class="from-tint to-transparent pointer-events-none absolute inset-0 bg-linear-to-b opacity-0 transition-opacity group-hover:opacity-100 motion-ui"
-              />
-              <div
-                aria-hidden="true"
-                class="border-line-solid pointer-events-none absolute -top-px -right-px bottom-0 left-0 border opacity-0 transition-opacity group-hover:opacity-100 motion-ui"
-              />
-              <div
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-0 overflow-clip"
-              >
-                <div class="bg-signal absolute inset-x-0 bottom-0 h-1 translate-y-[calc(100%+1px)] mix-blend-multiply transition-transform group-hover:translate-y-0 motion-slow" />
-              </div>
-              <div aria-hidden="true" class="relative h-30 overflow-hidden">
-                <div class="absolute bottom-0 left-0 h-45 w-75 origin-bottom-left -translate-x-0.5 translate-y-px scale-60">
-                  <Art />
-                </div>
-              </div>
-              <div class="relative px-10 pt-6 transition-transform pointer-fine:group-hover:-translate-y-lift motion-ui">
-                <h3 class="text-azure-deep text-benefit lg:text-benefit-lg 4xl:text-benefit-xl group-hover:text-ink font-semibold whitespace-pre-line transition-colors motion-ui">
-                  {data.title}
-                </h3>
-                <p class="text-graphite mt-2 text-sm text-balance transition-opacity pointer-fine:opacity-70 pointer-fine:group-hover:opacity-100 motion-ui">
-                  {data.summary}
-                </p>
-              </div>
-            </article>
+            <BenefitCard title={data.title} summary={data.summary}>
+              <Art />
+            </BenefitCard>
           );
         })}
       </div>

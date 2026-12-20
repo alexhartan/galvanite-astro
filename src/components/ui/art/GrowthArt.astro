@@ -1,0 +1,48 @@
+---
+import ArtStack from './ArtStack.astro';
+import { ink, motion } from './kit';
+
+const frames = [
+  { x: 83, y: 80, w: 120, h: 84, lift: 'group-hover:-translate-x-2' },
+  {
+    x: 160,
+    y: 118,
+    w: 62,
+    h: 50,
+    lift: 'group-hover:translate-x-3 group-hover:-translate-y-2',
+  },
+];
+const bars = [
+  { x: 24, h: 14, grow: 'group-hover:scale-y-120' },
+  { x: 40, h: 22, grow: 'group-hover:scale-y-130' },
+  { x: 56, h: 18, grow: 'group-hover:scale-y-160' },
+  { x: 72, h: 30, grow: 'group-hover:scale-y-140' },
+];
+const line = [ink, motion];
+---
+
+<ArtStack id="art-growth" frames={frames}>
+  <g slot="a">
+    {bars.map(({ x, h, grow }) => (
+      <path
+        d={`M${x} 70V${70 - h}`}
+        stroke-width="6"
+        stroke-linecap="butt"
+        class:list={[line, 'transform-fill origin-bottom', grow]}
+      />
+    ))}
+  </g>
+  <g slot="b">
+    <path
+      d="M10 36L22 28L30 31L46 18"
+      stroke-linejoin="round"
+      pathLength="1"
+      class="dash-hidden group-hover:dash-shown stroke-sky group-hover:stroke-azure-deep"
+    />
+    <path
+      d="M10 36L22 28L30 31L46 18"
+      stroke-linejoin="round"
+      class:list={[line, 'group-hover:opacity-0']}
+    />
+  </g>
+</ArtStack>

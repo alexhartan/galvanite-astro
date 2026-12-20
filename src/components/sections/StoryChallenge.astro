@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ColumnLines from '../ui/ColumnLines.astro';
+import Container from '../ui/Container.astro';
+import Section from '../ui/Section.astro';
+import SectionFrame from '../ui/SectionFrame.astro';
+import SparkIcon from '../ui/SparkIcon.astro';
+import StoryHeading from '../ui/StoryHeading.astro';
+
+type Props = CollectionEntry<'stories'>['data']['challenge'];
+const { eyebrow, heading, lead, avoided, chosen } = Astro.props;
+const card = 'relative px-8 pt-12 pb-16 lg:px-15 lg:pt-14 lg:pb-16';
+const text = 'text-price mt-10 leading-tight font-medium text-balance';
+---
+
+<Section id="challenge" tone="dark" labelledby="challenge-heading">
+  <div
+    aria-hidden="true"
+    class="from-ocean/50 pointer-events-none absolute inset-0 bg-linear-to-b to-transparent to-75% mix-blend-screen"
+  />
+  <div class="relative pt-24 pb-12 lg:pt-28">
+    <SectionFrame inverted top={false} />
+    <Container>
+      <StoryHeading
+        id="challenge-heading"
+        eyebrow={eyebrow}
+        parts={heading}
+        inverted
+      />
+      <p class="text-frost/90 mt-6 text-pretty lg:w-1/2">{lead}</p>
+    </Container>
+  </div>
+  <div class="border-line-dark relative border-t">
+    <SectionFrame inverted />
+    <Container class="pb-24 lg:pb-32">
+      <div class="relative grid lg:grid-cols-2">
+        <ColumnLines
+          class="lg:grid-cols-2"
+          columns={['hidden lg:block', 'hidden']}
+          inverted
+        />
+        <div class={card}>
+          <svg
+            viewBox="0 0 30 30"
+            aria-hidden="true"
+            class="size-7.5 fill-current text-white/25"
+          >
+            <path d="M4.43 0 29.45 25.02l-4.43 4.43L0 4.43ZM29.45 4.43 4.43 29.45 0 25.02 25.02 0Z" />
+          </svg>
+          <p class:list={[text, 'text-frost/55']}>{avoided}</p>
+        </div>
+        <div
+          data-lit
+          class:list={[card, 'kpi-glow isolate overflow-clip rounded-lg']}
+        >
+          <SparkIcon class="text-spark size-spark relative z-10" />
+          <p class:list={[text, 'relative z-10 text-white']}>{chosen}</p>
+        </div>
+      </div>
+    </Container>
+  </div>
+</Section>

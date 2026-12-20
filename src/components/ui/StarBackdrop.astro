@@ -1,0 +1,24 @@
+<div
+  data-hero
+  aria-hidden="true"
+  class="from-space-950 to-space-900 fixed inset-0 bg-linear-to-br"
+>
+  <canvas
+    data-hero-canvas
+    data-sky-only
+    class="ease-out-soft absolute inset-0 size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100"
+  ></canvas>
+</div>
+
+<script>
+  import { initHeroScene } from '../../scripts/hero-scene';
+
+  const canvas = document.querySelector<HTMLCanvasElement>(
+    '[data-hero] [data-hero-canvas]',
+  );
+  if (canvas)
+    initHeroScene(
+      canvas,
+      document.querySelector<HTMLCanvasElement>('[data-nav-window]'),
+    );
+</script>

@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BenefitCard from '../ui/BenefitCard.astro';
+import ColumnLines from '../ui/ColumnLines.astro';
+import Container from '../ui/Container.astro';
+import Section from '../ui/Section.astro';
+import SectionFrame from '../ui/SectionFrame.astro';
+import GrowthArt from '../ui/art/GrowthArt.astro';
+import UpdatesArt from '../ui/art/UpdatesArt.astro';
+import VoiceArt from '../ui/art/VoiceArt.astro';
+
+type Props = CollectionEntry<'stories'>['data']['impact'];
+const { heading, items } = Astro.props;
+const art = { voice: VoiceArt, updates: UpdatesArt, growth: GrowthArt };
+---
+
+<Section
+  id="impact"
+  labelledby="impact-heading"
+  clip="all"
+  class="pb-28 lg:pb-44"
+>
+  <div class="relative pt-20 pb-3 lg:pt-28">
+    <SectionFrame top={false} />
+    <Container class="@container">
+      <h2 id="impact-heading" class="headline-section text-ocean">
+        {heading}
+      </h2>
+    </Container>
+  </div>
+  <div class="border-line relative border-t">
+    <Container>
+      <div class="relative grid sm:grid-cols-2 lg:grid-cols-3">
+        <ColumnLines
+          class="sm:grid-cols-2 lg:grid-cols-3"
+          columns={['hidden lg:block', 'hidden sm:block', '']}
+          lead
+          mark="z-10 -mt-px"
+        />
+        {items.map(({ title, summary, art: key }) => {
+          const Art = art[key];
+          return (
+            <BenefitCard title={title} summary={summary}>
+              <Art />
+            </BenefitCard>
+          );
+        })}
+      </div>
+    </Container>
+  </div>
+</Section>

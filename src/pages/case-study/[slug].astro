@@ -1,18 +1,16 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
-import CaseBeyond from '../../components/sections/CaseBeyond.astro';
-import CaseCompare from '../../components/sections/CaseCompare.astro';
-import CaseDecisions from '../../components/sections/CaseDecisions.astro';
-import CaseExit from '../../components/sections/CaseExit.astro';
-import CaseNext from '../../components/sections/CaseNext.astro';
-import CaseOverview from '../../components/sections/CaseOverview.astro';
-import CasePosition from '../../components/sections/CasePosition.astro';
-import CaseProblem from '../../components/sections/CaseProblem.astro';
-import CaseTestimonial from '../../components/sections/CaseTestimonial.astro';
-import FeatureGrid from '../../components/sections/FeatureGrid.astro';
-import PageHero from '../../components/sections/PageHero.astro';
 import SiteFooter from '../../components/sections/SiteFooter.astro';
 import SiteHeader from '../../components/sections/SiteHeader.astro';
+import StoryBefore from '../../components/sections/StoryBefore.astro';
+import StoryBrand from '../../components/sections/StoryBrand.astro';
+import StoryChallenge from '../../components/sections/StoryChallenge.astro';
+import StoryHero from '../../components/sections/StoryHero.astro';
+import StoryImpact from '../../components/sections/StoryImpact.astro';
+import StoryQuote from '../../components/sections/StoryQuote.astro';
+import StorySolutions from '../../components/sections/StorySolutions.astro';
+import StoryTransformation from '../../components/sections/StoryTransformation.astro';
+import StarBackdrop from '../../components/ui/StarBackdrop.astro';
 import { footer } from '../../data/home';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -28,30 +26,22 @@ interface Props {
   entry: CollectionEntry<'stories'>;
 }
 const { data } = Astro.props.entry;
-const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title={data.title} description={data.description}>
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.hero.cover.image.src}
+>
   <SiteHeader slot="header" />
-  <PageHero
-    crumbs={[
-      { label: 'Home', href: base },
-      { label: 'Case Studies', href: `${base}#work` },
-      { label: data.client },
-    ]}
-    emphasisClass="block font-semibold"
-    scene={false}
-    {...data.hero}
-  />
-  <CaseOverview client={data.client} cover={data.cover} facts={data.facts} />
-  <CaseProblem {...data.problem} />
-  <CasePosition {...data.position} />
-  <CaseDecisions {...data.decisions} />
-  <CaseCompare {...data.compare} />
-  <CaseBeyond {...data.beyond} />
-  <FeatureGrid id="results" {...data.results} />
-  <CaseExit {...data.exit} />
-  <CaseTestimonial {...data.testimonial} />
-  <CaseNext {...data.next} />
+  <StarBackdrop />
+  <StoryHero {...data.hero} />
+  <StoryBefore {...data.before} />
+  <StoryChallenge {...data.challenge} />
+  <StorySolutions items={data.solutions} />
+  <StoryTransformation {...data.transformation} />
+  <StoryBrand {...data.brand} />
+  <StoryQuote {...data.quote} />
+  <StoryImpact {...data.impact} />
   <SiteFooter slot="footer" {...footer} />
 </BaseLayout>

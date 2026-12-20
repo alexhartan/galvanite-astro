@@ -22,81 +22,78 @@ const caseStudies = defineCollection({
 const stories = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/stories' }),
   schema: ({ image }) => {
-    const media = z.object({
+    const parts = z.array(
+      z.object({ text: z.string(), strong: z.boolean().default(false) }),
+    );
+    const picture = z.object({ image: image(), alt: z.string() });
+    const side = picture.extend({
       label: z.string(),
-      image: image().optional(),
-      alt: z.string().default(''),
-    });
-    const card = z.object({ title: z.string(), text: z.string() });
-    const side = z.object({
-      title: z.string(),
-      media,
       items: z.array(z.string()),
     });
     return z.object({
-      client: z.string(),
       title: z.string(),
       description: z.string(),
       hero: z.object({
-        lead: z.string(),
-        emphasis: z.string(),
-        description: z.string(),
-      }),
-      cover: media,
-      facts: z.array(
-        z.object({
-          label: z.string(),
-          value: z.string(),
-          strong: z.boolean().default(false),
-        }),
-      ),
-      problem: z.object({
-        heading: z.string(),
-        body: z.array(z.string()),
-        shots: z.array(media.extend({ caption: z.string() })),
-      }),
-      position: z.object({
-        label: z.string(),
+        eyebrow: z.string(),
         heading: z.string(),
         lead: z.string(),
-        setAside: card,
-        committed: card,
-      }),
-      decisions: z.object({
-        heading: z.string(),
-        items: z.array(
-          z.object({ title: z.string(), body: z.array(z.string()), media }),
+        cover: picture,
+        facts: z.array(
+          z.object({
+            label: z.string(),
+            value: z.string(),
+            strong: z.boolean().default(false),
+          }),
         ),
       }),
-      compare: z.object({ heading: z.string(), before: side, after: side }),
-      beyond: z.object({
-        heading: z.string(),
-        body: z.string(),
-        media,
-        quote: z.object({
-          strong: z.string(),
-          text: z.string(),
-          name: z.string(),
-          role: z.string(),
+      before: z.object({
+        eyebrow: z.string(),
+        heading: parts,
+        body: z.array(z.string()),
+        shots: z.array(picture),
+      }),
+      challenge: z.object({
+        eyebrow: z.string(),
+        heading: parts,
+        lead: z.string(),
+        avoided: z.string(),
+        chosen: z.string(),
+      }),
+      solutions: z.array(
+        z.object({
+          eyebrow: z.string(),
+          heading: parts,
+          body: z.string(),
+          picture,
         }),
-      }),
-      results: z.object({
-        label: z.string(),
+      ),
+      transformation: z.object({
+        eyebrow: z.string(),
         heading: z.string(),
-        items: z.array(z.object({ title: z.string(), summary: z.string() })),
+        before: side,
+        after: side,
       }),
-      exit: z.object({ heading: z.string(), text: z.string(), media }),
-      testimonial: z.object({
-        quote: z.string(),
+      brand: z.object({
+        heading: parts,
+        body: z.string(),
+        pictures: z.array(picture),
+      }),
+      quote: z.object({
+        strong: z.string(),
+        text: z.string(),
         name: z.string(),
         role: z.string(),
-        media,
+        photo: image(),
       }),
-      next: z.object({
-        slug: z.string(),
+      impact: z.object({
         heading: z.string(),
-        text: z.string(),
-        link: z.string(),
+        items: z.array(
+          z.object({
+            title: z.string(),
+            summary: z.string(),
+            art: z.enum(['voice', 'updates', 'growth']),
+          }),
+        ),
       }),
     });
   },

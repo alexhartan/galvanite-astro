@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StoryHeading from '../ui/StoryHeading.astro';
+import StoryPicture from '../ui/StoryPicture.astro';
+import StoryBlock from './StoryBlock.astro';
+
+type Props = CollectionEntry<'stories'>['data']['before'];
+const { eyebrow, heading, body, shots } = Astro.props;
+---
+
+<StoryBlock id="before" tint>
+  <div class="grid gap-x-8 gap-y-8 lg:grid-cols-2">
+    <StoryHeading id="before-heading" eyebrow={eyebrow} parts={heading} />
+    <div class="text-graphite/80 space-y-3 text-pretty lg:pt-4">
+      {body.map((text) => (
+        <p>{text}</p>
+      ))}
+    </div>
+  </div>
+  <ul role="list" class="mt-16 grid gap-6 sm:grid-cols-3 lg:gap-8">
+    {shots.map((shot) => (
+      <li class="border-line overflow-clip rounded-lg border">
+        <StoryPicture
+          picture={shot}
+          sizes="(min-width: 40rem) 33vw, 100vw"
+          class="aspect-video object-cover object-top"
+        />
+      </li>
+    ))}
+  </ul>
+</StoryBlock>

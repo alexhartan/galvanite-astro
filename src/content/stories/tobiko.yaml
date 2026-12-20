@@ -1,103 +1,114 @@
-client: Tobiko
-title: 'Tobiko Case Study: One Story for Three Products | Galvanite'
-description: 'How Galvanite unified SQLMesh, SQLGlot and Tobiko Cloud under one brand and website. Months later, Fivetran acquired Tobiko.'
+title: 'Tobiko Data Case Study: Rebrand to Acquisition | Galvanite'
+description: 'How the Tobiko Data rebrand unified SQLMesh, SQLGlot and Tobiko Cloud, and primed the company for rapid growth and its acquisition by Fivetran.'
 hero:
-  lead: 'Three products engineers loved.'
-  emphasis: 'One story buyers can follow.'
-  description: 'Data engineers already loved all three products, but they looked like disconnected tools. We brought them together under the Tobiko brand and framed them as the clear next step beyond existing tools.'
-cover:
-  label: 'New Tobiko homepage, flat and sharp'
-  image: ../../assets/case-studies/tobiko.jpg
-  alt: 'Tobiko Cloud homepage on a phone, reading “The new standard in data transformations”'
-facts:
-  - { label: Product, value: Data transformation platform }
-  - { label: Stage, value: '[Funding stage at kickoff]' }
-  - { label: Scope, value: 'Positioning, identity, website, collateral' }
-  - { label: Timeline, value: '[Weeks, kickoff to launch]' }
-  - { label: Today, value: Acquired by Fivetran, strong: true }
-problem:
-  heading: 'Engineers knew the tools. Buyers couldn’t connect them.'
+  eyebrow: Tobiko Case Study
+  heading: 'How the Tobiko Data rebrand primed them for rapid growth & acquisition'
+  lead: 'Engineers loved their products, but they seemed like three disconnected brands. We brought them together under the Tobiko Data brand, and positioned them as the superior alternative to legacy tools.'
+  cover:
+    image: ../../assets/case-studies/tobiko/hero.jpg
+    alt: 'Tobiko Cloud homepage on a phone: “The new standard in data transformations”'
+  facts:
+    - { label: Product, value: "Data Transformation\nPlatform" }
+    - { label: Stage, value: "Post-PMF,\nSeries A Funding" }
+    - { label: Engagement, value: "Positioning &\nFull Website" }
+    - { label: Timeline, value: 14 Weeks }
+    - { label: Today, value: "Acquired by\nFivetran", strong: true }
+before:
+  eyebrow: Before the rebrand
+  heading:
+    - { text: "Engineers knew the tools.\n" }
+    - { text: "Buyers couldn’t see how\nthey fit together.", strong: true }
   body:
-    - 'SQLMesh and SQLGlot had earned their reputation with engineers and the Open Source community, but the connection with Tobiko Cloud, the enterprise product, was not clear. Each product told a different story, and was hosted on a different domain. Buyers who saw three disconnected tools had to work out the company for themselves.'
-    - 'Updates were slow and tedious, and even the smallest change needed a developer.'
+    - 'SQLMesh and SQLGlot had earned the respect of data engineers and the Open Source community, but the connection with the enterprise product Tobiko Cloud was not clear. Each product told a different story, and was hosted on a different domain. Buyers who saw three disconnected tools had to work out the company for themselves.'
+    - 'On top of that, even the smallest updates required developer support.'
   shots:
-    - { label: Old SQLMesh site, caption: SQLMesh old website }
-    - { label: Old SQLGlot site, caption: SQLGlot old website }
-    - { label: Old Tobiko site, caption: Tobiko Cloud old website }
-position:
-  label: Positioning before pixels
-  heading: 'The real challenge: the pain of switching'
-  lead: 'The strategy workshops made it clear: data teams were open to an alternative, but the move felt risky and confusing. A longer feature list wouldn’t fix that, so we settled the position before designing anything.'
-  setAside:
-    title: What we set aside
-    text: 'Jumping straight into execution, treating this as a tactical challenge.'
-  committed:
-    title: What we committed to
-    text: 'Refine the positioning, make the upside unmistakable, and the switch feel safe.'
-decisions:
-  heading: 'One position, three design decisions'
-  items:
-    - title: One home for three products
-      body:
-        - 'Unifying the products under the Tobiko brand. The website became the home for all Tobiko products, where we demonstrated how they are superior to existing alternatives.'
-      media: { label: Product bar and sub-brand logos }
-    - title: Taking Goliath head-on
-      body:
-        - 'When developers heard “data transformations,” they thought of dbt, the category leader. However, it was years behind Tobiko’s products, and the founders knew it. We made a point of showing that the cost of not switching compounded every day.'
-      media: { label: 'New hero headline, close crop' }
-    - title: Products that explained themselves
-      body:
-        - 'Interactive visuals throughout the website reinforced the brand story and demonstrated how the products work and fit together.'
-        - 'This made the value easy to grasp even for non-technical buyers, improving conversions and shortening sales cycles.'
-      media: { label: Interactive pipeline visual }
-compare:
-  heading: 'Before and after'
+    - image: ../../assets/case-studies/tobiko/old-tobiko.jpg
+      alt: 'The old Tobiko Cloud homepage'
+    - image: ../../assets/case-studies/tobiko/old-sqlmesh.jpg
+      alt: 'The old SQLMesh homepage'
+    - image: ../../assets/case-studies/tobiko/old-sqlglot.jpg
+      alt: 'The old SQLGlot documentation site'
+challenge:
+  eyebrow: The real challenge
+  heading:
+    - { text: 'Migrating tools ' }
+    - { text: 'felt risky', strong: true }
+  lead: 'After the positioning workshops, one thing became clear: Data teams were open to alternatives, but the move was perceived as risky and confusing. A longer feature list wouldn’t fix that, so we addressed this concern head-on in their messaging.'
+  avoided: 'Double down on the benefits instead of addressing these valid customer concerns.'
+  chosen: 'We focused Tobiko’s messaging equally on the product’s upside and on how easy it is to migrate.'
+solutions:
+  - eyebrow: The solution
+    heading:
+      - { text: 'One home', strong: true }
+      - { text: " for all\nthings Tobiko" }
+    body: 'We unified the products under the Tobiko brand, and made the relationship between them tangible. The website became the place for all Tobiko products, where we demonstrated how they work and their positive impact on data workflows.'
+    picture:
+      image: ../../assets/case-studies/tobiko/one-home.jpg
+      alt: 'The new Tobiko homepage on a laptop: “Data transformation without the waste”'
+  - eyebrow: The solution
+    heading:
+      - { text: "Taking on the\n" }
+      - { text: 'industry leader', strong: true }
+    body: 'When developers heard “data transformations,” they thought of dbt™, the category leader. However, their product was years behind Tobiko, and the founders knew it. We made a point of showing that the inefficiencies of not migrating compounded every day.'
+    picture:
+      image: ../../assets/case-studies/tobiko/industry-leader.jpg
+      alt: 'Tobiko site on a tablet: “It’s everything dbt™ wishes it was”'
+  - eyebrow: The solution
+    heading:
+      - { text: "The products\n" }
+      - { text: 'explained themselves', strong: true }
+    body: 'Interactive visuals throughout the website reinforced the brand story and demonstrated how the products fit together. This made the value easy to grasp even for non-technical buyers, ultimately improving conversions and shortening sales cycles.'
+    picture:
+      image: ../../assets/case-studies/tobiko/explained.jpg
+      alt: 'Tobiko Cloud results on a desktop screen: 6x faster, 35% lower costs, 42% productivity boost'
+transformation:
+  eyebrow: Before and after
+  heading: The Brand Transformation
   before:
-    title: Before
-    media: { label: 'Old homepage, flat screenshot' }
+    label: 'Before:'
+    image: ../../assets/case-studies/tobiko/old-tobiko.jpg
+    alt: 'The old Tobiko Cloud homepage'
     items:
-      - 'Tobiko, disconnected from what the community knew'
+      - Tobiko, disconnected from what the community knew
       - Too technical for enterprise buyers
       - Made the product look too early-stage
       - A nightmare to maintain and update
   after:
-    title: After
-    media: { label: 'New homepage, same crop' }
+    label: 'After:'
+    image: ../../assets/case-studies/tobiko/after.jpg
+    alt: 'The new Tobiko homepage on a laptop'
     items:
       - A clear lineage between the three products
       - Makes the benefits clear and the switch feel safe
       - Demonstrates by showing the products in action
       - Glowing testimonials and case studies from industry leaders
-beyond:
-  heading: 'A cohesive story, beyond the website'
-  body: 'We unified Tobiko’s identity into a compact Brand Styleguide, covering the core brand alongside SQLMesh and SQLGlot. It makes the connection between the products obvious and gives marketing a shared foundation for booths, badges, and ads.'
-  media: { label: Brand Styleguide spreads }
-  quote:
-    strong: '“Previously, any minor update cost 30 minutes of time from both me and a developer. Now, it’s lightning fast, code-less, and easy.'
-    text: 'Alex worked with such speed and independence that it felt like I just woke up one day to a fully rebuilt site that functions exactly the way I want.”'
-    name: Carol Lu-Vernooij
-    role: CMO, Tobiko
-results:
-  label: Results
-  heading: What Tobiko had after launch
+brand:
+  heading:
+    - { text: "A cohesive brand\n" }
+    - { text: 'beyond the website', strong: true }
+  body: 'We unified Tobiko’s identity into an accessible Brand Styleguide, covering the core brand alongside SQLMesh and SQLGlot. This made the connection between the products obvious, giving marketing a shared foundation to start marketing at scale.'
+  pictures:
+    - image: ../../assets/case-studies/tobiko/brand-website.jpg
+      alt: 'Tobiko homepage on a laptop'
+    - image: ../../assets/case-studies/tobiko/brand-sqlmesh.jpg
+      alt: 'SQLMesh homepage in the new Tobiko style'
+    - image: ../../assets/case-studies/tobiko/brand-booth.jpg
+      alt: 'Tobiko conference booth'
+quote:
+  strong: 'Any updates that used to take 30 minutes from me and the developer, now takes minutes. The website is lightning fast, codeless, and easy to manage.'
+  text: 'Alex worked with such speed and independence that it felt like I just woke up one day to a fully rebuilt site that functions exactly the way I want.”'
+  name: Carol Lu-Vernooij
+  role: CMO of Tobiko Data
+  photo: ../../assets/case-studies/tobiko/carol.jpg
+impact:
+  heading: The Impact
   items:
     - title: One story, one voice
-      summary: 'Customers had one place where they could learn about the Tobiko products and the impact on their data workflows.'
+      summary: 'Customers had one place where they would learn about the Tobiko products and the impact on their data workflows.'
+      art: voice
     - title: Updates took minutes
       summary: 'The marketing team no longer needed developer support, and could make changes in minutes, safely.'
+      art: updates
     - title: Trackable growth
-      summary: 'Tobiko got a real foundation for data-driven marketing, with fast landing pages, reliable tracking, and full HubSpot attribution.'
-exit:
-  heading: 'Acquired by Fivetran, months after the rebrand'
-  text: 'Founded in late 2022. Acquired in under three years.'
-  media: { label: Tobiko and Fivetran logos }
-testimonial:
-  quote: '“Many agencies I’ve worked with in the past required hand-holding and extensive feedback, but not Alex. He had a clear vision and was proactive from day one, going above and beyond to build a cohesive brand and website for our highly technical product.”'
-  name: Carol Lu-Vernooij
-  role: CMO, Tobiko
-  media: { label: Carol’s portrait }
-next:
-  slug: quotient
-  heading: 'Quotient AI: a breakthrough product, finally easy to read'
-  text: 'Acquired by Databricks within two months of the new site.'
-  link: Read the Quotient AI story
+      summary: 'Tobiko now had the foundation for data-driven marketing, with fast landing pages, reliable tracking, and full HubSpot attribution.'
+      art: growth
