@@ -645,7 +645,7 @@
 @utility solution-pin {
   &[data-pin] {
     position: relative;
-    height: calc(var(--count) * 100svh);
+    height: calc((var(--count) + 0.5) * 100svh);
   }
   &[data-pin] [data-stage] {
     position: fixed;
@@ -670,8 +670,13 @@
   }
   &[data-pin] [data-copy] {
     transition:
-      opacity 0.7s var(--ease-in-out-soft),
-      translate 0.9s var(--ease-premium);
+      opacity 0.35s var(--ease-in-out-soft),
+      translate 0.5s var(--ease-in-out-soft);
+  }
+  &[data-pin][data-live] [data-current] [data-copy] {
+    transition:
+      opacity 0.6s var(--ease-in-out-soft) 0.45s,
+      translate 0.9s var(--ease-premium) 0.45s;
   }
   &[data-pin]:not([data-live]) [data-copy],
   &[data-pin] article:not([data-current]) [data-copy] {

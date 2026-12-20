@@ -18,10 +18,10 @@ const { strong, text, name, role, photo } = Astro.props;
       widths={[160, 300]}
       sizes="(min-width: 64rem) 18rem, 10rem"
       format="webp"
-      class="aspect-square w-40 rounded-lg object-cover lg:col-span-3 lg:w-full"
+      class="aspect-square w-40 rounded-lg object-cover lg:col-span-3 lg:col-start-2 lg:w-full"
     />
-    <figure class="lg:col-span-9">
-      <blockquote class="text-graphite text-2xl leading-snug text-pretty lg:text-3xl lg:leading-snug">
+    <figure class="lg:col-span-7">
+      <blockquote class="text-ocean text-xl leading-snug text-pretty lg:text-2xl lg:leading-snug">
         <p>
           <strong class="font-medium">“{strong}</strong>{' '}
           <span class="font-light">{text}</span>
