@@ -110,10 +110,17 @@ export function initMarquee(root: HTMLElement) {
   track.addEventListener('pointermove', (event) => {
     if (!drag || event.pointerId !== drag.id) return;
     const dx = event.clientX - drag.x;
-    const dt = Math.max(event.timeStamp - drag.t, 1) / 1000;
+    const dt = Math.max(event.timeStamp - drag.t, 8) / 1000;
     drag.moved += Math.abs(dx);
-    if (drag.moved > DRAG_PX && !track.hasPointerCapture(drag.id)) {
-      track.setPointerCapture(drag.id);
+    if (drag.moved > DRAG_PX) {
+      if (enter) {
+        x += enter;
+        enter = enterAt = squeeze = 0;
+        lead = Math.max(x, 0);
+      }
+      if (!track.hasPointerCapture(drag.id)) {
+        track.setPointerCapture(drag.id);
+      }
     }
     drag.v = drag.v * 0.6 + (dx / dt) * 0.4;
     drag.x = event.clientX;
@@ -124,14 +131,17 @@ export function initMarquee(root: HTMLElement) {
   const release = (event: PointerEvent) => {
     if (!drag || event.pointerId !== drag.id) return;
     if (drag.moved > DRAG_PX) {
-      speed = lab.reverse ? drag.v : -drag.v;
-      track.addEventListener(
-        'click',
-        (click) => {
-          click.preventDefault();
-          click.stopPropagation();
-        },
-        { capture: true, once: true },
+      const rested = event.timeStamp - drag.t > 80;
+      const v = rested ? 0 : Math.max(-2400, Math.min(2400, drag.v));
+      speed = lab.reverse ? v : -v;
+      const suppress = (click: Event) => {
+        click.preventDefault();
+        click.stopPropagation();
+      };
+      track.addEventListener('click', suppress, { capture: true, once: true });
+      window.setTimeout(
+        () => track.removeEventListener('click', suppress, { capture: true }),
+        0,
       );
     }
     drag = null;
