@@ -157,6 +157,7 @@
   --spacing-gallery-shift: 3vw;
   --spacing-spark: 1.7843rem;
   --spacing-nav: 5.5rem;
+  --spacing-lift: 30svh;
   --spacing-lift: 0.175rem;
   --spacing-cap-statement: 0.191em;
   --spacing-cap-label: 0.25em;
@@ -645,7 +646,7 @@
 @utility solution-pin {
   &[data-pin] {
     position: relative;
-    height: calc((var(--count) + 0.5) * 100svh);
+    height: calc((var(--count) + 0.15) * 100svh);
   }
   &[data-pin] [data-stage] {
     position: fixed;
@@ -686,6 +687,14 @@
   &[data-pin] article[data-past] [data-copy] {
     translate: 0 -3rem;
   }
+}
+
+@utility compare-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+@utility compare-handle {
+  left: var(--pos);
 }
 
 @utility section-link {
