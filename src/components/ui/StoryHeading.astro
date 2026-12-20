@@ -6,21 +6,19 @@ interface Props {
   eyebrow?: string;
   parts: { text: string; strong: boolean }[];
   inverted?: boolean;
+  eyebrowClass?: string;
 }
-const { id, eyebrow, parts, inverted = false } = Astro.props;
+const {
+  id,
+  eyebrow,
+  parts,
+  inverted = false,
+  eyebrowClass = inverted ? 'text-glacier' : 'text-azure-deep',
+} = Astro.props;
 ---
 
 <hgroup>
-  {eyebrow && (
-    <p
-      class:list={[
-        'caps text-xs',
-        inverted ? 'text-glacier' : 'text-azure-deep',
-      ]}
-    >
-      {eyebrow}
-    </p>
-  )}
+  {eyebrow && <p class:list={['caps text-xs', eyebrowClass]}>{eyebrow}</p>}
   <h2
     id={id}
     class:list={[

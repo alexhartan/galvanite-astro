@@ -18,6 +18,10 @@ export function initNavTone(nav: HTMLElement) {
       section?.dataset.tone === 'light' && !dark,
     );
     nav.toggleAttribute('data-case', dark);
+    nav.toggleAttribute(
+      'data-clear',
+      Boolean(section?.hasAttribute('data-nav-clear')),
+    );
   };
   onScrollFrame(update);
   document.addEventListener('case-hover', update);

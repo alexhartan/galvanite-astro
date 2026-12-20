@@ -648,10 +648,13 @@
     height: calc(var(--count) * 100svh);
   }
   &[data-pin] [data-stage] {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    overflow: clip;
+    position: fixed;
+    inset: 0;
+    opacity: var(--fade, 0);
+    visibility: hidden;
+  }
+  &[data-pin][data-shown] [data-stage] {
+    visibility: visible;
   }
   &[data-pin] article {
     display: contents;
@@ -670,10 +673,10 @@
       opacity 0.7s var(--ease-in-out-soft),
       translate 0.9s var(--ease-premium);
   }
+  &[data-pin]:not([data-live]) [data-copy],
   &[data-pin] article:not([data-current]) [data-copy] {
     opacity: 0;
     translate: 0 3rem;
-    pointer-events: none;
   }
   &[data-pin] article[data-past] [data-copy] {
     translate: 0 -3rem;
