@@ -35,7 +35,7 @@ const { data } = Astro.props.entry;
   description={data.description}
   image={data.hero.cover.image.src}
 >
-  <SiteHeader slot="header" />
+  <SiteHeader slot="header" clear />
   <StarBackdrop />
   <StoryHero {...data.hero} />
   <StoryBefore {...data.before} />

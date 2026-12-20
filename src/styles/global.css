@@ -158,6 +158,7 @@
   --spacing-spark: 1.7843rem;
   --spacing-nav: 5.5rem;
   --spacing-raise: 20svh;
+  --spacing-copy: calc(40svh - 2rem);
   --spacing-lift: 0.175rem;
   --spacing-cap-statement: 0.191em;
   --spacing-cap-label: 0.25em;
@@ -686,6 +687,11 @@
   }
   &[data-pin] article[data-past] [data-copy] {
     translate: 0 -3rem;
+  }
+  &[data-pin]:not([data-live]) article:first-child[data-current] [data-copy] {
+    opacity: 1;
+    translate: 0;
+    transition: none;
   }
 }
 
