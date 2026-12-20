@@ -850,11 +850,13 @@
 
 @custom-variant case-open {
   @media (hover: hover) and (pointer: fine) {
-    &:is(:where(.group\/case[data-hover]) *) {
+    &:is(
+      :where(.group\/case[data-hover], .group\/case[data-case-hover]:hover) *
+    ) {
       @slot;
     }
   }
-  &:is(:where(.group\/case):has(:focus-visible) *) {
+  &:is(:where(.group\/case:is(:focus-visible, :has(:focus-visible))) *) {
     @slot;
   }
 }

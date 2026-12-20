@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
-import GridMark from '../ui/GridMark.astro';
 import StoryBlock from './StoryBlock.astro';
 
 type Props = CollectionEntry<'stories'>['data']['transformation'];
@@ -36,12 +35,7 @@ const picture = {
       {heading}
     </h2>
   </hgroup>
-  <div class="relative mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-12">
-    <div
-      aria-hidden="true"
-      class="bg-line bleed-x absolute top-1/2 hidden h-px lg:block"
-    ></div>
-    <GridMark class="absolute top-1/2 left-0 hidden lg:block" />
+  <div class="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-12">
     <div class="grid gap-12 lg:col-span-4 lg:grid-rows-2 lg:items-center">
       {sides.map(({ label, items, labelClass, listClass }) => (
         <div>
