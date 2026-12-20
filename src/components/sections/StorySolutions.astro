@@ -42,15 +42,15 @@ const { items } = Astro.props;
             />
             <div
               aria-hidden="true"
-              class="from-space-900 absolute inset-0 bg-linear-to-b to-space-900/30 lg:hidden"
+              class="from-space-950 to-space-950/30 absolute inset-0 bg-linear-to-b lg:hidden"
             />
             <div
               aria-hidden="true"
-              class="to-space-900 absolute inset-0 hidden bg-linear-285 from-transparent from-30% lg:block"
+              class="to-space-950 absolute inset-0 hidden bg-linear-285 from-transparent from-30% lg:block"
             />
           </div>
-          <div data-copy class="absolute inset-0">
-            <Container class="pt-32">
+          <div data-copy class="absolute inset-0 flex items-center">
+            <Container class="pt-nav">
               <StoryHeading
                 id={`solution-${index}`}
                 eyebrow={eyebrow}
@@ -58,7 +58,7 @@ const { items } = Astro.props;
                 eyebrowClass="text-white/80"
                 inverted
               />
-              <p class="text-answer mt-6 max-w-md text-pretty text-white/80">
+              <p class="text-answer mt-4 max-w-md text-pretty text-white/80">
                 {body}
               </p>
             </Container>
@@ -66,7 +66,7 @@ const { items } = Astro.props;
         </article>
       ))}
       <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-        <div class="from-space-900/70 absolute inset-x-0 top-0 h-40 bg-linear-to-b to-transparent" />
+        <div class="from-space-950/70 absolute inset-x-0 top-0 h-40 bg-linear-to-b to-transparent" />
         <SectionFrame inverted top={false} />
       </div>
     </div>
