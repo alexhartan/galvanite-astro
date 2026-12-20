@@ -636,47 +636,47 @@
   }
 }
 
+@utility bleed-page {
+  margin-inline: calc(
+    -1 * (max(0px, (100vw - var(--container-page)) / 2) + var(--spacing-gutter))
+  );
+}
+
 @utility solution-pin {
-  --slide: min(80%, calc((100svh - var(--spacing-nav) - 22rem) * 2));
   &[data-pin] {
+    position: relative;
     height: calc(var(--count) * 100svh);
   }
   &[data-pin] [data-stage] {
     position: sticky;
     top: 0;
-    display: flex;
     height: 100svh;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: var(--spacing-nav);
-  }
-  &[data-pin] [data-list] {
-    display: grid;
+    overflow: clip;
   }
   &[data-pin] article {
     display: contents;
   }
-  &[data-pin] [data-copy] {
-    grid-area: 1 / 1;
+  &[data-pin] [data-media] {
+    transition:
+      opacity 1s var(--ease-in-out-soft),
+      scale 1.6s var(--ease-premium);
+  }
+  &[data-pin] article:not([data-current]) [data-media] {
     opacity: 0;
-    transition: opacity 0.4s var(--ease-in-out-soft);
+    scale: 1.04;
   }
-  &[data-pin] [data-current] [data-copy] {
-    opacity: 1;
+  &[data-pin] [data-copy] {
+    transition:
+      opacity 0.7s var(--ease-in-out-soft),
+      translate 0.9s var(--ease-premium);
   }
-  &[data-pin] [data-slide] {
-    grid-area: 2 / 1;
-    width: var(--slide);
-    aspect-ratio: 2;
-    translate: calc((var(--i) - var(--p, 0)) * (100% + 2rem)) 0;
-    opacity: 0.4;
-    transition: opacity 0.4s var(--ease-in-out-soft);
+  &[data-pin] article:not([data-current]) [data-copy] {
+    opacity: 0;
+    translate: 0 3rem;
+    pointer-events: none;
   }
-  &[data-pin] [data-slide] :is(picture, img) {
-    height: 100%;
-  }
-  &[data-pin] [data-current] [data-slide] {
-    opacity: 1;
+  &[data-pin] article[data-past] [data-copy] {
+    translate: 0 -3rem;
   }
 }
 

@@ -46,7 +46,7 @@ solutions:
       - { text: " for all\nthings Tobiko" }
     body: 'We unified the products under the Tobiko brand, and made the relationship between them tangible. The website became the place for all Tobiko products, where we demonstrated how they work and their positive impact on data workflows.'
     picture:
-      image: ../../assets/case-studies/tobiko/one-home.jpg
+      image: ../../assets/case-studies/tobiko/solution-laptop.jpg
       alt: 'The new Tobiko homepage on a laptop: “Data transformation without the waste”'
   - eyebrow: The solution
     heading:
