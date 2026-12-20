@@ -22,11 +22,13 @@ const { heading, body, picture } = Astro.props;
       <div class="relative z-10 px-8 pt-12 lg:w-1/2 lg:px-15 lg:py-0">
         <h2
           id="outcome-heading"
-          class="text-headline font-light whitespace-pre-line"
+          class="text-assess font-light whitespace-pre-line"
         >
           <RichText parts={heading} strongClass="font-bold" />
         </h2>
-        <p class="text-frost/90 mt-6 max-w-lg text-pretty">{body}</p>
+        <p class="text-frost/90 text-answer mt-6 max-w-lg text-pretty">
+          {body}
+        </p>
       </div>
       <Picture
         src={picture.image}
