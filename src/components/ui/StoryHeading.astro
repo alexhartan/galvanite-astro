@@ -1,0 +1,33 @@
+---
+import RichText from './RichText.astro';
+
+interface Props {
+  id: string;
+  eyebrow?: string;
+  parts: { text: string; strong: boolean }[];
+  inverted?: boolean;
+}
+const { id, eyebrow, parts, inverted = false } = Astro.props;
+---
+
+<hgroup>
+  {eyebrow && (
+    <p
+      class:list={[
+        'caps text-xs',
+        inverted ? 'text-glacier' : 'text-azure-deep',
+      ]}
+    >
+      {eyebrow}
+    </p>
+  )}
+  <h2
+    id={id}
+    class:list={[
+      'text-assess mt-2 font-normal whitespace-pre-line',
+      inverted ? 'text-white' : 'text-ocean',
+    ]}
+  >
+    <RichText parts={parts} />
+  </h2>
+</hgroup>

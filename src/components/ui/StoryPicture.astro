@@ -1,0 +1,26 @@
+---
+import { Picture } from 'astro:assets';
+
+interface Props {
+  picture: { image: ImageMetadata; alt: string };
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+}
+const { picture, sizes, class: className, eager = false } = Astro.props;
+const { image, alt } = picture;
+const widths = [480, 960, 1440, 2400].filter((width) => width < image.width);
+---
+
+<Picture
+  src={image}
+  alt={alt}
+  formats={['avif', 'webp']}
+  widths={[...widths, image.width]}
+  sizes={sizes}
+  quality={78}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  pictureAttributes={{ class: 'block' }}
+  class:list={['w-full', className]}
+/>

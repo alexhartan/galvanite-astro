@@ -1,0 +1,11 @@
+---
+interface Props {
+  parts: { text: string; strong: boolean }[];
+  strongClass?: string;
+}
+const { parts, strongClass = 'font-semibold' } = Astro.props;
+---
+
+{parts.map(({ text, strong }) =>
+  strong ? <strong class={strongClass}>{text}</strong> : text,
+)}

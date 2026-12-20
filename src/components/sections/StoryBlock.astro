@@ -1,0 +1,31 @@
+---
+import Container from '../ui/Container.astro';
+import Section from '../ui/Section.astro';
+import SectionFrame from '../ui/SectionFrame.astro';
+
+interface Props {
+  id: string;
+  tint?: boolean;
+  class?: string;
+}
+const {
+  id,
+  tint = false,
+  class: className = 'pt-24 pb-28 lg:pt-28 lg:pb-36',
+} = Astro.props;
+---
+
+<Section id={id} labelledby={`${id}-heading`}>
+  {tint && (
+    <div
+      aria-hidden="true"
+      class="from-tint pointer-events-none absolute inset-0 bg-linear-to-b to-transparent"
+    />
+  )}
+  <SectionFrame />
+  <div data-guide class="border-line relative border-t">
+    <Container class:list={['@container', className]}>
+      <slot />
+    </Container>
+  </div>
+</Section>

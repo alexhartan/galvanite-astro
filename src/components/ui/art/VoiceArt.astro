@@ -1,0 +1,32 @@
+---
+import ArtStack from './ArtStack.astro';
+import { ink, motion } from './kit';
+
+const frames = [
+  {
+    x: 70,
+    y: 104,
+    w: 64,
+    h: 50,
+    lift: 'group-hover:translate-x-5 group-hover:-translate-y-1',
+  },
+  {
+    x: 166,
+    y: 104,
+    w: 64,
+    h: 50,
+    lift: 'group-hover:-translate-x-5 group-hover:-translate-y-1',
+  },
+  { x: 112, y: 86, w: 76, h: 64, lift: 'group-hover:-translate-y-2' },
+];
+const line = [ink, motion];
+---
+
+<ArtStack id="art-voice" frames={frames}>
+  <path slot="a" d="M10 28H46M10 36H34" class:list={line} />
+  <path slot="b" d="M10 28H46M10 36H34" class:list={line} />
+  <g slot="c">
+    <circle cx="20" cy="34" r="6" class:list={line} />
+    <path d="M34 30H62M34 40H52M12 52H62" class:list={line} />
+  </g>
+</ArtStack>

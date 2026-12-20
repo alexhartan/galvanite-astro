@@ -34,11 +34,12 @@ Put images in `src/assets/case-studies/<slug>/`. They are optimized at build. A 
 
 The new long-form pages live at `/case-study/<slug>/`. Each one is a YAML file in `src/content/stories/`, for example `tobiko.yaml` becomes `/case-study/tobiko/`. The schema is `stories` in `src/content.config.ts`.
 
-Every picture field (`cover`, `shots`, `media`) has a `label`. Without an `image`, the page shows a placeholder with that label. To add the real picture, put it in `src/assets/case-studies/<slug>/` and add `image` and `alt`:
+Put the images in `src/assets/case-studies/<slug>/` and point to them with a relative path, for example `../../assets/case-studies/tobiko/hero.jpg`. Crop each image to the shape it has in the design; the page shows it at its own aspect ratio.
+
+Headings that mix weights are lists of parts. `strong: true` sets a part in bold, and `\n` starts a new line:
 
 ```yaml
-media:
-  label: Product bar and sub-brand logos
-  image: ../../assets/case-studies/tobiko/product-bar.jpg
-  alt: Tobiko product bar with the SQLMesh and SQLGlot logos
+heading:
+  - { text: "Taking on the\n" }
+  - { text: 'industry leader', strong: true }
 ```

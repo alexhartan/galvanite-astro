@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StoryPicture from '../ui/StoryPicture.astro';
+import StoryBlock from './StoryBlock.astro';
+
+type Props = CollectionEntry<'stories'>['data']['transformation'];
+const { eyebrow, heading, before, after } = Astro.props;
+---
+
+<StoryBlock id="transformation" tint>
+  <hgroup>
+    <p class="text-azure-deep caps text-xs">{eyebrow}</p>
+    <h2
+      id="transformation-heading"
+      class="text-assess text-ocean mt-2 font-normal"
+    >
+      {heading}
+    </h2>
+  </hgroup>
+  <div class="mt-8 grid gap-x-8 gap-y-14 lg:grid-cols-2">
+    {[before, after].map(({ label, items, ...picture }, index) => (
+      <div>
+        <StoryPicture
+          picture={picture}
+          sizes="(min-width: 64rem) 50vw, 100vw"
+          class:list={[
+            'aspect-video rounded-lg object-cover object-top',
+            !index && 'border-line border',
+          ]}
+        />
+        <h3
+          class:list={[
+            'mt-8 text-2xl',
+            index ? 'text-ocean font-semibold' : 'text-graphite/80',
+          ]}
+        >
+          {label}
+        </h3>
+        <ul
+          class:list={[
+            'mt-4 list-disc space-y-1 pl-5',
+            index ? 'text-ocean font-medium' : 'text-graphite/70',
+          ]}
+        >
+          {items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</StoryBlock>
