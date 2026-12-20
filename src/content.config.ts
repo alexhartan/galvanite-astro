@@ -30,6 +30,12 @@ const stories = defineCollection({
       label: z.string(),
       items: z.array(z.string()),
     });
+    const quote = z.object({
+      parts,
+      name: z.string(),
+      role: z.string(),
+      photo: image(),
+    });
     return z.object({
       title: z.string(),
       description: z.string(),
@@ -79,13 +85,8 @@ const stories = defineCollection({
         body: z.string(),
         pictures: z.array(picture),
       }),
-      quote: z.object({
-        strong: z.string(),
-        text: z.string(),
-        name: z.string(),
-        role: z.string(),
-        photo: image(),
-      }),
+      quote,
+      closingQuote: quote,
       impact: z.object({
         heading: z.string(),
         items: z.array(
@@ -95,6 +96,11 @@ const stories = defineCollection({
             art: z.enum(['voice', 'updates', 'growth']),
           }),
         ),
+      }),
+      outcome: z.object({
+        heading: parts,
+        body: z.string(),
+        picture,
       }),
     });
   },

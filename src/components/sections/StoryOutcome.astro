@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import RichText from '../ui/RichText.astro';
+import Section from '../ui/Section.astro';
+import SectionFrame from '../ui/SectionFrame.astro';
+
+type Props = CollectionEntry<'stories'>['data']['outcome'];
+const { heading, body, picture } = Astro.props;
+---
+
+<Section id="outcome" labelledby="outcome-heading" class="pb-28 lg:pb-36">
+  <SectionFrame top={false} />
+  <Container>
+    <div class="from-space-950 to-space-900 relative isolate overflow-clip rounded-2xl bg-linear-to-br text-white lg:flex lg:h-120 lg:items-center">
+      <div aria-hidden="true" class="starfield absolute inset-0 opacity-60" />
+      <div
+        aria-hidden="true"
+        class="from-ocean/50 absolute inset-0 bg-linear-to-b to-transparent to-75% mix-blend-screen"
+      />
+      <div class="relative z-10 px-8 pt-12 lg:w-1/2 lg:px-15 lg:py-0">
+        <h2
+          id="outcome-heading"
+          class="text-headline font-light whitespace-pre-line"
+        >
+          <RichText parts={heading} strongClass="font-bold" />
+        </h2>
+        <p class="text-frost/90 mt-6 max-w-lg text-pretty">{body}</p>
+      </div>
+      <Picture
+        src={picture.image}
+        alt={picture.alt}
+        formats={['avif', 'webp']}
+        widths={[600, picture.image.width]}
+        sizes="(min-width: 64rem) 44rem, 100vw"
+        quality={78}
+        pictureAttributes={{
+          class:
+            'relative mt-8 block mask-t-from-75% lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-1200/825 lg:mask-t-from-100% lg:mask-l-from-50%',
+        }}
+        class="w-full lg:h-full lg:object-cover"
+      />
+    </div>
+  </Container>
+</Section>

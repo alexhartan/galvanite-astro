@@ -7,6 +7,7 @@ import StoryBrand from '../../components/sections/StoryBrand.astro';
 import StoryChallenge from '../../components/sections/StoryChallenge.astro';
 import StoryHero from '../../components/sections/StoryHero.astro';
 import StoryImpact from '../../components/sections/StoryImpact.astro';
+import StoryOutcome from '../../components/sections/StoryOutcome.astro';
 import StoryQuote from '../../components/sections/StoryQuote.astro';
 import StorySolutions from '../../components/sections/StorySolutions.astro';
 import StoryTransformation from '../../components/sections/StoryTransformation.astro';
@@ -43,5 +44,7 @@ const { data } = Astro.props.entry;
   <StoryBrand {...data.brand} />
   <StoryQuote {...data.quote} />
   <StoryImpact {...data.impact} />
+  <StoryOutcome {...data.outcome} />
+  <StoryQuote id="closing-quote" {...data.closingQuote} />
   <SiteFooter slot="footer" {...footer} />
 </BaseLayout>

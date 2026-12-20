@@ -1,14 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import RichText from '../ui/RichText.astro';
 import StoryBlock from './StoryBlock.astro';
 
-type Props = CollectionEntry<'stories'>['data']['quote'];
-const { strong, text, name, role, photo } = Astro.props;
+type Props = CollectionEntry<'stories'>['data']['quote'] & { id?: string };
+const { id = 'quote', parts, name, role, photo } = Astro.props;
 ---
 
-<StoryBlock id="quote" tint>
-  <h2 id="quote-heading" class="sr-only">
+<StoryBlock id={id} tint>
+  <h2 id={`${id}-heading`} class="sr-only">
     What the client says
   </h2>
   <div class="grid gap-x-8 gap-y-8 lg:grid-cols-12">
@@ -16,15 +17,14 @@ const { strong, text, name, role, photo } = Astro.props;
       src={photo}
       alt={name}
       widths={[160, 300]}
-      sizes="(min-width: 64rem) 18rem, 10rem"
+      sizes="(min-width: 64rem) 14rem, 10rem"
       format="webp"
-      class="aspect-square w-40 rounded-lg object-cover lg:col-span-3 lg:col-start-2 lg:w-full"
+      class="aspect-square w-40 rounded-lg object-cover lg:col-span-2 lg:col-start-2 lg:w-full"
     />
-    <figure class="lg:col-span-7">
+    <figure class="lg:col-span-7 lg:col-start-4">
       <blockquote class="text-ocean text-xl leading-snug text-pretty lg:text-2xl lg:leading-snug">
-        <p>
-          <strong class="font-medium">“{strong}</strong>{' '}
-          <span class="font-light">{text}</span>
+        <p class="font-light">
+          <RichText parts={parts} strongClass="font-medium" />
         </p>
       </blockquote>
       <figcaption class="mt-8">
