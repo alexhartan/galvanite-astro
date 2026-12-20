@@ -5,6 +5,7 @@ for (const element of document.querySelectorAll<HTMLElement>(
 )) {
   const rate = Number(element.dataset.parallax) || 0.25;
   const fromEnter = element.dataset.parallaxFrom === 'enter';
+  const clamp = element.hasAttribute('data-parallax-clamp');
   const selector = element.dataset.parallaxFrame;
   const frame =
     (selector ? element.closest<HTMLElement>(selector) : null) ??
@@ -19,6 +20,8 @@ for (const element of document.querySelectorAll<HTMLElement>(
     const offset = fromEnter
       ? Math.min(0, box.top - window.innerHeight) * rate
       : (box.top + box.height / 2 - window.innerHeight / 2) * rate;
-    element.style.setProperty('--shift', `${(-offset).toFixed(1)}px`);
+    const room = clamp ? (element.offsetHeight - box.height) / 2 : Infinity;
+    const shift = Math.min(Math.max(-offset, -room), room);
+    element.style.setProperty('--shift', `${shift.toFixed(1)}px`);
   });
 }
