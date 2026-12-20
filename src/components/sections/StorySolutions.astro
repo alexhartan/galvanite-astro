@@ -1,8 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import GridMark from '../ui/GridMark.astro';
+import Section from '../ui/Section.astro';
+import SectionFrame from '../ui/SectionFrame.astro';
 import StoryHeading from '../ui/StoryHeading.astro';
-import StoryPicture from '../ui/StoryPicture.astro';
-import StoryBlock from './StoryBlock.astro';
 
 interface Props {
   items: CollectionEntry<'stories'>['data']['solutions'];
@@ -10,39 +13,66 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<StoryBlock id="solution" class="pt-24 pb-28 lg:pt-28 lg:pb-36">
+<Section
+  id="solution"
+  tone="dark"
+  labelledby="solution-heading"
+  class="bg-space-900"
+>
   <h2 id="solution-heading" class="sr-only">
     The solution
   </h2>
   <div data-pin-track class="solution-pin" style={`--count: ${items.length}`}>
-    <div data-stage>
-      <div data-list class="space-y-24 lg:space-y-32">
-        {items.map(({ eyebrow, heading, body, picture }, index) => (
-          <article style={`--i: ${index}`} data-current={!index || undefined}>
+    <div data-stage class="relative">
+      {items.map(({ eyebrow, heading, body, picture }, index) => (
+        <article
+          data-current={!index || undefined}
+          class="relative block h-svh overflow-clip"
+        >
+          <div data-media class="absolute inset-0">
+            <Picture
+              src={picture.image}
+              alt={picture.alt}
+              formats={['avif', 'webp']}
+              widths={[960, 1440, 1920, picture.image.width]}
+              sizes="100vw"
+              quality={78}
+              pictureAttributes={{ class: 'block size-full' }}
+              class="size-full object-cover"
+            />
             <div
-              data-copy
-              class="grid gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-end"
-            >
+              aria-hidden="true"
+              class="from-space-900 absolute inset-0 bg-linear-to-b to-space-900/30 lg:hidden"
+            />
+            <div
+              aria-hidden="true"
+              class="to-space-900 via-space-900/60 absolute inset-0 hidden bg-linear-285 from-transparent from-30% via-60% lg:block"
+            />
+          </div>
+          <div data-copy class="absolute inset-0">
+            <Container class="pt-42 lg:pt-46">
               <StoryHeading
                 id={`solution-${index}`}
                 eyebrow={eyebrow}
                 parts={heading}
+                inverted
               />
-              <p class="text-graphite/80 text-pretty">{body}</p>
-            </div>
-            <div data-slide class="mt-8 overflow-clip rounded-2xl">
-              <StoryPicture
-                picture={picture}
-                sizes="(min-width: 83rem) 80rem, 100vw"
-                class="object-cover"
-              />
-            </div>
-          </article>
-        ))}
+              <p class="mt-6 max-w-md text-pretty text-white/80">{body}</p>
+            </Container>
+          </div>
+        </article>
+      ))}
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <SectionFrame inverted top={false} />
+        <div class="border-line-dark absolute inset-x-0 top-32 border-t lg:top-36">
+          <Container class="relative">
+            <GridMark inverted class="left-gutter absolute top-0" />
+          </Container>
+        </div>
       </div>
     </div>
   </div>
-</StoryBlock>
+</Section>
 
 <script>
   import { initPin } from '../../scripts/pin-solutions';

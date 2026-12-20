@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
-import StoryPicture from '../ui/StoryPicture.astro';
+import { Picture } from 'astro:assets';
 
 type Props = CollectionEntry<'stories'>['data']['hero'];
 const { eyebrow, heading, lead, cover, facts } = Astro.props;
@@ -16,7 +16,7 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
       <p class="text-azure-deep caps text-xs">{eyebrow}</p>
       <h1
         id="story-heading"
-        class="text-headline text-ocean mt-3 font-semibold text-pretty"
+        class="text-headline text-ocean mt-3 font-medium text-balance"
       >
         {heading}
       </h1>
@@ -26,19 +26,31 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
     <SectionFrame />
     <Container class="pt-6 pb-24 lg:pb-32">
       <p class="text-graphite/80 text-lg text-pretty lg:w-1/2">{lead}</p>
-      <StoryPicture
-        picture={cover}
-        sizes="(min-width: 83rem) 80rem, 100vw"
-        class="mt-8"
-        eager
-      />
+      <div
+        data-cover
+        class="bleed-page relative mt-8 aspect-16/7 overflow-clip"
+      >
+        <Picture
+          src={cover.image}
+          alt={cover.alt}
+          formats={['avif', 'webp']}
+          widths={[960, 1440, cover.image.width]}
+          sizes="100vw"
+          quality={78}
+          loading="eager"
+          fetchpriority="high"
+          data-parallax="0.1"
+          data-parallax-frame="[data-cover]"
+          class="absolute inset-x-0 -top-1/10 h-6/5 w-full translate-y-(--shift) object-cover"
+        />
+      </div>
       <dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
         {facts.map(({ label, value, strong }) => (
           <div>
             <dt class="text-azure-deep caps text-xs">{label}</dt>
             <dd
               class:list={[
-                'text-graphite/90 mt-2 text-xl whitespace-pre-line',
+                'text-graphite/90 mt-2 text-xl leading-tight text-balance whitespace-pre-line',
                 strong ? 'font-bold' : 'font-normal',
               ]}
             >
@@ -50,3 +62,7 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
     </Container>
   </div>
 </Section>
+
+<script>
+  import '../../scripts/parallax';
+</script>
