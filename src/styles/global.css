@@ -1154,22 +1154,6 @@
   overflow: clip;
 }
 
-@property --laptop-fade {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 1;
-}
-
-@utility laptop-fade {
-  mask-image: linear-gradient(to right, black, rgb(0 0 0 / var(--laptop-fade)));
-  transition: --laptop-fade 500ms var(--ease-out-soft);
-  [data-site-preview]:has([name='issues']:checked)
-    [data-laptop][data-loaded]
-    & {
-    --laptop-fade: 0;
-  }
-}
-
 @utility report-reveal {
   display: none;
   transition:
@@ -1188,17 +1172,43 @@
 }
 
 @utility laptop-issues {
-  top: calc(165 / 353 * 100%);
-  right: calc(31 / 601 * 100%);
-  font-size: max(0.75rem, 2.33cqw);
-  padding: 0.8em 1.1em;
-  gap: 0.55em;
+  font-size: max(0.72rem, 2.33cqw);
   & li {
-    gap: 0.6em;
+    position: absolute;
+    left: calc(var(--x, 58) * 1%);
+    top: calc(var(--y, 46) * 1%);
+    translate: -50% -50%;
+    padding: 0.55em 0.9em;
+    gap: 0.5em;
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.52;
+    transition:
+      opacity 220ms var(--ease-out-soft),
+      scale 260ms var(--ease-in-soft),
+      visibility 0s linear 260ms;
+  }
+  [data-laptop][data-loaded] & li[data-active] {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+    transition:
+      left 560ms cubic-bezier(0.34, 1.38, 0.64, 1),
+      top 560ms cubic-bezier(0.34, 1.38, 0.64, 1),
+      opacity 280ms var(--ease-out-soft) var(--delay, 0ms),
+      scale 480ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0ms),
+      visibility 0s linear var(--delay, 0ms);
   }
   & svg {
     width: 1.2em;
     height: 1.2em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & li,
+    [data-laptop][data-loaded] & li[data-active] {
+      scale: 1;
+      transition: none;
+    }
   }
 }
 

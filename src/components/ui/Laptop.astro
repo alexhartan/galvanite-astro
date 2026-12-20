@@ -8,7 +8,7 @@ const { id, issues, class: className } = Astro.props;
 ---
 
 <div data-laptop class:list={['group/laptop relative @container', className]}>
-  <div class="laptop-fade relative">
+  <div class="relative">
     <svg
       aria-hidden="true"
       viewBox="0 0 601 353"
@@ -86,10 +86,14 @@ const { id, issues, class: className } = Astro.props;
   <ul
     role="list"
     aria-label="Selected issues"
-    class="laptop-issues border-issue/30 bg-issue-tint rounded-surface motion-ui text-issue invisible absolute flex w-max -translate-y-1/2 flex-col border font-bold opacity-0 shadow-sm transition duration-500 group-has-[[name=issues]:checked]/assess:group-data-loaded/laptop:visible group-has-[[name=issues]:checked]/assess:group-data-loaded/laptop:opacity-100"
+    class="laptop-issues pointer-events-none absolute inset-0"
   >
     {issues.map(({ key, tag }) => (
-      <li data-issue={key} class="flex items-center">
+      <li
+        data-issue={key}
+        aria-hidden="true"
+        class="border-issue/30 bg-issue-tint rounded-surface text-issue flex w-max items-center border font-bold whitespace-nowrap shadow-md"
+      >
         <svg aria-hidden="true" viewBox="0 0 24 24" class="shrink-0">
           <path
             d="M10.3 3.2a2 2 0 0 1 3.4 0l8.6 15a2 2 0 0 1-1.7 3H3.4a2 2 0 0 1-1.7-3Z"

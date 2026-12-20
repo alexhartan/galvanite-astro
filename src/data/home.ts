@@ -32,7 +32,7 @@ export const mission = {
 };
 
 export const wins = {
-  heading: 'Client Wins',
+  heading: 'Recent Client Wins',
   stats: [
     {
       value: '$120M+',
@@ -72,7 +72,7 @@ export const check = {
 export const faq = {
   heading: 'Common Questions',
   contact: {
-    heading: 'Got a burning question?',
+    heading: 'Got another burning question?',
     text: 'Reach out and I’ll answer personally.',
     alt: 'Alex Hartan, founder of Galvanite',
     cta: 'Ask Me Anything',

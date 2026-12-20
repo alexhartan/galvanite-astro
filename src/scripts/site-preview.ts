@@ -2,6 +2,80 @@ const DOMAIN = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
 const SHOT = 'https://s.wordpress.com/mshots/v1/';
 const WIDTH = 1280;
 
+type Slot = { x: number; y: number };
+
+const FORMATIONS: Record<number, Slot[]> = {
+  1: [{ x: 58, y: 46 }],
+  2: [
+    { x: 31, y: 35 },
+    { x: 69, y: 59 },
+  ],
+  3: [
+    { x: 29, y: 25 },
+    { x: 71, y: 31 },
+    { x: 49, y: 69 },
+  ],
+  4: [
+    { x: 28, y: 22 },
+    { x: 72, y: 28 },
+    { x: 29, y: 63 },
+    { x: 71, y: 69 },
+  ],
+  5: [
+    { x: 27, y: 19 },
+    { x: 73, y: 23 },
+    { x: 50, y: 47 },
+    { x: 27, y: 72 },
+    { x: 73, y: 74 },
+  ],
+  6: [
+    { x: 26, y: 16 },
+    { x: 74, y: 21 },
+    { x: 49, y: 38 },
+    { x: 26, y: 56 },
+    { x: 74, y: 59 },
+    { x: 50, y: 76 },
+  ],
+};
+
+function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j]!, copy[i]!];
+  }
+  return copy;
+}
+
+function matchClosest(current: Slot[], targets: Slot[]): number[] {
+  const k = current.length;
+  const n = targets.length;
+  let bestCost = Infinity;
+  let best: number[] = [];
+  const used = new Array<boolean>(n).fill(false);
+  const pick = new Array<number>(k);
+
+  const search = (i: number, cost: number) => {
+    if (cost >= bestCost) return;
+    if (i === k) {
+      bestCost = cost;
+      best = [...pick];
+      return;
+    }
+    const from = current[i]!;
+    for (let j = 0; j < n; j++) {
+      if (used[j]) continue;
+      used[j] = true;
+      pick[i] = j;
+      const to = targets[j]!;
+      search(i + 1, cost + Math.hypot(to.x - from.x, to.y - from.y));
+      used[j] = false;
+    }
+  };
+  search(0, 0);
+  return best;
+}
+
 export function initSitePreview(form: HTMLFormElement) {
   const url = form.querySelector<HTMLInputElement>('[name="website"]');
   const screen = form.querySelector<HTMLElement>('[data-screen]');
@@ -12,16 +86,96 @@ export function initSitePreview(form: HTMLFormElement) {
   const report = form.querySelector<HTMLElement>('[data-report]');
   const email = form.querySelector<HTMLInputElement>('[name="email"]');
   if (!url || !screen || !laptop || !shot || !message) return;
-  const sync = () => {
+
+  const flipY = Math.random() < 0.5;
+  const flipX = Math.random() < 0.5;
+  const items = new Map<HTMLInputElement, HTMLElement>();
+  const jitter = new Map<HTMLElement, Slot>();
+  const coords = new Map<HTMLElement, Slot>();
+
+  for (const box of boxes) {
+    const item = form.querySelector<HTMLElement>(
+      `[data-issue="${box.value}"]`,
+    );
+    if (item) {
+      items.set(box, item);
+      jitter.set(item, {
+        x: (Math.random() - 0.5) * 4.5,
+        y: (Math.random() - 0.5) * 3,
+      });
+    }
+  }
+
+  const place = (item: HTMLElement, target: Slot) => {
+    const offset = jitter.get(item) ?? { x: 0, y: 0 };
+    const x = Math.min(76, Math.max(24, target.x + offset.x));
+    const y = Math.min(78, Math.max(15, target.y + offset.y));
+    coords.set(item, { x, y });
+    item.style.setProperty('--x', x.toFixed(1));
+    item.style.setProperty('--y', y.toFixed(1));
+  };
+
+  const formationFor = (count: number): Slot[] =>
+    (FORMATIONS[count] ?? FORMATIONS[6]!).map(({ x, y }) => ({
+      x: count > 1 && flipX ? 100 - x : x,
+      y: count > 1 && count < 5 && flipY ? 94 - y : y,
+    }));
+
+  const layout = () => {
+    const staying: HTMLElement[] = [];
+    const entering: HTMLElement[] = [];
+
     for (const box of boxes) {
-      const item = form.querySelector<HTMLElement>(
-        `[data-issue="${box.value}"]`,
-      );
-      if (item) item.hidden = !box.checked;
+      const item = items.get(box);
+      if (!item) continue;
+      const wasActive = 'active' in item.dataset;
+      if (box.checked) {
+        if (wasActive) staying.push(item);
+        else entering.push(item);
+      } else if (wasActive) {
+        item.style.setProperty('--delay', '0ms');
+        delete item.dataset.active;
+        item.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    const total = staying.length + entering.length;
+    if (total === 0) return;
+
+    const targets = formationFor(total);
+    const taken = new Set<number>();
+
+    if (staying.length > 0) {
+      const current = staying.map((item) => coords.get(item) ?? { x: 50, y: 50 });
+      const matched = matchClosest(current, targets);
+      staying.forEach((item, i) => {
+        const index = matched[i]!;
+        taken.add(index);
+        item.style.setProperty('--delay', '0ms');
+        place(item, targets[index]!);
+      });
+    }
+
+    const open = shuffle(
+      targets.map((slot, i) => ({ slot, i })).filter(({ i }) => !taken.has(i)),
+    );
+
+    entering.forEach((item, i) => {
+      item.style.setProperty('--delay', '0ms');
+      place(item, open[i]!.slot);
+    });
+
+    if (entering.length > 0) {
+      void laptop.offsetWidth;
+      for (const item of entering) {
+        item.dataset.active = '';
+        item.setAttribute('aria-hidden', 'false');
+      }
     }
   };
-  boxes.forEach((box) => box.addEventListener('change', sync));
-  sync();
+
+  boxes.forEach((box) => box.addEventListener('change', layout));
+  layout();
   let tries = 0;
   let timer = 0;
   let target = '';
@@ -35,6 +189,14 @@ export function initSitePreview(form: HTMLFormElement) {
   shot.addEventListener('load', () => {
     if (shot.naturalWidth >= WIDTH) {
       screen.removeAttribute('aria-busy');
+      if (!('loaded' in laptop.dataset)) {
+        let index = 0;
+        for (const item of items.values()) {
+          if ('active' in item.dataset) {
+            item.style.setProperty('--delay', `${index++ * 90}ms`);
+          }
+        }
+      }
       laptop.dataset.loaded = '';
       return;
     }
