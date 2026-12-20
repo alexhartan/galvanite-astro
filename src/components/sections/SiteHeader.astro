@@ -7,8 +7,9 @@ import Logo from '../ui/Logo.astro';
 
 interface Props {
   ctaHref?: string;
+  clear?: boolean;
 }
-const { ctaHref = booking } = Astro.props;
+const { ctaHref = booking, clear = false } = Astro.props;
 const links = [
   { href: `${import.meta.env.BASE_URL}#work`, label: 'Work' },
   { href: `${import.meta.env.BASE_URL}#engagements`, label: 'Pricing' },
@@ -21,15 +22,17 @@ const links = [
   data-nav
   class="group pointer-events-none fixed inset-x-0 top-0 z-30 h-nav border-b border-line-dark transition-colors data-light:border-line pt-5.5 motion-ui"
 >
-  <div
-    aria-hidden="true"
-    class="from-space-950 to-space-900 absolute inset-0 -z-10 bg-linear-to-br bg-fixed transition-opacity group-data-clear:opacity-0 motion-ui"
-  >
-    <canvas
-      data-nav-window
-      class="ease-out-soft size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100"
-    ></canvas>
-  </div>
+  {!clear && (
+    <div
+      aria-hidden="true"
+      class="from-space-950 to-space-900 absolute inset-0 -z-10 bg-linear-to-br bg-fixed transition-opacity group-data-clear:opacity-0 motion-ui"
+    >
+      <canvas
+        data-nav-window
+        class="ease-out-soft size-full opacity-0 transition-opacity duration-700 data-ready:opacity-100"
+      ></canvas>
+    </div>
+  )}
   <div
     aria-hidden="true"
     class="absolute inset-0 -z-10 bg-white opacity-0 transition-opacity group-data-light:opacity-100 motion-ui"
