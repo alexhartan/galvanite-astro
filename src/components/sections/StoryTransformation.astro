@@ -1,10 +1,29 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import StoryPicture from '../ui/StoryPicture.astro';
+import { Picture } from 'astro:assets';
+import GridMark from '../ui/GridMark.astro';
 import StoryBlock from './StoryBlock.astro';
 
 type Props = CollectionEntry<'stories'>['data']['transformation'];
 const { eyebrow, heading, before, after } = Astro.props;
+const sides = [
+  {
+    ...before,
+    labelClass: 'text-graphite/90 font-normal',
+    listClass: 'text-graphite/75',
+  },
+  {
+    ...after,
+    labelClass: 'text-ocean font-semibold',
+    listClass: 'text-ocean font-medium',
+  },
+];
+const picture = {
+  formats: ['avif', 'webp'] as ('avif' | 'webp')[],
+  sizes: '(min-width: 64rem) 58rem, 100vw',
+  quality: 78,
+  pictureAttributes: { class: 'absolute inset-0 block' },
+};
 ---
 
 <StoryBlock id="transformation" tint>
@@ -17,36 +36,92 @@ const { eyebrow, heading, before, after } = Astro.props;
       {heading}
     </h2>
   </hgroup>
-  <div class="mt-8 grid gap-x-8 gap-y-14 lg:grid-cols-2">
-    {[before, after].map(({ label, items, ...picture }, index) => (
-      <div>
-        <StoryPicture
-          picture={picture}
-          sizes="(min-width: 64rem) 50vw, 100vw"
-          class:list={[
-            'aspect-video rounded-lg object-cover object-top',
-            !index && 'border-line border',
-          ]}
+  <div class="relative mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-12">
+    <div
+      aria-hidden="true"
+      class="bg-line bleed-x absolute top-1/2 hidden h-px lg:block"
+    ></div>
+    <GridMark class="absolute top-1/2 left-0 hidden lg:block" />
+    <div class="grid gap-12 lg:col-span-4 lg:grid-rows-2 lg:items-center">
+      {sides.map(({ label, items, labelClass, listClass }) => (
+        <div>
+          <h3 class:list={['text-3xl', labelClass]}>{label}</h3>
+          <ul class:list={['mt-4 list-disc space-y-1 pl-6', listClass]}>
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div
+      data-compare
+      class="group/compare relative isolate aspect-video overflow-clip rounded-lg lg:col-span-8"
+      style="--pos: 30%"
+    >
+      <Picture
+        src={after.image}
+        alt={after.alt}
+        widths={[960, 1440, after.image.width]}
+        class="size-full object-cover"
+        {...picture}
+      />
+      <div class="compare-before absolute inset-0 bg-white">
+        <Picture
+          src={before.image}
+          alt={before.alt}
+          widths={[960, 1440, before.image.width]}
+          class="size-full object-cover object-top-left"
+          {...picture}
         />
-        <h3
-          class:list={[
-            'mt-8 text-2xl',
-            index ? 'text-ocean font-semibold' : 'text-graphite/80',
-          ]}
-        >
-          {label}
-        </h3>
-        <ul
-          class:list={[
-            'mt-4 list-disc space-y-1 pl-5',
-            index ? 'text-ocean font-medium' : 'text-graphite/70',
-          ]}
-        >
-          {items.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
       </div>
-    ))}
+      <span
+        aria-hidden="true"
+        class="compare-handle pointer-events-none absolute inset-y-0 z-10 flex w-0.5 -translate-x-1/2 items-center justify-center bg-white"
+      >
+        <span class="text-ocean group-has-focus-visible/compare:outline-ocean flex size-10 shrink-0 items-center justify-center rounded-full bg-white shadow-md group-has-focus-visible/compare:outline-2 group-has-focus-visible/compare:outline-offset-2">
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5"
+          >
+            <path d="M7 6 3 10l4 4M13 6l4 4-4 4" />
+          </svg>
+        </span>
+      </span>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="30"
+        step="0.1"
+        aria-label="Compare the old and new Tobiko websites"
+        class="absolute inset-0 z-20 size-full cursor-ew-resize appearance-none opacity-0"
+      />
+    </div>
   </div>
 </StoryBlock>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>('[data-compare]')
+    .forEach((compare) => {
+      const input = compare.querySelector('input');
+      if (!input) return;
+      const set = (value: number) => {
+        const pos = Math.min(Math.max(value, 0), 100);
+        input.value = String(pos);
+        compare.style.setProperty('--pos', `${pos}%`);
+      };
+      input.addEventListener('input', () => set(Number(input.value)));
+      compare.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const box = compare.getBoundingClientRect();
+        set(((event.clientX - box.left) / box.width) * 100);
+      });
+    });
+</script>

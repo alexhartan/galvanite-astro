@@ -72,13 +72,13 @@ transformation:
     image: ../../assets/case-studies/tobiko/old-tobiko.jpg
     alt: 'The old Tobiko Cloud homepage'
     items:
-      - Tobiko, disconnected from what the community knew
-      - Too technical for enterprise buyers
-      - Made the product look too early-stage
+      - The product value, buried under tech specs
+      - Disconnected brands between products
+      - Made Tobiko Data look too early-stage
       - A nightmare to maintain and update
   after:
     label: 'After:'
-    image: ../../assets/case-studies/tobiko/after.jpg
+    image: ../../assets/case-studies/tobiko/solution-laptop.jpg
     alt: 'The new Tobiko homepage on a laptop'
     items:
       - A clear lineage between the three products

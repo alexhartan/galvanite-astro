@@ -8,8 +8,8 @@ export function initPin(track: HTMLElement) {
   const update = () => {
     if (!track.hasAttribute('data-pin')) return;
     const { top, bottom, height } = track.getBoundingClientRect();
-    const lead = innerHeight / 2;
-    const fade = clamp(-top / lead) ** 2;
+    const lead = innerHeight * 0.15;
+    const fade = clamp((innerHeight * 0.25 - top) / (innerHeight * 0.4)) ** 2;
     const progress = clamp((-top - lead) / (height - innerHeight - lead));
     const current = Math.min(Math.floor(progress * count), count - 1);
     track.style.setProperty('--fade', fade.toFixed(3));
