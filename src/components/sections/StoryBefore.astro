@@ -20,38 +20,47 @@ const { eyebrow, heading, body, shots } = Astro.props;
         ))}
       </div>
     </div>
-    <ul
-      data-stack
-      role="list"
-      class="shot-stack relative lg:col-span-6 lg:col-start-7"
-      style={`--count: ${shots.length}`}
-    >
-      {shots.map((shot, index) => (
-        <li
-          data-shot
-          data-front={index === 0 || undefined}
-          class="shot-card absolute bottom-0 left-0"
-          style={`--slot: ${index}`}
-        >
-          <figure>
-            <div class="border-ink/10 relative overflow-clip rounded-lg border bg-white">
-              <StoryPicture
-                picture={shot}
-                sizes="(min-width: 64rem) 33rem, 75vw"
-                class="aspect-30/17 object-cover object-top"
-              />
-              <div
-                aria-hidden="true"
-                class="shot-veil absolute inset-0 bg-white"
-              />
-            </div>
-            <figcaption class="shot-caption text-graphite/80 absolute inset-x-0 top-full mt-3 text-center text-sm">
-              {shot.caption}
-            </figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
+    <div data-stack class="shot-stack relative lg:col-span-6 lg:col-start-7">
+      <ul role="list" class="absolute inset-0">
+        {shots.map((shot, index) => (
+          <li
+            data-shot
+            data-front={index === 0 || undefined}
+            class="shot-card absolute bottom-0 left-0"
+            style={`--slot: ${index}`}
+          >
+            <figure>
+              <div class="border-ink/10 relative overflow-clip rounded-lg border bg-white">
+                <StoryPicture
+                  picture={shot}
+                  sizes="(min-width: 64rem) 33rem, 75vw"
+                  class="aspect-30/17 object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  class="shot-veil absolute inset-0 bg-white"
+                />
+              </div>
+              <figcaption class="sr-only">{shot.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div
+        aria-hidden="true"
+        class="text-graphite/80 absolute top-full left-0 mt-3 grid w-(--shot-width) text-center text-sm"
+      >
+        {shots.map((shot, index) => (
+          <p
+            data-caption
+            data-front={index === 0 || undefined}
+            class="ease-in-out-soft col-start-1 row-start-1 opacity-0 transition-opacity duration-200 data-front:opacity-100 data-front:delay-200 data-front:duration-500 motion-reduce:transition-none"
+          >
+            {shot.caption}
+          </p>
+        ))}
+      </div>
+    </div>
   </div>
 </StoryBlock>
 
@@ -60,6 +69,7 @@ const { eyebrow, heading, body, shots } = Astro.props;
 
   document.querySelectorAll<HTMLElement>('[data-stack]').forEach((stack) => {
     const cards = [...stack.querySelectorAll<HTMLElement>('[data-shot]')];
+    const captions = [...stack.querySelectorAll<HTMLElement>('[data-caption]')];
     const count = cards.length;
     let slots = cards.map((_, index) => index);
     let timer = 0;
@@ -68,6 +78,7 @@ const { eyebrow, heading, body, shots } = Astro.props;
       cards.forEach((card, index) => {
         card.style.setProperty('--slot', String(slots[index]));
         card.toggleAttribute('data-front', slots[index] === 0);
+        captions[index].toggleAttribute('data-front', slots[index] === 0);
       });
     const step = () => {
       slots = slots.map((slot) => (slot + count - 1) % count);

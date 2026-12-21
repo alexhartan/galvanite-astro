@@ -201,6 +201,7 @@
   --animate-marquee: marquee 120s linear infinite;
   --animate-marquee-slow: marquee 168s linear infinite;
   --animate-marquee-quotes: marquee 90s linear infinite;
+  --animate-marquee-gallery: marquee 80s linear infinite;
   --animate-marquee-up: marquee-y 90s linear infinite;
   --animate-marquee-down: marquee-y 90s linear infinite reverse;
   --animate-art-orbit: art-orbit 24s linear infinite;
@@ -710,24 +711,18 @@
 }
 
 @utility shot-stack {
+  --shot-width: calc(100% * 600 / 812);
   aspect-ratio: 203 / 110;
 }
 
 @utility shot-card {
-  width: calc(100% * 600 / 812);
+  width: var(--shot-width);
   z-index: calc(10 - var(--slot));
   translate: calc(var(--slot) * 17.667%) calc(var(--slot) * -14.706%);
-  transition: translate 650ms var(--ease-out-expo);
+  transition: translate 812.5ms var(--ease-in-out-soft);
   & .shot-veil {
     opacity: calc(var(--slot) * 0.2);
-    transition: opacity 650ms var(--ease-out-soft);
-  }
-  & .shot-caption {
-    opacity: clamp(0, 1 - var(--slot), 1);
-    transition: opacity 150ms var(--ease-out-soft);
-  }
-  &[data-front] .shot-caption {
-    transition: opacity 400ms var(--ease-out-soft) 300ms;
+    transition: opacity 812.5ms var(--ease-in-out-soft);
   }
   @media (prefers-reduced-motion: reduce) {
     &,

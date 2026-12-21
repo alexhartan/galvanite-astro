@@ -1,27 +1,53 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Container from '../ui/Container.astro';
+import GridMark from '../ui/GridMark.astro';
+import Section from '../ui/Section.astro';
+import SectionFrame from '../ui/SectionFrame.astro';
 import StoryHeading from '../ui/StoryHeading.astro';
 import StoryPicture from '../ui/StoryPicture.astro';
-import StoryBlock from './StoryBlock.astro';
 
 type Props = CollectionEntry<'stories'>['data']['brand'];
 const { eyebrow, heading, body, pictures } = Astro.props;
 ---
 
-<StoryBlock id="brand">
-  <div class="grid gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-end">
-    <StoryHeading id="brand-heading" eyebrow={eyebrow} parts={heading} />
-    <p class="text-graphite/80 text-pretty">{body}</p>
+<Section id="brand" labelledby="brand-heading">
+  <div class="relative">
+    <SectionFrame edge={false} />
+    <div data-guide class="border-line relative border-t">
+      <Container class="pt-24 pb-4 lg:pt-28">
+        <div class="grid gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-end">
+          <StoryHeading id="brand-heading" eyebrow={eyebrow} parts={heading} />
+          <p class="text-graphite/80 text-pretty">{body}</p>
+        </div>
+      </Container>
+    </div>
   </div>
-  <ul role="list" class="mt-10 grid gap-5 sm:grid-cols-3">
-    {pictures.map((picture) => (
-      <li>
-        <StoryPicture
-          picture={picture}
-          sizes="(min-width: 40rem) 33vw, 100vw"
-          class="aspect-6/5 rounded-lg object-cover"
-        />
-      </li>
-    ))}
-  </ul>
-</StoryBlock>
+  <div class="border-line relative border-t pt-12 pb-28 lg:pb-36">
+    <Container class="pointer-events-none absolute inset-x-0 top-0">
+      <GridMark class="left-gutter absolute top-0" />
+    </Container>
+    <div class="overflow-clip motion-reduce:overflow-x-auto">
+      <div class="motion-safe:animate-marquee-gallery flex w-max">
+        {[0, 1].map((copy) => (
+          <ul
+            role="list"
+            class="flex shrink-0 gap-7.5 pr-7.5"
+            aria-hidden={copy === 1 ? 'true' : undefined}
+            inert={copy === 1}
+          >
+            {pictures.map((picture) => (
+              <li class="w-72 shrink-0 sm:w-96 lg:w-112">
+                <StoryPicture
+                  picture={picture}
+                  sizes="(min-width: 64rem) 28rem, (min-width: 40rem) 24rem, 18rem"
+                  class="aspect-6/5 rounded-lg object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
