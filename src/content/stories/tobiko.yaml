@@ -91,14 +91,18 @@ brand:
   heading:
     - { text: "A cohesive brand\n" }
     - { text: 'beyond the website', strong: true }
-  body: 'We unified Tobiko’s identity into an accessible Brand Styleguide, covering the core brand alongside SQLMesh and SQLGlot. This made the connection between the products obvious, giving marketing a shared foundation to start marketing at scale.'
+  body: 'We unified Tobiko’s identity into an accessible Brand Styleguide, covering the core brand alongside Tobiko Cloud, SQLMesh and SQLGlot. This made the relationship between the products clear, giving Tobiko a shared foundation to start marketing at scale.'
   pictures:
-    - image: ../../assets/case-studies/tobiko/brand-website.jpg
-      alt: 'Tobiko homepage on a laptop'
-    - image: ../../assets/case-studies/tobiko/brand-sqlmesh.jpg
-      alt: 'SQLMesh homepage in the new Tobiko style'
-    - image: ../../assets/case-studies/tobiko/brand-booth.jpg
-      alt: 'Tobiko conference booth'
+    - image: ../../assets/case-studies/tobiko/brand-tablet.jpg
+      alt: 'Tobiko website on a tablet'
+    - image: ../../assets/case-studies/tobiko/brand-sqlmesh-mobile.jpg
+      alt: 'SQLMesh homepage on a phone'
+    - image: ../../assets/case-studies/tobiko/brand-migration-ad.jpg
+      alt: 'Tobiko Cloud post about stored procedure migration on a phone'
+    - image: ../../assets/case-studies/tobiko/brand-sqlglot.jpg
+      alt: 'SQLGlot homepage on a tablet'
+    - image: ../../assets/case-studies/tobiko/brand-cap.jpg
+      alt: 'Person wearing a Tobiko cap'
 quote:
   parts:
     - {

@@ -11,25 +11,22 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
 
 <Section id="story" labelledby="story-heading">
   <div class="pt-nav relative">
-    <SectionFrame top={false} />
-    <Container class="pt-16 pb-8 lg:pt-20 lg:pb-9">
+    <SectionFrame top={false} edge={false} />
+    <Container class="pt-16 pb-9.5 lg:pt-20">
       <p class="text-azure-deep caps text-xs">{eyebrow}</p>
       <h1
         id="story-heading"
-        class="text-headline text-ocean mt-3 font-medium text-balance"
+        class="text-headline text-ocean mt-2.5 font-medium text-balance"
       >
         {heading}
       </h1>
+      <p class="text-graphite/80 mt-4 text-lg text-pretty lg:w-1/2">{lead}</p>
     </Container>
   </div>
   <div class="border-line relative border-t">
-    <SectionFrame />
-    <Container class="pt-6 pb-24 lg:pb-32">
-      <p class="text-graphite/80 text-lg text-pretty lg:w-1/2">{lead}</p>
-      <div
-        data-cover
-        class="relative mt-8 aspect-16/7 overflow-clip rounded-2xl"
-      >
+    <SectionFrame edge={false} />
+    <Container class="pb-24 lg:pb-32">
+      <div data-cover class="relative aspect-16/7 overflow-clip rounded-2xl">
         <Picture
           src={cover.image}
           alt={cover.alt}
