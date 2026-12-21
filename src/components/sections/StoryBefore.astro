@@ -80,8 +80,16 @@ const { eyebrow, heading, body, shots } = Astro.props;
         card.toggleAttribute('data-front', slots[index] === 0);
         captions[index].toggleAttribute('data-front', slots[index] === 0);
       });
+    cards.forEach((card) =>
+      card.addEventListener('animationend', () =>
+        card.removeAttribute('data-leave'),
+      ),
+    );
     const step = () => {
       slots = slots.map((slot) => (slot + count - 1) % count);
+      cards.forEach((card, index) =>
+        card.toggleAttribute('data-leave', slots[index] === count - 1),
+      );
       render();
     };
     const run = () => {
