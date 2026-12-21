@@ -1,0 +1,57 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const sources = import.meta.glob<string>('../../assets/**/*.{webm,mp4}', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const find = (ext: string) =>
+  Object.entries(sources).find(([path]) =>
+    path.endsWith(`/${name}.${ext}`),
+  )?.[1];
+const webm = find('webm');
+const mp4 = find('mp4');
+---
+
+<video
+  data-loop
+  muted
+  loop
+  playsinline
+  preload="none"
+  aria-hidden="true"
+  class={className}
+>
+  {webm && <source src={webm} type='video/webm; codecs="av01.0.05M.08"' />}
+  {mp4 && <source src={mp4} type="video/mp4" />}
+</video>
+
+<script>
+  import { reducedMotion } from '../../scripts/env';
+
+  const videos = [
+    ...document.querySelectorAll<HTMLVideoElement>('video[data-loop]'),
+  ];
+  const visible = new Set<Element>();
+  const sync = () =>
+    videos.forEach((video) => {
+      const root = video.closest('[data-pin-track]') ?? video;
+      const play = visible.has(root) && !reducedMotion.matches;
+      if (play) video.play().catch(() => {});
+      else video.pause();
+    });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) =>
+      isIntersecting ? visible.add(target) : visible.delete(target),
+    );
+    sync();
+  });
+  new Set(
+    videos.map((video) => video.closest('[data-pin-track]') ?? video),
+  ).forEach((root) => observer.observe(root));
+  reducedMotion.addEventListener('change', sync);
+</script>

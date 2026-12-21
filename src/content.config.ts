@@ -25,7 +25,11 @@ const stories = defineCollection({
     const parts = z.array(
       z.object({ text: z.string(), strong: z.boolean().default(false) }),
     );
-    const picture = z.object({ image: image(), alt: z.string() });
+    const picture = z.object({
+      image: image(),
+      alt: z.string(),
+      video: z.string().optional(),
+    });
     const side = picture.extend({
       label: z.string(),
       items: z.array(z.string()),

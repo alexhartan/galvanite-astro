@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Container from '../ui/Container.astro';
 import GridMark from '../ui/GridMark.astro';
+import LoopVideo from '../ui/LoopVideo.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
@@ -52,10 +53,19 @@ const box =
           <Picture
             src={after.image}
             alt={after.alt}
-            widths={[960, 1440, after.image.width]}
+            widths={[
+              ...[960, 1440].filter((w) => w < after.image.width),
+              after.image.width,
+            ]}
             class="size-full object-cover object-top"
             {...picture}
           />
+          {after.video && (
+            <LoopVideo
+              name={after.video}
+              class="absolute inset-0 size-full object-cover object-top"
+            />
+          )}
           <div
             aria-hidden="true"
             class="ease-in-out-soft absolute inset-0 bg-white opacity-0 transition-opacity duration-500 group-data-before/compare:opacity-50 motion-reduce:transition-none"

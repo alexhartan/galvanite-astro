@@ -715,7 +715,7 @@
   width: var(--shot-width);
   z-index: calc(10 - var(--slot));
   translate: calc(var(--slot) * 17.667%) calc(var(--slot) * -14.706%);
-  transition: translate 812.5ms var(--ease-in-out-soft);
+  transition: translate 812.5ms ease;
   & .shot-veil {
     opacity: calc(var(--slot) * 0.2);
     transition: opacity 812.5ms var(--ease-in-out-soft);
