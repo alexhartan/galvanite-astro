@@ -26,9 +26,7 @@ const { heading, body, picture } = Astro.props;
         >
           <RichText parts={heading} strongClass="font-bold" />
         </h2>
-        <p class="text-frost/90 text-answer mt-6 max-w-lg text-balance">
-          {body}
-        </p>
+        <p class="text-frost/90 mt-6 text-sm max-w-lg text-balance">{body}</p>
       </div>
       <Picture
         src={picture.image}

@@ -14,7 +14,7 @@ const { eyebrow, heading, body, shots } = Astro.props;
       <div class="lg:-mr-32">
         <StoryHeading id="before-heading" eyebrow={eyebrow} parts={heading} />
       </div>
-      <div class="text-graphite/80 mt-6 space-y-3 text-pretty">
+      <div class="text-graphite/80 text-answer mt-6 space-y-3 text-pretty">
         {body.map((text) => (
           <p>{text}</p>
         ))}

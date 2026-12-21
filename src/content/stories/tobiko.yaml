@@ -59,7 +59,7 @@ solutions:
       alt: 'Tobiko site on a tablet: “It’s everything dbt™ wishes it was”'
   - eyebrow: The solution
     heading:
-      - { text: "The value became\n" }
+      - { text: "Making the value\n" }
       - { text: 'unmistakable', strong: true }
     body: 'Interactive visuals throughout the website reinforced the brand story and demonstrated how the products fit together. This made the value easy to grasp even for non-technical buyers, ultimately improving conversions and shortening sales cycles.'
     picture:
