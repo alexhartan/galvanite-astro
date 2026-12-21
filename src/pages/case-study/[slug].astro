@@ -12,7 +12,6 @@ import StoryOutcome from '../../components/sections/StoryOutcome.astro';
 import StoryQuote from '../../components/sections/StoryQuote.astro';
 import StorySolutions from '../../components/sections/StorySolutions.astro';
 import StoryTransformation from '../../components/sections/StoryTransformation.astro';
-import StarBackdrop from '../../components/ui/StarBackdrop.astro';
 import { footer } from '../../data/home';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -36,7 +35,6 @@ const { data } = Astro.props.entry;
   image={data.hero.cover.image.src}
 >
   <SiteHeader slot="header" clear />
-  <StarBackdrop />
   <StoryHero {...data.hero} />
   <StoryBefore {...data.before} />
   <StoryChallenge {...data.challenge} />

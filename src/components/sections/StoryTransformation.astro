@@ -24,7 +24,7 @@ const box =
   />
   <SectionFrame edge={false} />
   <div class="border-line relative border-t">
-    <Container class="pt-24 pb-4 lg:pt-28">
+    <Container class="pt-32 pb-4 lg:pt-37">
       <h2
         id="transformation-heading"
         class="text-assess text-ocean font-semibold"
@@ -102,7 +102,7 @@ const box =
           aria-label={before.label}
           class:list={[
             box,
-            'text-graphite/80 list-disc space-y-1 pl-10 lg:left-0 lg:group-data-before/compare:opacity-100',
+            'text-graphite/80 text-answer list-disc space-y-1 pl-10 lg:left-0 lg:group-data-before/compare:opacity-100',
           ]}
         >
           {before.items.map((item) => (
@@ -113,7 +113,7 @@ const box =
           aria-label={after.label}
           class:list={[
             box,
-            'text-ocean list-disc space-y-1 pl-10 font-medium lg:right-0 lg:max-w-sm lg:group-data-after/compare:opacity-100',
+            'text-ocean text-answer list-disc space-y-1 pl-10 font-medium lg:right-0 lg:max-w-sm lg:group-data-after/compare:opacity-100',
           ]}
         >
           {after.items.map((item) => (

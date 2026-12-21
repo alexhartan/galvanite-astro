@@ -650,16 +650,12 @@
 @utility solution-pin {
   &[data-pin] {
     position: relative;
-    height: calc(var(--count) * 100svh);
+    height: calc(100svh + (var(--count) - 1) * 75svh);
   }
   &[data-pin] [data-stage] {
-    position: fixed;
-    inset: 0;
-    opacity: var(--fade, 0);
-    visibility: hidden;
-  }
-  &[data-pin][data-shown] [data-stage] {
-    visibility: visible;
+    position: sticky;
+    top: 0;
+    height: 100svh;
   }
   &[data-pin] article {
     display: contents;
