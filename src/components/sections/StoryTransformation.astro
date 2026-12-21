@@ -1,120 +1,154 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
-import StoryBlock from './StoryBlock.astro';
+import Container from '../ui/Container.astro';
+import Section from '../ui/Section.astro';
+import SectionFrame from '../ui/SectionFrame.astro';
 
 type Props = CollectionEntry<'stories'>['data']['transformation'];
-const { eyebrow, heading, before, after } = Astro.props;
-const sides = [
-  {
-    ...before,
-    labelClass: 'text-graphite/90 font-normal',
-    listClass: 'text-graphite/75',
-  },
-  {
-    ...after,
-    labelClass: 'text-ocean font-semibold',
-    listClass: 'text-ocean font-medium',
-  },
-];
+const { eyebrow, heading, caption, before, after } = Astro.props;
 const picture = {
   formats: ['avif', 'webp'] as ('avif' | 'webp')[],
   sizes: '(min-width: 64rem) 58rem, 100vw',
   quality: 78,
   pictureAttributes: { class: 'absolute inset-0 block' },
 };
+const box =
+  'rounded-2xl border border-t-2 border-line-solid bg-white py-6.5 pr-6.5 pl-4 drop-shadow-card transition-opacity duration-500 ease-in-out-soft motion-reduce:transition-none order-last lg:order-none lg:pointer-events-none lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:opacity-0';
 ---
 
-<StoryBlock id="transformation" tint>
-  <hgroup>
-    <p class="text-azure-deep caps text-xs">{eyebrow}</p>
-    <h2
-      id="transformation-heading"
-      class="text-assess text-ocean mt-2 font-semibold"
-    >
-      {heading}
-    </h2>
-  </hgroup>
-  <div class="mt-12 grid gap-x-8 gap-y-12 lg:grid-cols-12">
-    <div class="grid gap-12 lg:col-span-4 lg:grid-rows-2 lg:items-center">
-      {sides.map(({ label, items, labelClass, listClass }) => (
-        <div>
-          <h3 class:list={['text-3xl', labelClass]}>{label}</h3>
-          <ul class:list={['mt-4 list-disc space-y-1 pl-6', listClass]}>
-            {items.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-    <div
-      data-compare
-      class="group/compare relative isolate aspect-video overflow-clip rounded-lg lg:col-span-8"
-      style="--pos: 30%"
-    >
-      <Picture
-        src={after.image}
-        alt={after.alt}
-        widths={[960, 1440, after.image.width]}
-        class="size-full object-cover"
-        {...picture}
-      />
-      <div class="compare-before absolute inset-0 bg-white">
-        <Picture
-          src={before.image}
-          alt={before.alt}
-          widths={[960, 1440, before.image.width]}
-          class="size-full object-cover object-top-left"
-          {...picture}
-        />
-      </div>
-      <span
-        aria-hidden="true"
-        class="compare-handle pointer-events-none absolute inset-y-0 z-10 flex w-0.5 -translate-x-1/2 items-center justify-center bg-white"
-      >
-        <span class="text-ocean group-has-focus-visible/compare:outline-ocean flex size-10 shrink-0 items-center justify-center rounded-full bg-white shadow-md group-has-focus-visible/compare:outline-2 group-has-focus-visible/compare:outline-offset-2">
-          <svg
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="size-5"
-          >
-            <path d="M7 6 3 10l4 4M13 6l4 4-4 4" />
-          </svg>
-        </span>
-      </span>
-      <input
-        type="range"
-        min="0"
-        max="100"
-        value="30"
-        step="0.1"
-        aria-label="Compare the old and new Tobiko websites"
-        class="absolute inset-0 z-20 size-full cursor-ew-resize appearance-none opacity-0"
-      />
-    </div>
+<Section id="transformation" labelledby="transformation-heading">
+  <div
+    aria-hidden="true"
+    class="from-tint pointer-events-none absolute inset-0 bg-linear-to-b to-transparent"
+  />
+  <SectionFrame />
+  <div class="border-line relative border-t">
+    <Container class="pt-24 pb-12 lg:pt-28">
+      <hgroup>
+        <p class="text-azure-deep caps text-xs">{eyebrow}</p>
+        <h2
+          id="transformation-heading"
+          class="text-assess text-ocean mt-2 font-semibold"
+        >
+          {heading}
+        </h2>
+      </hgroup>
+    </Container>
   </div>
-</StoryBlock>
+  <div class="border-line relative border-t">
+    <SectionFrame />
+    <Container class="pt-12 pb-28 lg:pb-36">
+      <figure
+        data-compare
+        data-after
+        class="group/compare relative grid gap-x-8 gap-y-6 lg:grid-cols-12"
+      >
+        <div
+          data-slider
+          class="border-ink/10 relative isolate aspect-video overflow-clip rounded-lg border lg:col-span-8 lg:col-start-3"
+          style="--pos: 19.5%"
+        >
+          <Picture
+            src={after.image}
+            alt={after.alt}
+            widths={[960, 1440, after.image.width]}
+            class="size-full object-cover object-top"
+            {...picture}
+          />
+          <div
+            aria-hidden="true"
+            class="ease-in-out-soft absolute inset-0 bg-white opacity-0 transition-opacity duration-500 group-data-before/compare:opacity-50 motion-reduce:transition-none"
+          />
+          <div class="compare-before absolute inset-0 bg-white">
+            <Picture
+              src={before.image}
+              alt={before.alt}
+              widths={[960, 1440, before.image.width]}
+              class="size-full object-cover object-top-left"
+              {...picture}
+            />
+            <div
+              aria-hidden="true"
+              class="ease-in-out-soft absolute inset-0 bg-white opacity-0 transition-opacity duration-500 group-data-after/compare:opacity-50 motion-reduce:transition-none"
+            />
+          </div>
+          <span
+            aria-hidden="true"
+            class="compare-handle pointer-events-none absolute inset-y-0 z-10 flex w-0.5 -translate-x-1/2 items-center justify-center bg-white"
+          >
+            <span class="text-ocean group-has-focus-visible/compare:outline-ocean flex size-10 shrink-0 items-center justify-center rounded-full bg-white shadow-md group-has-focus-visible/compare:outline-2 group-has-focus-visible/compare:outline-offset-2">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-5"
+              >
+                <path d="M7 6 3 10l4 4M13 6l4 4-4 4" />
+              </svg>
+            </span>
+          </span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="19.5"
+            step="0.1"
+            aria-label="Compare the old and new Tobiko homepage hero"
+            class="absolute inset-0 z-20 size-full cursor-ew-resize appearance-none opacity-0"
+          />
+        </div>
+        <ul
+          aria-label={before.label}
+          class:list={[
+            box,
+            'text-graphite/90 list-disc space-y-1 pl-10 lg:left-0 lg:group-data-before/compare:opacity-100',
+          ]}
+        >
+          {before.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <ul
+          aria-label={after.label}
+          class:list={[
+            box,
+            'text-ocean list-disc space-y-1 pl-10 font-medium lg:right-0 lg:max-w-sm lg:group-data-after/compare:opacity-100',
+          ]}
+        >
+          {after.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <figcaption class="text-graphite/80 text-center text-sm lg:col-span-12 lg:-mt-3.5">
+          {caption}
+        </figcaption>
+      </figure>
+    </Container>
+  </div>
+</Section>
 
 <script>
   document
     .querySelectorAll<HTMLElement>('[data-compare]')
     .forEach((compare) => {
-      const input = compare.querySelector('input');
-      if (!input) return;
+      const slider = compare.querySelector<HTMLElement>('[data-slider]');
+      const input = slider?.querySelector('input');
+      if (!slider || !input) return;
       const set = (value: number) => {
         const pos = Math.min(Math.max(value, 0), 100);
         input.value = String(pos);
-        compare.style.setProperty('--pos', `${pos}%`);
+        slider.style.setProperty('--pos', `${pos}%`);
+        compare.toggleAttribute('data-after', pos <= 20);
+        compare.toggleAttribute('data-before', pos >= 80);
       };
       input.addEventListener('input', () => set(Number(input.value)));
-      compare.addEventListener('pointermove', (event) => {
+      slider.addEventListener('pointermove', (event) => {
         if (event.pointerType !== 'mouse') return;
-        const box = compare.getBoundingClientRect();
+        const box = slider.getBoundingClientRect();
         set(((event.clientX - box.left) / box.width) * 100);
       });
     });
