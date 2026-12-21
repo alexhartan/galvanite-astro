@@ -720,11 +720,41 @@
     opacity: calc(var(--slot) * 0.2);
     transition: opacity 812.5ms var(--ease-in-out-soft);
   }
+  &[data-leave] {
+    transition: none;
+    animation: shot-cycle 812.5ms linear;
+  }
   @media (prefers-reduced-motion: reduce) {
     &,
     & * {
       transition: none;
+      animation: none;
     }
+  }
+}
+
+@keyframes shot-cycle {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+    z-index: 20;
+    animation-timing-function: var(--ease-in-soft);
+  }
+  45% {
+    translate: calc(-0.5 * 17.667%) calc(-0.5 * -14.706%);
+    opacity: 0;
+    z-index: 20;
+  }
+  55% {
+    translate: calc((var(--slot) + 0.5) * 17.667%)
+      calc((var(--slot) + 0.5) * -14.706%);
+    opacity: 0;
+    z-index: 0;
+    animation-timing-function: var(--ease-out-soft);
+  }
+  100% {
+    opacity: 1;
+    z-index: 0;
   }
 }
 
