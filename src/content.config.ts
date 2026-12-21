@@ -74,7 +74,6 @@ const stories = defineCollection({
         }),
       ),
       transformation: z.object({
-        eyebrow: z.string(),
         heading: z.string(),
         caption: z.string(),
         before: side,

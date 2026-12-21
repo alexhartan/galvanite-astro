@@ -6,7 +6,7 @@ import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
 type Props = CollectionEntry<'stories'>['data']['transformation'];
-const { eyebrow, heading, caption, before, after } = Astro.props;
+const { heading, caption, before, after } = Astro.props;
 const picture = {
   formats: ['avif', 'webp'] as ('avif' | 'webp')[],
   sizes: '(min-width: 64rem) 58rem, 100vw',
@@ -24,16 +24,13 @@ const box =
   />
   <SectionFrame />
   <div class="border-line relative border-t">
-    <Container class="pt-24 pb-12 lg:pt-28">
-      <hgroup>
-        <p class="text-azure-deep caps text-xs">{eyebrow}</p>
-        <h2
-          id="transformation-heading"
-          class="text-assess text-ocean mt-2 font-semibold"
-        >
-          {heading}
-        </h2>
-      </hgroup>
+    <Container class="pt-24 pb-4 lg:pt-28">
+      <h2
+        id="transformation-heading"
+        class="text-assess text-ocean font-semibold"
+      >
+        {heading}
+      </h2>
     </Container>
   </div>
   <div class="border-line relative border-t">
@@ -75,7 +72,7 @@ const box =
           </div>
           <span
             aria-hidden="true"
-            class="compare-handle pointer-events-none absolute inset-y-0 z-10 flex w-0.5 -translate-x-1/2 items-center justify-center bg-white"
+            class="compare-handle pointer-events-none absolute inset-y-0 z-10 flex w-0.5 -translate-x-1/2 items-center justify-center bg-ink/10"
           >
             <span class="text-ocean group-has-focus-visible/compare:outline-ocean flex size-10 shrink-0 items-center justify-center rounded-full bg-white shadow-md group-has-focus-visible/compare:outline-2 group-has-focus-visible/compare:outline-offset-2">
               <svg
@@ -105,7 +102,7 @@ const box =
           aria-label={before.label}
           class:list={[
             box,
-            'text-graphite/90 list-disc space-y-1 pl-10 lg:left-0 lg:group-data-before/compare:opacity-100',
+            'text-graphite/80 list-disc space-y-1 pl-10 lg:left-0 lg:group-data-before/compare:opacity-100',
           ]}
         >
           {before.items.map((item) => (

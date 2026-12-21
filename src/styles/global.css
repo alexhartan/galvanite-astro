@@ -673,25 +673,37 @@
     scale: 1.04;
   }
   &[data-pin] [data-copy] {
-    transition:
-      opacity 0.35s var(--ease-in-out-soft),
-      translate 0.5s var(--ease-in-out-soft);
+    clip-path: inset(calc(var(--spacing-copy) - 0.5rem + 1px) 0 0 0);
+    transition: opacity 0.35s var(--ease-in-out-soft);
+  }
+  &[data-pin] [data-copy] > * {
+    transition: translate 0.5s var(--ease-in-out-soft);
   }
   &[data-pin][data-live] [data-current] [data-copy] {
-    transition:
-      opacity 0.6s var(--ease-in-out-soft) 0.45s,
-      translate 0.9s var(--ease-premium) 0.45s;
+    transition: opacity 0.6s var(--ease-in-out-soft) 0.45s;
+  }
+  &[data-pin][data-live] [data-current] [data-copy] > * {
+    transition: translate 0.9s var(--ease-premium) 0.45s;
   }
   &[data-pin]:not([data-live]) [data-copy],
   &[data-pin] article:not([data-current]) [data-copy] {
     opacity: 0;
+  }
+  &[data-pin]:not([data-live]) [data-copy] > *,
+  &[data-pin] article:not([data-current]) [data-copy] > * {
     translate: 0 3rem;
   }
-  &[data-pin] article[data-past] [data-copy] {
+  &[data-pin] article[data-past] [data-copy] > * {
     translate: 0 -3rem;
   }
   &[data-pin]:not([data-live]) article:first-child[data-current] [data-copy] {
     opacity: 1;
+    transition: none;
+  }
+  &[data-pin]:not([data-live])
+    article:first-child[data-current]
+    [data-copy]
+    > * {
     translate: 0;
     transition: none;
   }
@@ -705,23 +717,17 @@
   width: calc(100% * 600 / 812);
   z-index: calc(10 - var(--slot));
   translate: calc(var(--slot) * 17.667%) calc(var(--slot) * -14.706%);
-  transition:
-    translate 900ms var(--ease-premium),
-    opacity 900ms var(--ease-in-out-soft);
-  &[data-leaving] {
-    opacity: 0;
-    translate: 0 6%;
-    transition:
-      translate 600ms var(--ease-in-soft),
-      opacity 500ms var(--ease-in-soft);
-  }
+  transition: translate 650ms var(--ease-out-expo);
   & .shot-veil {
     opacity: calc(var(--slot) * 0.2);
-    transition: opacity 900ms var(--ease-in-out-soft);
+    transition: opacity 650ms var(--ease-out-soft);
   }
   & .shot-caption {
     opacity: clamp(0, 1 - var(--slot), 1);
-    transition: opacity 500ms var(--ease-in-out-soft) 400ms;
+    transition: opacity 150ms var(--ease-out-soft);
+  }
+  &[data-front] .shot-caption {
+    transition: opacity 400ms var(--ease-out-soft) 300ms;
   }
   @media (prefers-reduced-motion: reduce) {
     &,
