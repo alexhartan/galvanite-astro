@@ -555,10 +555,17 @@ export function initHeroScene(
     update();
   });
 
+  let skyTimer = 0;
   document.addEventListener('scene-sky', (event) => {
-    skyOnly = (event as CustomEvent<boolean>).detail;
-    if (skyOnly) hero?.toggleAttribute('data-sky', true);
-    update();
+    const next = (event as CustomEvent<boolean>).detail;
+    clearTimeout(skyTimer);
+    const apply = () => {
+      skyOnly = next;
+      if (skyOnly) hero?.toggleAttribute('data-sky', true);
+      update();
+    };
+    if (next) apply();
+    else skyTimer = window.setTimeout(apply, 350);
   });
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update, { passive: true });
