@@ -109,7 +109,7 @@ brand:
 quote:
   parts:
     - {
-        text: '“Any updates that used to take 30 minutes from me and the developer, now takes minutes. The website is lightning fast, codeless, and easy to manage.',
+        text: '“Any small update that took an hour from me and the developer, now takes a few minutes. The website is lightning fast, codeless, and easy to manage.',
         strong: true,
       }
     - {
