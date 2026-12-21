@@ -651,11 +651,11 @@
   &[data-pin] {
     position: relative;
     height: calc(100svh + (var(--count) - 1) * 75svh);
+    clip-path: inset(0);
   }
   &[data-pin] [data-stage] {
-    position: sticky;
-    top: 0;
-    height: 100svh;
+    position: fixed;
+    inset: 0;
   }
   &[data-pin] article {
     display: contents;

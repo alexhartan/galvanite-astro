@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Container from '../ui/Container.astro';
+import GridMark from '../ui/GridMark.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
@@ -34,7 +35,9 @@ const box =
     </Container>
   </div>
   <div class="border-line relative border-t">
-    <SectionFrame edge={false} />
+    <Container class="pointer-events-none absolute inset-x-0 top-0">
+      <GridMark class="left-gutter absolute top-0" />
+    </Container>
     <Container class="pt-12 pb-28 lg:pb-36">
       <figure
         data-compare
