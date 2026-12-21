@@ -14,7 +14,7 @@ const { eyebrow, heading, body, shots } = Astro.props;
       <div class="lg:-mr-32">
         <StoryHeading id="before-heading" eyebrow={eyebrow} parts={heading} />
       </div>
-      <div class="text-graphite/90 mt-6 space-y-3 text-pretty">
+      <div class="text-graphite/80 mt-6 space-y-3 text-pretty">
         {body.map((text) => (
           <p>{text}</p>
         ))}
@@ -23,12 +23,13 @@ const { eyebrow, heading, body, shots } = Astro.props;
     <ul
       data-stack
       role="list"
-      class="shot-stack relative lg:col-span-7 lg:col-start-6"
+      class="shot-stack relative lg:col-span-6 lg:col-start-7"
       style={`--count: ${shots.length}`}
     >
       {shots.map((shot, index) => (
         <li
           data-shot
+          data-front={index === 0 || undefined}
           class="shot-card absolute bottom-0 left-0"
           style={`--slot: ${index}`}
         >
@@ -36,7 +37,7 @@ const { eyebrow, heading, body, shots } = Astro.props;
             <div class="border-ink/10 relative overflow-clip rounded-lg border bg-white">
               <StoryPicture
                 picture={shot}
-                sizes="(min-width: 64rem) 38rem, 75vw"
+                sizes="(min-width: 64rem) 33rem, 75vw"
                 class="aspect-30/17 object-cover object-top"
               />
               <div
@@ -63,24 +64,19 @@ const { eyebrow, heading, body, shots } = Astro.props;
     let slots = cards.map((_, index) => index);
     let timer = 0;
     let visible = false;
-    const step = () => {
-      const front = slots.indexOf(0);
-      const leaving = cards[front];
-      leaving.toggleAttribute('data-leaving', true);
-      slots = slots.map((slot) => (slot === 0 ? count - 1 : slot - 1));
+    const render = () =>
       cards.forEach((card, index) => {
-        if (index !== front)
-          card.style.setProperty('--slot', String(slots[index]));
+        card.style.setProperty('--slot', String(slots[index]));
+        card.toggleAttribute('data-front', slots[index] === 0);
       });
-      window.setTimeout(() => {
-        leaving.style.setProperty('--slot', String(count - 1));
-        leaving.toggleAttribute('data-leaving', false);
-      }, 600);
+    const step = () => {
+      slots = slots.map((slot) => (slot + count - 1) % count);
+      render();
     };
     const run = () => {
       window.clearInterval(timer);
       if (visible && !reducedMotion.matches && count > 1)
-        timer = window.setInterval(step, 3600);
+        timer = window.setInterval(step, 3500);
     };
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
