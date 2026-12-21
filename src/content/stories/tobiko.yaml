@@ -14,13 +14,12 @@ hero:
     - { label: Timeline, value: 14 Weeks }
     - { label: Today, value: "Acquired by\nFivetran", strong: true }
 before:
-  eyebrow: Before the rebrand
+  eyebrow: The Context
   heading:
     - { text: "Engineers knew the tools.\n" }
     - { text: "Buyers couldn’t see how\nthey fit together.", strong: true }
   body:
-    - 'SQLMesh and SQLGlot had earned the respect of data engineers and the Open Source community, but the connection with the enterprise product Tobiko Cloud was not clear. Each product told a different story, and was hosted on a different domain. Buyers who saw three disconnected tools had to work out the company for themselves.'
-    - 'On top of that, even the smallest updates required developer support.'
+    - 'SQLMesh and SQLGlot had earned the respect of data engineers and the Open Source community, but the connection with the enterprise product Tobiko Cloud was not clear. Each product told a different story, and was hosted on a different domain. On top of that, even the smallest updates required developer support.'
   shots:
     - image: ../../assets/case-studies/tobiko/old-tobiko.jpg
       alt: 'The old Tobiko Cloud homepage'
@@ -32,18 +31,20 @@ before:
       alt: 'The old SQLGlot documentation site'
       caption: SQLGlot old website
 challenge:
-  eyebrow: The real challenge
+  eyebrow: The migration challenge
   heading:
-    - { text: 'Migrating tools ' }
-    - { text: 'felt risky', strong: true }
-  lead: 'After the positioning workshops, one thing became clear: Data teams were open to alternatives, but the move was perceived as risky and confusing. A longer feature list wouldn’t fix that, so we addressed this concern head-on in their messaging.'
-  avoided: 'Double down on the benefits instead of addressing these valid customer concerns.'
-  chosen: 'We focused Tobiko’s messaging equally on the product’s upside and on how easy it is to migrate.'
+    - { text: "New users were\n" }
+    - { text: 'hesitant to switch', strong: true }
+  lead: 'After the positioning workshops, one thing became clear: Engineers were open to alternatives, but the move was perceived as risky and confusing.'
+  conclusion: 'As a result, Tobiko’s messaging was focused equally on the product’s upside and on how easy it is to migrate.'
+  picture:
+    image: ../../assets/case-studies/tobiko/challenge.jpg
+    alt: 'A data engineer reviewing a website on a desktop monitor'
 solutions:
   - eyebrow: The solution
     heading:
       - { text: 'One home', strong: true }
-      - { text: " for all\nthings Tobiko" }
+      - { text: " for\nthe Tobiko Suite" }
     body: 'We unified the products under the Tobiko brand, and made the relationship between them tangible. The website became the place for all Tobiko products, where we demonstrated how they work and their positive impact on data workflows.'
     picture:
       image: ../../assets/case-studies/tobiko/solution-laptop.jpg
@@ -67,24 +68,25 @@ solutions:
 transformation:
   eyebrow: Before and after
   heading: The Transformation
+  caption: Homepage hero section, before and after
   before:
-    label: 'Before:'
+    label: Before
     image: ../../assets/case-studies/tobiko/old-tobiko.jpg
-    alt: 'The old Tobiko Cloud homepage'
+    alt: 'The old Tobiko Cloud homepage hero'
     items:
-      - The product value, buried under tech specs
-      - Disconnected brands between products
-      - Made Tobiko Data look too early-stage
+      - The value, buried under tech specs
+      - Products hosted on separate domains
+      - Made Tobiko look too early-stage
       - A nightmare to maintain and update
   after:
-    label: 'After:'
-    image: ../../assets/case-studies/tobiko/solution-laptop.jpg
-    alt: 'The new Tobiko homepage on a laptop'
+    label: After
+    image: ../../assets/case-studies/tobiko/new-tobiko.jpg
+    alt: 'The new Tobiko homepage hero: “Data transformation without the waste”'
     items:
-      - A clear lineage between the three products
-      - Makes the benefits clear and the switch feel safe
-      - Demonstrates by showing the products in action
-      - Glowing testimonials and case studies from industry leaders
+      - Showing the products in action
+      - Benefits made clear, the switch feels safe
+      - A clear lineage between the products
+      - Strategic testimonials and case studies from industry leaders
 brand:
   eyebrow: The Brand Style Guide
   heading:
@@ -100,8 +102,13 @@ brand:
       alt: 'Tobiko conference booth'
 quote:
   parts:
-    - { text: '“Any updates that used to take 30 minutes from me and the developer, now takes minutes. The website is lightning fast, codeless, and easy to manage.', strong: true }
-    - { text: ' Alex worked with such speed and independence that it felt like I just woke up one day to a fully rebuilt site that functions exactly the way I want.”' }
+    - {
+        text: '“Any updates that used to take 30 minutes from me and the developer, now takes minutes. The website is lightning fast, codeless, and easy to manage.',
+        strong: true,
+      }
+    - {
+        text: ' Alex worked with such speed and independence that it felt like I just woke up one day to a fully rebuilt site that functions exactly the way I want.”',
+      }
   name: Carol Lu-Vernooij
   role: CMO of Tobiko Data
   photo: ../../assets/case-studies/tobiko/carol.jpg
@@ -127,8 +134,13 @@ outcome:
     alt: 'Tobiko founders holding Rubik’s cubes above the announcement: Tobiko has been acquired by Fivetran'
 closingQuote:
   parts:
-    - { text: '“Many agencies I’ve worked with in the past required hand-holding and extensive feedback, but not Alex. ' }
-    - { text: 'He had a clear vision and was proactive from day one, going above and beyond to build a cohesive brand and website for our highly technical product.”', strong: true }
+    - {
+        text: '“Many agencies I’ve worked with in the past required hand-holding and extensive feedback, but not Alex. ',
+      }
+    - {
+        text: 'He had a clear vision and was proactive from day one, going above and beyond to build a cohesive brand and website for our highly technical product.”',
+        strong: true,
+      }
   name: Carol Lu-Vernooij
   role: CMO of Tobiko Data
   photo: ../../assets/case-studies/tobiko/carol.jpg

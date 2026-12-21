@@ -9,30 +9,83 @@ const { eyebrow, heading, body, shots } = Astro.props;
 ---
 
 <StoryBlock id="before" tint>
-  <div class="grid gap-x-8 gap-y-8 lg:grid-cols-2">
-    <StoryHeading id="before-heading" eyebrow={eyebrow} parts={heading} />
-    <div class="text-graphite/80 space-y-3 text-pretty lg:pt-4">
-      {body.map((text) => (
-        <p>{text}</p>
-      ))}
+  <div class="grid gap-x-8 gap-y-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <div class="lg:-mr-32">
+        <StoryHeading id="before-heading" eyebrow={eyebrow} parts={heading} />
+      </div>
+      <div class="text-graphite/90 mt-6 space-y-3 text-pretty">
+        {body.map((text) => (
+          <p>{text}</p>
+        ))}
+      </div>
     </div>
+    <ul
+      data-stack
+      role="list"
+      class="shot-stack relative lg:col-span-7 lg:col-start-6"
+      style={`--count: ${shots.length}`}
+    >
+      {shots.map((shot, index) => (
+        <li
+          data-shot
+          class="shot-card absolute bottom-0 left-0"
+          style={`--slot: ${index}`}
+        >
+          <figure>
+            <div class="border-ink/10 relative overflow-clip rounded-lg border bg-white">
+              <StoryPicture
+                picture={shot}
+                sizes="(min-width: 64rem) 38rem, 75vw"
+                class="aspect-30/17 object-cover object-top"
+              />
+              <div
+                aria-hidden="true"
+                class="shot-veil absolute inset-0 bg-white"
+              />
+            </div>
+            <figcaption class="shot-caption text-graphite/80 absolute inset-x-0 top-full mt-3 text-center text-sm">
+              {shot.caption}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
   </div>
-  <ul role="list" class="mt-16 grid gap-6 sm:grid-cols-3 lg:gap-8">
-    {shots.map((shot) => (
-      <li>
-        <figure>
-          <div class="border-line overflow-clip rounded-lg border">
-            <StoryPicture
-              picture={shot}
-              sizes="(min-width: 64rem) 27rem, (min-width: 40rem) 33vw, 100vw"
-              class="aspect-video object-cover object-top will-change-transform"
-            />
-          </div>
-          <figcaption class="text-graphite/60 mt-3 text-center text-sm">
-            {shot.caption}
-          </figcaption>
-        </figure>
-      </li>
-    ))}
-  </ul>
 </StoryBlock>
+
+<script>
+  import { reducedMotion } from '../../scripts/env';
+
+  document.querySelectorAll<HTMLElement>('[data-stack]').forEach((stack) => {
+    const cards = [...stack.querySelectorAll<HTMLElement>('[data-shot]')];
+    const count = cards.length;
+    let slots = cards.map((_, index) => index);
+    let timer = 0;
+    let visible = false;
+    const step = () => {
+      const front = slots.indexOf(0);
+      const leaving = cards[front];
+      leaving.toggleAttribute('data-leaving', true);
+      slots = slots.map((slot) => (slot === 0 ? count - 1 : slot - 1));
+      cards.forEach((card, index) => {
+        if (index !== front)
+          card.style.setProperty('--slot', String(slots[index]));
+      });
+      window.setTimeout(() => {
+        leaving.style.setProperty('--slot', String(count - 1));
+        leaving.toggleAttribute('data-leaving', false);
+      }, 600);
+    };
+    const run = () => {
+      window.clearInterval(timer);
+      if (visible && !reducedMotion.matches && count > 1)
+        timer = window.setInterval(step, 3600);
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      run();
+    }).observe(stack);
+    reducedMotion.addEventListener('change', run);
+  });
+</script>

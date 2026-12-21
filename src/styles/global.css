@@ -194,6 +194,8 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-premium: cubic-bezier(0.25, 0.1, 0.15, 1);
 
+  --drop-shadow-card: 0 3px 5px
+    color-mix(in oklab, var(--color-space-950) 5%, transparent);
   --shadow-cta-hover: 0 0 1rem -0.375rem
     color-mix(in oklab, var(--color-signal) 16%, transparent);
   --animate-marquee: marquee 120s linear infinite;
@@ -692,6 +694,40 @@
     opacity: 1;
     translate: 0;
     transition: none;
+  }
+}
+
+@utility shot-stack {
+  aspect-ratio: 203 / 110;
+}
+
+@utility shot-card {
+  width: calc(100% * 600 / 812);
+  z-index: calc(10 - var(--slot));
+  translate: calc(var(--slot) * 17.667%) calc(var(--slot) * -14.706%);
+  transition:
+    translate 900ms var(--ease-premium),
+    opacity 900ms var(--ease-in-out-soft);
+  &[data-leaving] {
+    opacity: 0;
+    translate: 0 6%;
+    transition:
+      translate 600ms var(--ease-in-soft),
+      opacity 500ms var(--ease-in-soft);
+  }
+  & .shot-veil {
+    opacity: calc(var(--slot) * 0.2);
+    transition: opacity 900ms var(--ease-in-out-soft);
+  }
+  & .shot-caption {
+    opacity: clamp(0, 1 - var(--slot), 1);
+    transition: opacity 500ms var(--ease-in-out-soft) 400ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & * {
+      transition: none;
+    }
   }
 }
 

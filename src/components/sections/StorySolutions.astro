@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Container from '../ui/Container.astro';
+import GridMark from '../ui/GridMark.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 import StoryHeading from '../ui/StoryHeading.astro';
@@ -71,10 +72,40 @@ const { items } = Astro.props;
       <div aria-hidden="true" class="pointer-events-none absolute inset-0">
         <div class="from-space-950/70 absolute inset-x-0 top-0 h-40 bg-linear-to-b to-transparent" />
         <SectionFrame inverted top={false} />
-        <Container class="pt-copy hidden in-data-pin:block">
-          <p class="caps -mt-6 text-xs text-white/80">{items[0]?.eyebrow}</p>
-        </Container>
+        <div class="top-copy absolute inset-x-0 hidden -translate-y-2 in-data-pin:block">
+          <div class="h-px bg-linear-to-r from-white/10 to-transparent to-50%" />
+          <Container class="absolute inset-x-0 top-0">
+            <GridMark inverted class="absolute top-0 left-gutter" />
+            <p class="caps absolute bottom-2.5 text-xs leading-none text-white/80">
+              {items[0]?.eyebrow}
+            </p>
+          </Container>
+        </div>
       </div>
+      {['prev', 'next'].map((direction) => (
+        <button
+          type="button"
+          data-step={direction}
+          aria-label={
+            direction === 'prev' ? 'Previous solution' : 'Next solution'
+          }
+          class:list={[
+            'focus-ring pointer-events-auto absolute bottom-6 hidden size-14 items-center justify-center text-white opacity-80 transition-opacity duration-300 ease-out-soft hover:opacity-100 disabled:pointer-events-none disabled:opacity-0 in-data-pin:flex lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2',
+            direction === 'prev' ? 'left-4 lg:left-5' : 'right-4 lg:right-5',
+          ]}
+        >
+          <svg
+            viewBox="0 0 25 56"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="6"
+            aria-hidden="true"
+            class:list={['h-13 w-5', direction === 'prev' && '-scale-x-100']}
+          >
+            <path d="M2.4 1.8 21.4 27.8 2.4 53.8" />
+          </svg>
+        </button>
+      ))}
     </div>
   </div>
 </Section>

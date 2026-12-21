@@ -62,8 +62,8 @@ const stories = defineCollection({
         eyebrow: z.string(),
         heading: parts,
         lead: z.string(),
-        avoided: z.string(),
-        chosen: z.string(),
+        conclusion: z.string(),
+        picture,
       }),
       solutions: z.array(
         z.object({
@@ -76,6 +76,7 @@ const stories = defineCollection({
       transformation: z.object({
         eyebrow: z.string(),
         heading: z.string(),
+        caption: z.string(),
         before: side,
         after: side,
       }),
