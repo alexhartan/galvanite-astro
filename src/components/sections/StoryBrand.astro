@@ -13,12 +13,12 @@ const { eyebrow, heading, body, pictures } = Astro.props;
 
 <Section id="brand" labelledby="brand-heading">
   <div class="relative">
-    <SectionFrame edge={false} />
-    <div data-guide class="border-line relative border-t">
+    <SectionFrame top={false} edge={false} />
+    <div data-guide class="relative">
       <Container class="pt-24 pb-4 lg:pt-28">
         <div class="grid gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-end">
           <StoryHeading id="brand-heading" eyebrow={eyebrow} parts={heading} />
-          <p class="text-graphite/80 text-pretty">{body}</p>
+          <p class="text-graphite/80 text-answer text-pretty">{body}</p>
         </div>
       </Container>
     </div>

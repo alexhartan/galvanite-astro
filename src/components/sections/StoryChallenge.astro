@@ -12,7 +12,7 @@ const { eyebrow, heading, lead, conclusion, picture } = Astro.props;
   <div class="grid items-center gap-x-8 gap-y-12 lg:grid-cols-12">
     <div class="lg:col-span-4">
       <StoryHeading id="challenge-heading" eyebrow={eyebrow} parts={heading} />
-      <div class="text-graphite/80 mt-6 space-y-2.5 text-pretty">
+      <div class="text-graphite/80 text-answer mt-6 space-y-2.5 text-pretty">
         <p>{lead}</p>
         <p class="font-bold">{conclusion}</p>
       </div>

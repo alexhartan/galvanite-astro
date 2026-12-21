@@ -4,7 +4,6 @@ import BenefitCard from '../ui/BenefitCard.astro';
 import ColumnLines from '../ui/ColumnLines.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
-import SectionFrame from '../ui/SectionFrame.astro';
 import GrowthArt from '../ui/art/GrowthArt.astro';
 import UpdatesArt from '../ui/art/UpdatesArt.astro';
 import VoiceArt from '../ui/art/VoiceArt.astro';
@@ -21,9 +20,8 @@ const art = { voice: VoiceArt, updates: UpdatesArt, growth: GrowthArt };
   class="pb-28 lg:pb-44"
 >
   <div class="relative pt-5 pb-3">
-    <SectionFrame top={false} />
-    <Container class="@container">
-      <h2 id="impact-heading" class="headline-section text-ocean">
+    <Container>
+      <h2 id="impact-heading" class="text-assess text-ocean font-normal">
         {heading}
       </h2>
     </Container>
