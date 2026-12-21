@@ -1590,6 +1590,7 @@
       --color-line: var(--color-line-dark);
       --color-grid: white;
       background-color: transparent;
+      transition-delay: 350ms, 0s, 0s, 0s, 0s;
       & .group\/case:not([data-hover]) .case-photo {
         opacity: 0.3;
       }
