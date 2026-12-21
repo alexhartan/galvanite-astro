@@ -760,10 +760,26 @@
 
 @utility compare-before {
   clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  [data-slider][data-snap] & {
+    transition: clip-path 320ms var(--ease-out-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slider][data-snap] & {
+      transition: none;
+    }
+  }
 }
 
 @utility compare-handle {
   left: var(--pos);
+  [data-slider][data-snap] & {
+    transition: left 320ms var(--ease-out-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slider][data-snap] & {
+      transition: none;
+    }
+  }
 }
 
 @utility section-link {

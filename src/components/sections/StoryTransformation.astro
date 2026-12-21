@@ -148,8 +148,9 @@ const box =
       const slider = compare.querySelector<HTMLElement>('[data-slider]');
       const input = slider?.querySelector('input');
       if (!slider || !input) return;
-      const set = (value: number) => {
+      const set = (value: number, snap = false) => {
         const pos = Math.min(Math.max(value, 0), 100);
+        slider.toggleAttribute('data-snap', snap);
         input.value = String(pos);
         slider.style.setProperty('--pos', `${pos}%`);
         compare.toggleAttribute('data-after', pos <= 20);
@@ -159,7 +160,26 @@ const box =
       slider.addEventListener('pointermove', (event) => {
         if (event.pointerType !== 'mouse') return;
         const box = slider.getBoundingClientRect();
-        set(((event.clientX - box.left) / box.width) * 100);
+        const pct = ((event.clientX - box.left) / box.width) * 100;
+        if (pct <= 10) set(0, true);
+        else if (pct >= 90) set(100, true);
+        else set(pct);
+      });
+      slider.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const box = slider.getBoundingClientRect();
+        const insideY = event.clientY > box.top && event.clientY < box.bottom;
+        if (
+          event.clientX <= box.left + 1 ||
+          (insideY && event.clientX < box.left + box.width / 2)
+        ) {
+          set(0, true);
+        } else if (
+          event.clientX >= box.right - 1 ||
+          (insideY && event.clientX >= box.left + box.width / 2)
+        ) {
+          set(100, true);
+        }
       });
     });
 </script>
