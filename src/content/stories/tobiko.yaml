@@ -3,7 +3,7 @@ description: 'How the Tobiko Data rebrand unified SQLMesh, SQLGlot and Tobiko Cl
 hero:
   eyebrow: Tobiko Case Study
   heading: 'How the Tobiko Data rebrand primed them for rapid growth & acquisition'
-  lead: 'Engineers loved the three Tobiko products, but they seemed like disconnected tools. We brought them together under the same brand, positioning them as the superior alternative to legacy solutions.'
+  lead: 'Data engineers loved all three Tobiko products, but they seemed like disconnected tools. We brought them together under the same brand, positioning them as the superior alternative to legacy solutions.'
   cover:
     image: ../../assets/case-studies/tobiko/hero.jpg
     alt: 'Tobiko Cloud homepage on a phone: “The new standard in data transformations”'
@@ -55,7 +55,8 @@ solutions:
       - { text: 'industry leader', strong: true }
     body: 'When developers heard “data transformations,” they thought of dbt™, the category leader. However, their product was years behind Tobiko, and the founders knew it. We made a point of showing that the inefficiencies of not migrating compounded every day.'
     picture:
-      image: ../../assets/case-studies/tobiko/industry-leader.jpg
+      image: ../../assets/case-studies/tobiko/ipad-loop-poster.jpg
+      video: ipad-loop
       alt: 'Tobiko site on a tablet: “It’s everything dbt™ wishes it was”'
   - eyebrow: The solution
     heading:
@@ -63,7 +64,8 @@ solutions:
       - { text: 'unmistakable', strong: true }
     body: 'Interactive visuals throughout the website reinforced the brand story and demonstrated how the products fit together. This made the value easy to grasp even for non-technical buyers, ultimately improving conversions and shortening sales cycles.'
     picture:
-      image: ../../assets/case-studies/tobiko/explained.jpg
+      image: ../../assets/case-studies/tobiko/imac-loop-poster.jpg
+      video: imac-loop
       alt: 'Tobiko Cloud results on a desktop screen: 6x faster, 35% lower costs, 42% productivity boost'
 transformation:
   heading: Before and after
@@ -79,7 +81,8 @@ transformation:
       - A nightmare to maintain and update
   after:
     label: After
-    image: ../../assets/case-studies/tobiko/new-tobiko.jpg
+    image: ../../assets/case-studies/tobiko/after-loop-poster.jpg
+    video: after-loop
     alt: 'The new Tobiko homepage hero: “Data transformation without the waste”'
     items:
       - Showing the products in action
