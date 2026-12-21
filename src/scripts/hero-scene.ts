@@ -376,6 +376,9 @@ export function initHeroScene(
         ? 0
         : Math.min(window.scrollY, window.innerHeight) * 0.5;
       content.style.setProperty('--shift', `${(-shift).toFixed(1)}px`);
+      const passed = window.scrollY / window.innerHeight;
+      content.style.setProperty('--fade', clamp01(2 - passed * 2).toFixed(3));
+      hero?.toggleAttribute('data-half', passed >= 0.5);
     }
     const height = window.innerHeight;
     const box = zone ? start?.getBoundingClientRect() : undefined;
