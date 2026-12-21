@@ -366,6 +366,7 @@ export function initHeroScene(
   }
 
   const content = hero?.querySelector<HTMLElement>('[data-hero-content]');
+  const guide = document.querySelector<HTMLElement>('#intro [data-guide]');
   const measure = () => {
     if (fixed) {
       visible = true;
@@ -378,7 +379,12 @@ export function initHeroScene(
       content.style.setProperty('--shift', `${(-shift).toFixed(1)}px`);
       const passed = window.scrollY / window.innerHeight;
       content.style.setProperty('--fade', clamp01(2 - passed * 2).toFixed(3));
-      hero?.toggleAttribute('data-half', passed >= 0.5);
+      const edge = guide?.getBoundingClientRect().top ?? window.innerHeight;
+      const cut = content.getBoundingClientRect().bottom - edge;
+      content.style.setProperty(
+        'clip-path',
+        `inset(0 0 ${Math.max(0, cut).toFixed(1)}px 0)`,
+      );
     }
     const height = window.innerHeight;
     const box = zone ? start?.getBoundingClientRect() : undefined;
