@@ -3,7 +3,7 @@ description: 'How the Tobiko Data rebrand unified SQLMesh, SQLGlot and Tobiko Cl
 hero:
   eyebrow: Tobiko Case Study
   heading: 'How the Tobiko Data rebrand primed them for rapid growth & acquisition'
-  lead: 'Engineers loved the Tobiko products, but they seemed like three disconnected brands. We brought them together under the Tobiko Data suite, positioning them as the superior alternative to legacy tools.'
+  lead: 'Engineers loved the three Tobiko products, but they seemed like disconnected tools. We brought them together under the same brand, positioning them as the superior alternative to legacy solutions.'
   cover:
     image: ../../assets/case-studies/tobiko/hero.jpg
     alt: 'Tobiko Cloud homepage on a phone: “The new standard in data transformations”'
@@ -67,7 +67,7 @@ solutions:
       alt: 'Tobiko Cloud results on a desktop screen: 6x faster, 35% lower costs, 42% productivity boost'
 transformation:
   heading: Before and after
-  caption: Homepage hero section, before and after
+  caption: Tobiko Data homepage hero section
   before:
     label: Before
     image: ../../assets/case-studies/tobiko/old-tobiko.jpg
