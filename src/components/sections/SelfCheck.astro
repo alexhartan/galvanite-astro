@@ -12,9 +12,19 @@ interface Props {
   eyebrow: string;
   heading: string;
   prompt: string;
-  steps: { start: string; website: string; issues: string };
+  intro: string;
+  introMobile: string;
+  hint: string;
 }
-const { id = 'fit', eyebrow, heading, prompt, steps } = Astro.props;
+const {
+  id = 'fit',
+  eyebrow,
+  heading,
+  prompt,
+  intro,
+  introMobile,
+  hint,
+} = Astro.props;
 const checks = (await getCollection('checks')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -28,7 +38,7 @@ const checks = (await getCollection('checks')).sort(
         data-site-preview
         class="group/assess grid gap-x-20 lg:grid-cols-2"
       >
-        <hgroup class="pb-3">
+        <hgroup class="pb-6">
           <p class="text-azure-deep caps text-xs">{eyebrow}</p>
           <h2
             id={`${id}-heading`}
@@ -36,6 +46,12 @@ const checks = (await getCollection('checks')).sort(
           >
             {heading}
           </h2>
+          <p class="text-graphite/80 text-answer mt-3 text-balance max-lg:hidden">
+            {intro}
+          </p>
+          <p class="text-graphite/80 text-answer mt-3 text-balance lg:hidden">
+            {introMobile}
+          </p>
         </hgroup>
         <div class="relative pt-2 lg:col-start-1">
           <div class="bg-line absolute top-0 -left-edge-bleed h-px w-screen"></div>
@@ -58,13 +74,9 @@ const checks = (await getCollection('checks')).sort(
           </fieldset>
           <p
             aria-live="polite"
-            class="text-graphite/80 text-answer mt-4 pl-5 text-pretty site-added:has-issues:hidden"
+            class="text-graphite/80 text-answer mt-4 hidden pl-5 text-balance site-added:block site-added:has-issues:hidden"
           >
-            <span class="has-issues:hidden site-added:hidden">
-              {steps.start}
-            </span>
-            <span class="hidden has-issues:inline">{steps.website}</span>
-            <span class="hidden site-added:inline">{steps.issues}</span>
+            {hint}
           </p>
           <div data-report class="report-reveal mt-4 pl-5 lg:pr-17">
             <InlineField

@@ -13,6 +13,7 @@ const { id = 'work', label, sceneStart = false } = Astro.props;
 const cases = (await getCollection('caseStudies')).sort(
   (a, b) => a.data.order - b.data.order,
 );
+const pages = new Set((await getCollection('stories')).map(({ id }) => id));
 ---
 
 <div
@@ -40,7 +41,11 @@ const cases = (await getCollection('caseStudies')).sort(
                 cases.map(({ id, data }, index) => (
                   <CaseCard
                     data={data}
-                    href={`${import.meta.env.BASE_URL}work/${id}/`}
+                    href={
+                      pages.has(id)
+                        ? `${import.meta.env.BASE_URL}case-study/${id}/`
+                        : undefined
+                    }
                     index={index}
                     copy={copy}
                     class="w-slide sm:w-slide-sm lg:w-slide-lg"

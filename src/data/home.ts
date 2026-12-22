@@ -37,17 +37,17 @@ export const wins = {
     {
       value: '$120M+',
       label: 'Combined value of client exits,\nlast 2 years',
-      href: 'work/tobiko/',
+      href: 'case-study/tobiko/',
     },
     {
       value: '60 days',
       label: 'From rebrand and launch\nto successful exit',
-      href: 'work/quotient/',
+      href: '#work',
     },
     {
       value: '3.62x',
       label: 'Boost in organic search traffic,\nwithin two months',
-      href: 'work/lumenstream/',
+      href: '#work',
     },
   ],
 };
@@ -67,13 +67,12 @@ export const why = {
 export const check = {
   eyebrow: 'Brand & Website assessment',
   heading: 'Let’s see where the gap is',
-  prompt: 'Add your website',
-  steps: {
-    start:
-      'Tick what rings true and add your website. You’ll see the issues on your own homepage, then get a free report by email.',
-    website: 'Now add your website to see these issues on your homepage.',
-    issues: 'Now tick at least one issue to get your free report.',
-  },
+  intro:
+    'Tick what rings true and add your website URL on the right to get your free report by email.',
+  introMobile:
+    'Tick what rings true and add your website URL below to get your free report by email.',
+  prompt: 'Add your website URL',
+  hint: 'Now tick at least one issue to get your free report.',
 };
 
 export const faq = {
