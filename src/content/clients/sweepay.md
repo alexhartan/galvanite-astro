@@ -1,5 +1,5 @@
 ---
 name: 'SweePay'
-order: 9
+order: 7
 logo: ../../assets/clients/sweepay.png
 ---

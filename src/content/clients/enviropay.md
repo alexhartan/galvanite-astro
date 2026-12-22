@@ -1,6 +1,6 @@
 ---
 name: 'Enviropay'
-order: 4
+order: 10
 logo: ../../assets/clients/enviropay.svg
 hidden: true
 ---

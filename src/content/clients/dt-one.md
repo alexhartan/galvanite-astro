@@ -1,5 +1,5 @@
 ---
 name: 'DT One'
-order: 7
+order: 6
 logo: ../../assets/clients/dt-one.png
 ---

@@ -193,7 +193,6 @@ const clients = defineCollection({
           text: z.string(),
           href: z.string(),
           x: z.number(),
-          y: z.number(),
         })
         .optional(),
     }),

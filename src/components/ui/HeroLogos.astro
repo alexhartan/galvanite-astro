@@ -26,7 +26,7 @@ const clients = await getClients();
                   aria-label={`${name}: ${highlight.text.replace('\n', ' ')}`}
                   tabindex={copy > 0 ? -1 : undefined}
                   class="focus-visible:outline-frost relative block rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2"
-                  style={`--dot-x: ${highlight.x}%; --dot-y: ${highlight.y}%`}
+                  style={`--dot-x: ${highlight.x}%`}
                 >
                   <Image
                     src={logo}
@@ -38,7 +38,7 @@ const clients = await getClients();
                   <span
                     data-logo-dot
                     aria-hidden="true"
-                    class="bg-white absolute top-(--dot-y) left-(--dot-x) ml-3 -mt-4 size-1 rounded-full"
+                    class="bg-white absolute top-2.5 left-(--dot-x) ml-3 size-1 rounded-full"
                   >
                     <span class="bg-white motion-safe:animate-beacon absolute inset-0 rounded-full" />
                   </span>
@@ -61,7 +61,7 @@ const clients = await getClients();
   <div data-logo-tip popover="manual" class="logo-tip pb-2">
     <a
       tabindex="-1"
-      class="text-ocean hover:text-azure-deep rounded-surface motion-ui flex min-h-11 items-center gap-2 bg-white px-3 py-1.5 text-sm leading-snug font-medium shadow-lg transition-colors"
+      class="group/tip text-ocean hover:text-azure-deep rounded-surface motion-ui flex min-h-11 items-center gap-2 bg-white/90 hover:bg-white px-3 py-1.5 text-sm leading-snug font-medium shadow-lg transition-colors"
     >
       <span data-logo-tip-text class="whitespace-pre-line"></span>
       <svg
@@ -72,7 +72,7 @@ const clients = await getClients();
         stroke-width="1.65"
         stroke-linecap="round"
         stroke-linejoin="round"
-        class="size-3.75 shrink-0"
+        class="size-3.75 shrink-0 -translate-x-1 transition-transform motion-ui group-hover/tip:translate-x-0.5 motion-reduce:transition-none"
       >
         <path d="M3.5 8h9m0 0-4-4m4 4-4 4" />
       </svg>
