@@ -395,7 +395,6 @@
 @custom-variant field-error (&:has([aria-invalid='true']));
 @custom-variant issues-error (:where([data-issues-error]) &);
 @custom-variant has-issues (:where([data-site-preview]:has([name='issues']:checked)) &);
-@custom-variant site-added (:where([data-site-preview][data-submitted]) &);
 
 @utility mask-fade-y {
   mask-image: linear-gradient(
@@ -1457,72 +1456,98 @@
   }
 }
 
-@property --foil-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes foil-spin {
+@keyframes pulse-rings {
   0% {
-    --foil-angle: 0deg;
-    opacity: 0;
+    box-shadow:
+      0 0 0 calc(var(--ring) * 0)
+        color-mix(in srgb, var(--color-sky) 46%, transparent),
+      0 0 0 calc(var(--ring) * 8)
+        color-mix(in srgb, var(--color-sky) 40%, transparent),
+      0 0 0 calc(var(--ring) * 19.6)
+        color-mix(in srgb, var(--color-sky) 20%, transparent),
+      0 0 0 calc(var(--ring) * 41.4)
+        color-mix(in srgb, var(--color-sky) 10%, transparent);
   }
-  12% {
-    opacity: 1;
+  25% {
+    box-shadow:
+      0 0 0 calc(var(--ring) * 1.706)
+        color-mix(in srgb, var(--color-sky) 44.8%, transparent),
+      0 0 0 calc(var(--ring) * 10.43)
+        color-mix(in srgb, var(--color-sky) 36.2%, transparent),
+      0 0 0 calc(var(--ring) * 23.98)
+        color-mix(in srgb, var(--color-sky) 17%, transparent),
+      0 0 0 calc(var(--ring) * 47.81)
+        color-mix(in srgb, var(--color-sky) 7.31%, transparent);
   }
-  38% {
-    opacity: 1;
+  50% {
+    box-shadow:
+      0 0 0 calc(var(--ring) * 3.616)
+        color-mix(in srgb, var(--color-sky) 43.6%, transparent),
+      0 0 0 calc(var(--ring) * 13.09)
+        color-mix(in srgb, var(--color-sky) 30.5%, transparent),
+      0 0 0 calc(var(--ring) * 29.3)
+        color-mix(in srgb, var(--color-sky) 14.6%, transparent),
+      0 0 0 calc(var(--ring) * 54.68)
+        color-mix(in srgb, var(--color-sky) 4.5%, transparent);
   }
-  50%,
+  75% {
+    box-shadow:
+      0 0 0 calc(var(--ring) * 5.718)
+        color-mix(in srgb, var(--color-sky) 42%, transparent),
+      0 0 0 calc(var(--ring) * 16.1)
+        color-mix(in srgb, var(--color-sky) 24.6%, transparent),
+      0 0 0 calc(var(--ring) * 35.22)
+        color-mix(in srgb, var(--color-sky) 12.3%, transparent),
+      0 0 0 calc(var(--ring) * 62.07)
+        color-mix(in srgb, var(--color-sky) 1.94%, transparent);
+  }
   100% {
-    --foil-angle: 360deg;
-    opacity: 0;
+    box-shadow:
+      0 0 0 calc(var(--ring) * 8)
+        color-mix(in srgb, var(--color-sky) 40%, transparent),
+      0 0 0 calc(var(--ring) * 19.6)
+        color-mix(in srgb, var(--color-sky) 20%, transparent),
+      0 0 0 calc(var(--ring) * 41.4)
+        color-mix(in srgb, var(--color-sky) 10%, transparent),
+      0 0 0 calc(var(--ring) * 70)
+        color-mix(in srgb, var(--color-sky) 0%, transparent);
   }
 }
 
-@utility foil-border {
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    padding: 2px;
-    border-radius: inherit;
-    background: conic-gradient(
-      from var(--foil-angle),
-      transparent 0deg,
-      color-mix(in oklab, var(--color-signal) 70%, transparent) 50deg,
-      white 80deg,
-      var(--color-signal) 105deg,
-      transparent 160deg,
-      transparent 360deg
-    );
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-    opacity: 0;
-    pointer-events: none;
-    animation: foil-spin 4s var(--ease-in-out-sine) infinite;
-  }
+@utility pulse-rings {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: pulse-rings 2s linear var(--delay, 0ms) infinite;
+  transition:
+    opacity 400ms var(--ease-out-soft),
+    visibility 400ms;
   @media (prefers-reduced-motion: reduce) {
-    &::before {
-      animation: none;
-    }
+    animation-play-state: paused;
+    animation-delay: -2s;
+    transition: none;
   }
+}
+
+@utility pulse-rings-sm {
+  --ring: 0.2px;
 }
 
 @utility laptop-field {
-  width: 77.5cqw;
-  height: max(2.5rem, 11.2cqw);
-  padding: 1.1cqw 1.1cqw 1.1cqw 2.4cqw;
-  border-radius: 1.8cqw;
-  font-size: max(1rem, 5.4cqw);
+  --ring: calc(100cqw / 538);
+  width: max(11.5rem, 61.7cqw);
+  height: max(2.75rem, 8.9cqw);
+  padding-left: max(0.75rem, 2.2cqw);
+  border-radius: max(0.375rem, 1.5cqw);
+  font-size: max(1rem, 4.3cqw);
 }
 
 @utility laptop-go {
-  width: max(2.75rem, 12.5cqw);
-  border-radius: 1.3cqw;
-  font-size: max(0.75rem, 3.8cqw);
+  width: max(2.75rem, 8.9cqw);
+  & svg {
+    width: max(1.25rem, 4.6cqw);
+  }
 }
 
 @utility kpi-glow {

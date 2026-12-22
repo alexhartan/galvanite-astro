@@ -16,8 +16,6 @@ interface Props {
   prompt: string;
   intro: string;
   introMobile: string;
-  hint: string;
-  urlHint: string;
   message: string;
   sent: string;
   failed: string;
@@ -31,8 +29,6 @@ const {
   prompt,
   intro,
   introMobile,
-  hint,
-  urlHint,
   message,
   sent,
   failed,
@@ -75,10 +71,10 @@ const checks = (await getCollection('checks')).sort(
           <fieldset>
             <legend class="sr-only">Select the issues that ring true</legend>
             <ul class="grid pl-5 sm:grid-cols-2" role="list">
-              {checks.map(({ id: key, data }) => (
+              {checks.map(({ id: key, data }, index) => (
                 <li>
                   <label class="group flex h-full cursor-pointer items-center gap-4 py-4 pr-5">
-                    <Checkbox name="issues" value={key} />
+                    <Checkbox name="issues" value={key} pulse={index * 160} />
                     <span class="text-graphite/80 group-hover:text-graphite group-has-checked:text-ocean motion-ui text-sm leading-snug font-medium text-balance transition-colors">
                       {data.statement}
                     </span>
@@ -87,9 +83,6 @@ const checks = (await getCollection('checks')).sort(
               ))}
             </ul>
           </fieldset>
-          <InfoNote class="mt-4 ml-5 hidden site-added:flex site-added:has-issues:hidden">
-            {hint}
-          </InfoNote>
           <div data-report class="report-reveal mt-4 pl-5 lg:pr-17">
             <div data-report-fields>
               <div class="mb-4">
@@ -145,7 +138,6 @@ const checks = (await getCollection('checks')).sort(
         <Laptop
           id={`${id}-url`}
           prompt={prompt}
-          hint={urlHint}
           issues={checks.map(({ id: key, data }) => ({ key, tag: data.tag }))}
           class="laptop-pull max-lg:mt-12 lg:col-start-2 lg:row-start-2 lg:self-start"
         />
