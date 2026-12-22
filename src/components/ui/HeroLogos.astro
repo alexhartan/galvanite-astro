@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const clients = (
+  await getCollection('clients', ({ data }) => data.placement.includes('hero'))
+).sort((a, b) => a.data.order - b.data.order);
+---
+
+<div data-hero-logos aria-label="Clients" role="group">
+  <div class={className}>
+    <div data-logo-track class="motion-safe:animate-marquee flex w-max">
+      {[0, 1, 2, 3].map((copy) => (
+        <ul
+          class="flex shrink-0 items-center gap-16 pr-16"
+          aria-hidden={copy > 0 ? 'true' : undefined}
+        >
+          {clients.map(({ data: { name, logo, highlight } }) => (
+            <li class="shrink-0">
+              {highlight ? (
+                <a
+                  href={`${import.meta.env.BASE_URL}${highlight.href}`}
+                  data-logo-text={highlight.text}
+                  aria-label={`${name}: ${highlight.text}`}
+                  tabindex={copy > 0 ? -1 : undefined}
+                  class="focus-visible:outline-frost relative block rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2"
+                  style={`--dot-x: ${highlight.x}%; --dot-y: ${highlight.y}%`}
+                >
+                  <Image
+                    src={logo}
+                    alt=""
+                    height={80}
+                    densities={[1, 2]}
+                    class="h-20 w-auto opacity-50"
+                  />
+                  <span
+                    data-logo-dot
+                    aria-hidden="true"
+                    class="bg-stat-muted absolute top-(--dot-y) left-(--dot-x) ml-3 -mt-4 size-1.5 rounded-full"
+                  >
+                    <span class="bg-stat-muted motion-safe:animate-ping absolute inset-0 rounded-full" />
+                  </span>
+                </a>
+              ) : (
+                <Image
+                  src={logo}
+                  alt={copy === 0 ? name : ''}
+                  height={80}
+                  densities={[1, 2]}
+                  class="h-20 w-auto opacity-50"
+                />
+              )}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <div data-logo-tip popover="manual" class="logo-tip pb-2">
+    <a
+      tabindex="-1"
+      class="text-ocean hover:text-azure-deep rounded-surface motion-ui flex min-h-11 items-center gap-2 bg-white px-4 py-2 text-sm font-medium shadow-lg transition-colors"
+    >
+      <span data-logo-tip-text class="text-balance"></span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.65"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-3.75 shrink-0"
+      >
+        <path d="M3.5 8h9m0 0-4-4m4 4-4 4" />
+      </svg>
+    </a>
+  </div>
+</div>
+
+<script>
+  import { initLogoMarquee } from '../../scripts/logo-marquee';
+
+  document
+    .querySelectorAll<HTMLElement>('[data-hero-logos]')
+    .forEach(initLogoMarquee);
+</script>

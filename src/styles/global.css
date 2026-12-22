@@ -193,9 +193,9 @@
     color-mix(in oklab, var(--color-space-950) 5%, transparent);
   --shadow-cta-hover: 0 0 1rem -0.375rem
     color-mix(in oklab, var(--color-signal) 16%, transparent);
-  --animate-marquee: marquee 120s linear infinite;
+  --animate-marquee: marquee 185s linear infinite;
   --animate-marquee-slow: marquee 168s linear infinite;
-  --animate-marquee-quotes: marquee 180s linear infinite;
+  --animate-marquee-quotes: marquee 144s linear infinite;
   --animate-marquee-gallery: marquee 80s linear infinite;
   --animate-marquee-up: marquee-y 90s linear infinite;
   --animate-marquee-down: marquee-y 90s linear infinite reverse;
@@ -1032,6 +1032,32 @@
       0 1.5rem 2.5rem
         color-mix(in oklab, var(--color-azure-deep) 75%, transparent)
     );
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility logo-tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  translate: -50% -100%;
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease-out-soft),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+  &:popover-open {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;
