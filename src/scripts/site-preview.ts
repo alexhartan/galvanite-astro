@@ -2,7 +2,8 @@ import { sendAssessment } from './send-assessment';
 
 const DOMAIN = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
 const SHOT = 'https://s.wordpress.com/mshots/v1/';
-const WIDTH = 1280;
+const WIDTH = 1440;
+const HEIGHT = 900;
 
 type Slot = { x: number; y: number };
 
@@ -186,7 +187,7 @@ export function initSitePreview(form: HTMLFormElement) {
     message.hidden = !error;
   };
   const load = () => {
-    shot.src = `${SHOT}${encodeURIComponent(target)}?w=${WIDTH}&h=${Math.round(WIDTH / 1.514)}&r=${tries}`;
+    shot.src = `${SHOT}${encodeURIComponent(target)}?w=${WIDTH}&vpw=${WIDTH}&vph=${HEIGHT}&r=${tries}`;
   };
   shot.addEventListener('load', () => {
     if (shot.naturalWidth >= WIDTH) {
