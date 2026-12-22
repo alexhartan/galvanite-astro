@@ -75,7 +75,7 @@ export const check = {
   hint: 'Great, now tick at least one issue to get your free report.',
   urlHint: 'Great, please enter your website URL as well.',
   message: 'Anything else',
-  sent: 'Thank you! Your assessment will arrive in your inbox soon.',
+  sent: 'Thank you! Your assessment will soon be delivered to your inbox.',
   failed: 'Something went wrong. Please try again, or write to',
   contact: 'alex@galvanite.io',
   accessKey: '41e73341-1e75-4ef5-937f-0bec1e0b57fa',
