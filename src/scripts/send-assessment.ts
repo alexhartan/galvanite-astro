@@ -5,11 +5,12 @@ export interface Assessment {
   issues: string[];
   email: string;
   audit: boolean;
+  message: string;
 }
 
 export async function sendAssessment(
   accessKey: string,
-  { website, issues, email, audit }: Assessment,
+  { website, issues, email, audit, message }: Assessment,
 ) {
   if (!accessKey) return false;
   try {
@@ -26,6 +27,7 @@ export async function sendAssessment(
         replyto: email,
         Website: website,
         'Checked boxes': issues.map((issue) => `- ${issue}`).join('\n'),
+        'Anything else': message || undefined,
         'Work email': email,
         'Free technical audit': audit ? 'Yes' : 'No',
       }),

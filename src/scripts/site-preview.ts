@@ -222,6 +222,10 @@ export function initSitePreview(form: HTMLFormElement) {
         .map((box) => box.closest('label')?.textContent?.trim() ?? box.value),
       email: email.value.trim(),
       audit: checked('audit') ?? false,
+      message:
+        form
+          .querySelector<HTMLTextAreaElement>('[name="message"]')
+          ?.value.trim() ?? '',
     });
     button?.removeAttribute('aria-busy');
     failed.hidden = done;
