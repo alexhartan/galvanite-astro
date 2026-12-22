@@ -378,6 +378,8 @@
 
 @custom-variant field-error (&:has([aria-invalid='true']));
 @custom-variant issues-error (:where([data-issues-error]) &);
+@custom-variant has-issues (:where([data-site-preview]:has([name='issues']:checked)) &);
+@custom-variant site-added (:where([data-site-preview][data-submitted]) &);
 
 @utility mask-fade-y {
   mask-image: linear-gradient(
@@ -1343,6 +1345,12 @@
   container-type: inline-size;
   border-radius: calc(5 / 448 * 100%) / calc(5 / 296 * 100%);
   overflow: clip;
+}
+
+@utility laptop-prompt {
+  font-size: max(1rem, 5cqw);
+  line-height: 1.2;
+  margin-bottom: 0.7em;
 }
 
 @utility report-reveal {

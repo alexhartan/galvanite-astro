@@ -11,8 +11,10 @@ interface Props {
   id?: string;
   eyebrow: string;
   heading: string;
+  prompt: string;
+  steps: { start: string; website: string; issues: string };
 }
-const { id = 'fit', eyebrow, heading } = Astro.props;
+const { id = 'fit', eyebrow, heading, prompt, steps } = Astro.props;
 const checks = (await getCollection('checks')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -54,6 +56,16 @@ const checks = (await getCollection('checks')).sort(
               ))}
             </ul>
           </fieldset>
+          <p
+            aria-live="polite"
+            class="text-graphite/80 text-answer mt-4 pl-5 text-pretty site-added:has-issues:hidden"
+          >
+            <span class="has-issues:hidden site-added:hidden">
+              {steps.start}
+            </span>
+            <span class="hidden has-issues:inline">{steps.website}</span>
+            <span class="hidden site-added:inline">{steps.issues}</span>
+          </p>
           <div data-report class="report-reveal mt-4 pl-5 lg:pr-17">
             <InlineField
               id={`${id}-email`}
@@ -76,6 +88,7 @@ const checks = (await getCollection('checks')).sort(
         </div>
         <Laptop
           id={`${id}-url`}
+          prompt={prompt}
           issues={checks.map(({ id: key, data }) => ({ key, tag: data.tag }))}
           class="laptop-pull max-lg:mt-12 lg:col-start-2 lg:row-start-2 lg:self-start"
         />
