@@ -16,7 +16,7 @@ export const label = (id: SectionId) =>
 
 export const hero = {
   eyebrow: 'Brand & Web Partner for Data/AI',
-  lead: 'We make highly technical products',
+  lead: 'Making highly technical products',
   emphasis: 'feel inevitable',
   description:
     'A lean creative studio helping Seed to Series A startups make their product clear, compelling and easy to choose.',
