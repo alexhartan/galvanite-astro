@@ -1,6 +1,6 @@
 ---
 name: 'Konto'
-order: 10
+order: 13
 logo: ../../assets/clients/konto.svg
 hidden: true
 ---

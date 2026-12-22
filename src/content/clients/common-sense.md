@@ -1,5 +1,5 @@
 ---
 name: 'Common Sense'
-order: 2
+order: 4
 logo: ../../assets/clients/common-sense.svg
 ---

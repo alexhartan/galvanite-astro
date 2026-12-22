@@ -1,6 +1,6 @@
 ---
 name: 'Escomedia'
-order: 5
+order: 11
 logo: ../../assets/clients/escomedia.svg
 hidden: true
 ---
