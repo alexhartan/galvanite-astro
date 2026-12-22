@@ -48,6 +48,7 @@ const testimonials = (await getCollection('testimonials')).sort(
     </div>
     <Container class="@container">
       <div class="relative">
+        <div class="backdrop-blur-bar bg-space-950/50 absolute inset-y-0 -left-edge-bleed w-screen"></div>
         <div class="bg-line-dark absolute top-0 -left-edge-bleed h-px w-screen"></div>
         <div class="bg-line-dark absolute bottom-0 -left-edge-bleed h-px w-screen"></div>
         <GridMark inverted class="absolute top-0 left-0" />
@@ -67,7 +68,6 @@ const testimonials = (await getCollection('testimonials')).sort(
               <ul
                 class="flex shrink-0"
                 aria-hidden={copy === 1 ? 'true' : undefined}
-                inert={copy === 1}
               >
                 {testimonials.map(({ data }) => (
                   <li class="w-slide sm:w-slide-sm lg:w-slide-lg mr-20 shrink-0 lg:mr-32">
@@ -97,8 +97,9 @@ const testimonials = (await getCollection('testimonials')).sort(
                           <CtaButton
                             href={data.caseStudyHref}
                             variant="secondary"
+                            tabindex={copy === 1 ? -1 : undefined}
                             link="h-11 px-5 text-sm"
-                            class="relative transition-opacity motion-ui reveal-on-hover"
+                            class="relative transition-opacity motion-ui reveal-on-hover sm:mr-8"
                           >
                             Case Study
                           </CtaButton>
