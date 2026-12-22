@@ -367,6 +367,9 @@ export function initHeroScene(
 
   const content = hero?.querySelector<HTMLElement>('[data-hero-content]');
   const guide = document.querySelector<HTMLElement>('#intro [data-guide]');
+  const clipped = [
+    ...(content?.querySelectorAll<HTMLElement>('[data-hero-clip]') ?? []),
+  ];
   const measure = () => {
     if (fixed) {
       visible = true;
@@ -380,11 +383,14 @@ export function initHeroScene(
       const passed = window.scrollY / window.innerHeight;
       content.style.setProperty('--fade', clamp01(2 - passed * 2).toFixed(3));
       const edge = guide?.getBoundingClientRect().top ?? window.innerHeight;
-      const cut = content.getBoundingClientRect().bottom - edge;
-      content.style.setProperty(
-        'clip-path',
-        `inset(0 0 ${Math.max(0, cut).toFixed(1)}px 0)`,
+      const cuts = clipped.map(
+        (element) => element.getBoundingClientRect().bottom - edge,
       );
+      clipped.forEach((element, index) => {
+        const cut = cuts[index] ?? 0;
+        element.style.clipPath =
+          cut > 0 ? `inset(0 0 ${cut.toFixed(1)}px 0)` : '';
+      });
     }
     const height = window.innerHeight;
     const box = zone ? start?.getBoundingClientRect() : undefined;

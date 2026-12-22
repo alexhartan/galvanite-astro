@@ -45,7 +45,10 @@ const {
       data-hero-content
       class="relative flex h-full translate-y-(--shift) flex-col group-data-scene:invisible"
     >
-      <Container class="@container pt-nav opacity-(--fade) flex flex-1 flex-col justify-center max-lg:pt-56 lg:pb-4">
+      <Container
+        data-hero-clip
+        class="@container pt-nav opacity-(--fade) flex flex-1 flex-col justify-center max-lg:pt-56 lg:pb-4"
+      >
         <p class="text-sky mb-3.5 text-sm leading-snug font-normal lg:mb-4 caps">
           {eyebrow}
         </p>
@@ -76,12 +79,21 @@ const {
       </Container>
       <div class="relative overflow-x-clip">
         <Container class="pointer-events-none absolute inset-0">
-          <div class="backdrop-blur-bar absolute inset-y-0 left-gutter right-bleed"></div>
-          <div class="bg-space-950/50 absolute inset-y-0 left-gutter right-bleed"></div>
-          <div class="bg-grid/5 absolute inset-x-gutter top-0 h-px"></div>
+          <div
+            data-hero-clip
+            class="backdrop-blur-bar absolute inset-y-0 left-gutter right-bleed"
+          ></div>
+          <div
+            data-hero-clip
+            class="bg-space-950/33 absolute inset-y-0 left-gutter right-bleed"
+          ></div>
+          <div
+            data-hero-clip
+            class="bg-grid/5 absolute inset-x-gutter top-0 h-px"
+          ></div>
         </Container>
         {logos && (
-          <div class="relative opacity-50 pt-4 pb-6">
+          <div data-hero-clip class="relative opacity-50 pt-4 pb-6">
             <Container class="relative">
               <p class="text-frost text-2xs leading-snug font-normal caps">
                 Trusted by technical teams at:
