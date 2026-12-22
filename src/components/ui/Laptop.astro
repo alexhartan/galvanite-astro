@@ -1,10 +1,11 @@
 ---
 interface Props {
   id: string;
+  prompt: string;
   issues: { key: string; tag: string }[];
   class?: string;
 }
-const { id, issues, class: className } = Astro.props;
+const { id, prompt, issues, class: className } = Astro.props;
 ---
 
 <div data-laptop class:list={['group/laptop relative @container', className]}>
@@ -43,10 +44,10 @@ const { id, issues, class: className } = Astro.props;
       data-screen
       class="laptop-screen flex flex-col items-center justify-center"
     >
+      <label for={id} class="laptop-prompt text-ocean font-normal">
+        {prompt}
+      </label>
       <div class="laptop-field foil-border relative border-field-hint focus-within:border-sky motion-ui flex items-stretch border-2 bg-white transition-colors">
-        <label for={id} class="sr-only">
-          Company website
-        </label>
         <input
           id={id}
           type="text"
@@ -60,7 +61,7 @@ const { id, issues, class: className } = Astro.props;
         />
         <button
           type="submit"
-          class="laptop-go bg-field-hint focus-visible:outline-ocean motion-ui focus-ring peer-placeholder-shown:invisible peer-placeholder-shown:opacity-0 cursor-pointer font-semibold text-white caps transition hover:bg-sky"
+          class="laptop-go bg-field-hint focus-visible:outline-ocean motion-ui focus-ring peer-placeholder-shown:opacity-60 cursor-pointer font-semibold text-white caps transition hover:bg-sky"
         >
           Go
         </button>

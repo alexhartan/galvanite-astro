@@ -67,6 +67,13 @@ export const why = {
 export const check = {
   eyebrow: 'Brand & Website assessment',
   heading: 'Let’s see where the gap is',
+  prompt: 'Add your website',
+  steps: {
+    start:
+      'Tick what rings true and add your website. You’ll see the issues on your own homepage, then get a free report by email.',
+    website: 'Now add your website to see these issues on your homepage.',
+    issues: 'Now tick at least one issue to get your free report.',
+  },
 };
 
 export const faq = {
