@@ -1380,18 +1380,18 @@
 @utility laptop-screen {
   position: absolute;
   left: calc(76 / 601 * 100%);
-  top: calc(17 / 353 * 100%);
+  top: calc(17 / 337 * 100%);
   width: calc(448 / 601 * 100%);
-  height: calc(296 / 353 * 100%);
+  height: calc(280 / 337 * 100%);
   container-type: inline-size;
-  border-radius: calc(5 / 448 * 100%) / calc(5 / 296 * 100%);
+  border-radius: calc(5 / 448 * 100%) / calc(5 / 280 * 100%);
   overflow: clip;
 }
 
 @utility laptop-prompt {
   position: absolute;
   inset: 0 0 auto;
-  height: calc(32 / 296 * 100%);
+  height: calc(32 / 280 * 100%);
   display: flex;
   align-items: center;
   justify-content: center;
