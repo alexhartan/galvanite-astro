@@ -18,42 +18,6 @@
     "opacity": 100
   },
   {
-    "section": "contact",
-    "at": 1.3051912163191701,
-    "pose": {
-      "sunrise": 0.25,
-      "x": -0.48,
-      "y": 0.52,
-      "rotation": 169,
-      "zoom": 1
-    },
-    "stars": {
-      "x": 0,
-      "y": 0,
-      "rotation": 0,
-      "zoom": 1
-    },
-    "opacity": 100
-  },
-  {
-    "section": "faq",
-    "at": 0.35044798347385364,
-    "pose": {
-      "sunrise": 0,
-      "x": -1.19,
-      "y": 0.23,
-      "rotation": 180,
-      "zoom": 0.75
-    },
-    "stars": {
-      "x": 0,
-      "y": 0,
-      "rotation": 0,
-      "zoom": 1
-    },
-    "opacity": 100
-  },
-  {
     "section": "page",
     "at": 0.5,
     "pose": {
@@ -107,5 +71,60 @@
     },
     "opacity": 100,
     "instant": true
+  },
+  {
+    "section": "fit",
+    "at": 0.8133234700201931,
+    "pose": {
+      "sunrise": 0,
+      "x": -1.19,
+      "y": 0.23,
+      "rotation": 180,
+      "zoom": 0.75
+    },
+    "stars": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "zoom": 1
+    },
+    "opacity": 100
+  },
+  {
+    "section": "faq",
+    "at": 0.019918283963227784,
+    "pose": {
+      "sunrise": -0.12,
+      "x": -0.48,
+      "y": 0.52,
+      "rotation": 169,
+      "zoom": 1
+    },
+    "stars": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "zoom": 1
+    },
+    "opacity": 100,
+    "instant": true
+  },
+  {
+    "section": "contact",
+    "at": 0.154047968269052,
+    "pose": {
+      "sunrise": 0.2,
+      "x": -0.48,
+      "y": 0.52,
+      "rotation": 169,
+      "zoom": 1
+    },
+    "stars": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "zoom": 1
+    },
+    "opacity": 100
   }
 ]
