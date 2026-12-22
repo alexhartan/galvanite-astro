@@ -296,7 +296,7 @@
   );
   translate: -40% 0;
   transition: opacity 300ms var(--ease-out-soft);
-  animation: cta-shine 3s 0.5s infinite;
+  animation: cta-glint 4s 0.5s infinite;
   pointer-events: none;
   [data-cta]:hover & {
     opacity: 0;
@@ -312,6 +312,16 @@
     color-mix(in oklab, var(--color-white) 50%, transparent) 50%,
     transparent 58%
   );
+}
+@keyframes cta-glint {
+  0% {
+    translate: -40% 0;
+    animation-timing-function: var(--ease-in-soft);
+  }
+  25%,
+  to {
+    translate: 40% 0;
+  }
 }
 @keyframes cta-shine {
   0% {
