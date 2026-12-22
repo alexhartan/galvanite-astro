@@ -17,9 +17,9 @@ interface Props {
   stats: { value: string; label: string; href: string }[];
 }
 const { id = 'testimonials', label, heading, stats } = Astro.props;
-const testimonials = (await getCollection('testimonials')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const testimonials = (
+  await getCollection('testimonials', ({ data }) => !data.hidden)
+).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Section id={id} tone="dark" labelledby={`${id}-heading`}>
@@ -117,7 +117,7 @@ const testimonials = (await getCollection('testimonials')).sort(
     <div class="relative pt-4 pb-24 lg:pt-6 lg:pb-28">
       <SectionFrame inverted top={false} />
       <Container class="opacity-40">
-        <LogoMarquee class="mask-fade-x overflow-clip" large />
+        <LogoMarquee class="mask-fade-x overflow-clip" />
       </Container>
     </div>
   </div>

@@ -176,6 +176,7 @@ const testimonials = defineCollection({
       quote: z.string(),
       photo: image(),
       caseStudyHref: z.string().optional(),
+      hidden: z.boolean().default(false),
     }),
 });
 
@@ -186,7 +187,17 @@ const clients = defineCollection({
       name: z.string(),
       order: z.number(),
       logo: image(),
-      hidden: z.boolean().default(false),
+      placement: z
+        .array(z.enum(['hero', 'testimonials']))
+        .default(['hero', 'testimonials']),
+      highlight: z
+        .object({
+          text: z.string(),
+          href: z.string(),
+          x: z.number(),
+          y: z.number(),
+        })
+        .optional(),
     }),
 });
 

@@ -3,7 +3,7 @@ import { booking } from '../../data/home';
 import Container from '../ui/Container.astro';
 import CtaButton from '../ui/CtaButton.astro';
 import SplitHeading from '../ui/SplitHeading.astro';
-import LogoMarquee from '../ui/LogoMarquee.astro';
+import HeroLogos from '../ui/HeroLogos.astro';
 
 interface Props {
   eyebrow: string;
@@ -93,12 +93,12 @@ const {
           ></div>
         </Container>
         {logos && (
-          <div data-hero-clip class="relative opacity-50 pt-4 pb-6">
+          <div data-hero-clip class="relative pt-4 pb-6">
             <Container class="relative">
-              <p class="text-frost text-2xs leading-snug font-normal caps">
+              <p class="text-frost opacity-50 text-2xs leading-snug font-normal caps">
                 Trusted by technical teams at:
               </p>
-              <LogoMarquee class="mask-fade-x-soft bleed-r mt-1 overflow-clip" />
+              <HeroLogos class="mask-fade-x-soft bleed-r mt-1 overflow-clip motion-reduce:overflow-x-auto" />
             </Container>
           </div>
         )}
