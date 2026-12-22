@@ -51,7 +51,9 @@ export function initLogoMarquee(root: HTMLElement) {
     window.clearTimeout(timer);
     ease(0);
     if (link === active) return;
+    active?.removeAttribute('data-active');
     active = link;
+    link.setAttribute('data-active', '');
     text.textContent = link.dataset.logoText ?? '';
     card.href = link.href;
     if (!tip.matches(':popover-open')) tip.showPopover();
@@ -60,6 +62,7 @@ export function initLogoMarquee(root: HTMLElement) {
   const hide = () => {
     window.clearTimeout(timer);
     if (!active) return;
+    active.removeAttribute('data-active');
     active = null;
     tip.hidePopover();
   };
