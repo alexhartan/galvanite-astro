@@ -200,7 +200,7 @@
     color-mix(in oklab, var(--color-signal) 16%, transparent);
   --animate-marquee: marquee 120s linear infinite;
   --animate-marquee-slow: marquee 168s linear infinite;
-  --animate-marquee-quotes: marquee 90s linear infinite;
+  --animate-marquee-quotes: marquee 180s linear infinite;
   --animate-marquee-gallery: marquee 80s linear infinite;
   --animate-marquee-up: marquee-y 90s linear infinite;
   --animate-marquee-down: marquee-y 90s linear infinite reverse;
@@ -1042,9 +1042,14 @@
 }
 
 @utility hover-pause {
-  &:hover,
-  &:focus-within {
+  &:focus-within,
+  &[data-dragging] {
     animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    &:hover {
+      animation-play-state: paused;
+    }
   }
 }
 
