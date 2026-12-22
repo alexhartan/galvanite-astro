@@ -282,6 +282,37 @@
     transparent 58%
   );
 }
+@utility cta-glint {
+  position: absolute;
+  inset-block: 0;
+  left: -100%;
+  width: 300%;
+  background: linear-gradient(
+    135deg,
+    transparent 38%,
+    color-mix(in oklab, var(--color-white) 25%, transparent) 44%,
+    var(--color-white) 50%,
+    transparent 54%
+  );
+  translate: -40% 0;
+  transition: opacity 300ms var(--ease-out-soft);
+  animation: cta-shine 3s 0.5s infinite;
+  pointer-events: none;
+  [data-cta]:hover & {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+@utility cta-glint-fill {
+  background: linear-gradient(
+    135deg,
+    transparent 34%,
+    color-mix(in oklab, var(--color-white) 50%, transparent) 50%,
+    transparent 58%
+  );
+}
 @keyframes cta-shine {
   0% {
     translate: -40% 0;
