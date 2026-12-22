@@ -187,9 +187,7 @@ const clients = defineCollection({
       name: z.string(),
       order: z.number(),
       logo: image(),
-      placement: z
-        .array(z.enum(['hero', 'testimonials']))
-        .default(['hero', 'testimonials']),
+      hidden: z.boolean().default(false),
       highlight: z
         .object({
           text: z.string(),

@@ -85,6 +85,9 @@
   --text-benefit-xl: calc(var(--text-benefit) * 1.05);
   --text-benefit-xl--line-height: 1.04;
   --text-benefit-xl--letter-spacing: var(--tracking-snug);
+  --text-person: 0.9375rem;
+  --text-person--line-height: 1.4;
+  --text-role: 0.71875rem;
   --text-quote: 1.375rem;
   --text-quote--line-height: 1.4;
   --text-card: clamp(1.5094rem, 6.1525cqw, 2.7313rem);
@@ -194,7 +197,7 @@
   --shadow-cta-hover: 0 0 1rem -0.375rem
     color-mix(in oklab, var(--color-signal) 16%, transparent);
   --animate-marquee: marquee 185s linear infinite;
-  --animate-marquee-slow: marquee 168s linear infinite;
+  --animate-marquee-slow: marquee 224s linear infinite;
   --animate-marquee-quotes: marquee 144s linear infinite;
   --animate-marquee-gallery: marquee 80s linear infinite;
   --animate-marquee-up: marquee-y 90s linear infinite;
