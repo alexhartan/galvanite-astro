@@ -1,11 +1,14 @@
 ---
+import InfoNote from './InfoNote.astro';
+
 interface Props {
   id: string;
   prompt: string;
+  hint: string;
   issues: { key: string; tag: string }[];
   class?: string;
 }
-const { id, prompt, issues, class: className } = Astro.props;
+const { id, prompt, hint, issues, class: className } = Astro.props;
 ---
 
 <div data-laptop class:list={['group/laptop relative @container', className]}>
@@ -93,7 +96,7 @@ const { id, prompt, issues, class: className } = Astro.props;
       <li
         data-issue={key}
         aria-hidden="true"
-        class="border-issue/30 bg-issue-tint rounded-surface text-issue flex w-max items-center border font-bold whitespace-nowrap shadow-md"
+        class="border-issue/30 bg-issue-tint rounded-surface text-issue flex w-max items-center border font-bold whitespace-nowrap shadow-md/6"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" class="shrink-0">
           <path
@@ -112,4 +115,7 @@ const { id, prompt, issues, class: className } = Astro.props;
       </li>
     ))}
   </ul>
+  <InfoNote class="absolute top-4/5 left-0 -translate-y-1/2 has-issues:flex site-added:hidden">
+    {hint}
+  </InfoNote>
 </div>

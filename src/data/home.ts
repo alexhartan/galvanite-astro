@@ -72,7 +72,8 @@ export const check = {
   introMobile:
     'Check everything that applies, add your website URL below, and get your free Brand and Website Assessment delivered to your inbox.',
   prompt: 'Add your website URL',
-  hint: 'Now tick at least one issue to get your free report.',
+  hint: 'Great, now tick at least one issue to get your free report.',
+  urlHint: 'Great, please enter your website URL as well.',
 };
 
 export const faq = {
