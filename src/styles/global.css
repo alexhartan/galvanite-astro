@@ -177,6 +177,7 @@
   --spacing-slide-lg: calc(50cqi - 1.25rem);
   --spacing-triple: 300%;
 
+  --breakpoint-hang: 88rem;
   --breakpoint-rail: 98rem;
   --breakpoint-3xl: 100rem;
   --breakpoint-4xl: 120rem;
