@@ -13,7 +13,6 @@ interface Props {
   autocomplete?: HTMLAttributes<'input'>['autocomplete'];
   inputmode?: HTMLAttributes<'input'>['inputmode'];
   describedby?: string;
-  compact?: boolean;
 }
 const {
   id,
@@ -26,28 +25,30 @@ const {
   autocomplete,
   inputmode,
   describedby,
-  compact = false,
 } = Astro.props;
 ---
 
-<div class="border-line-control hover:border-sky/50 focus-within:border-sky field-error:border-alert/60 motion-ui flex rounded-xl flex-col gap-1.5 border bg-white p-1.5 transition-colors sm:flex-row">
-  <label for={id} class="sr-only">
-    {label}
-  </label>
-  <input
-    id={id}
-    type={type}
-    name={name}
-    required
-    aria-describedby={describedby}
-    autocomplete={autocomplete}
-    inputmode={inputmode}
-    placeholder={placeholder}
-    class="text-ocean placeholder:text-ocean/33 min-h-11 min-w-0 flex-1 bg-transparent px-4 text-2xl font-normal outline-none"
-  />
+<div class="flex flex-col gap-2 sm:flex-row">
+  <div class="border-line-control hover:border-sky/50 focus-within:border-sky field-error:border-alert/60 motion-ui flex rounded-lg border bg-white transition-colors sm:min-w-0 sm:flex-2">
+    <label for={id} class="sr-only">
+      {label}
+    </label>
+    <input
+      id={id}
+      type={type}
+      name={name}
+      required
+      aria-describedby={describedby}
+      autocomplete={autocomplete}
+      inputmode={inputmode}
+      placeholder={placeholder}
+      class="text-ocean placeholder:text-ocean/33 h-11 w-full bg-transparent px-3 text-2xl font-normal outline-none"
+    />
+  </div>
   <CtaButton
     loading={loading}
-    link={compact ? 'h-11 px-6 text-sm' : 'h-11 px-8 text-sm'}
+    class="sm:flex-1"
+    link="h-11 px-2 text-sm whitespace-nowrap"
   >
     {action}
   </CtaButton>
