@@ -1,3 +1,5 @@
+import { sendAssessment } from './send-assessment';
+
 const DOMAIN = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
 const SHOT = 'https://s.wordpress.com/mshots/v1/';
 const WIDTH = 1280;
@@ -94,9 +96,7 @@ export function initSitePreview(form: HTMLFormElement) {
   const coords = new Map<HTMLElement, Slot>();
 
   for (const box of boxes) {
-    const item = form.querySelector<HTMLElement>(
-      `[data-issue="${box.value}"]`,
-    );
+    const item = form.querySelector<HTMLElement>(`[data-issue="${box.value}"]`);
     if (item) {
       items.set(box, item);
       jitter.set(item, {
@@ -146,7 +146,9 @@ export function initSitePreview(form: HTMLFormElement) {
     const taken = new Set<number>();
 
     if (staying.length > 0) {
-      const current = staying.map((item) => coords.get(item) ?? { x: 50, y: 50 });
+      const current = staying.map(
+        (item) => coords.get(item) ?? { x: 50, y: 50 },
+      );
       const matched = matchClosest(current, targets);
       staying.forEach((item, i) => {
         const index = matched[i]!;
@@ -202,6 +204,32 @@ export function initSitePreview(form: HTMLFormElement) {
     }
     if (tries++ < 10) timer = window.setTimeout(load, 3000);
   });
+  const fields = form.querySelector<HTMLElement>('[data-report-fields]');
+  const sent = form.querySelector<HTMLElement>('[data-report-sent]');
+  const failed = form.querySelector<HTMLElement>('[data-report-failed]');
+  const send = async (button: HTMLElement | null) => {
+    if (!email || !fields || !sent || !failed) return;
+    if (button?.hasAttribute('aria-busy')) return;
+    const checked = (name: string) =>
+      form.querySelector<HTMLInputElement>(`[name="${name}"]`)?.checked;
+    if (checked('botcheck')) return;
+    failed.hidden = true;
+    button?.setAttribute('aria-busy', 'true');
+    const done = await sendAssessment(form.dataset.accessKey ?? '', {
+      website: target,
+      issues: boxes
+        .filter((box) => box.checked)
+        .map((box) => box.closest('label')?.textContent?.trim() ?? box.value),
+      email: email.value.trim(),
+      audit: checked('audit') ?? false,
+    });
+    button?.removeAttribute('aria-busy');
+    failed.hidden = done;
+    if (!done) return;
+    fields.hidden = true;
+    sent.hidden = false;
+    sent.focus({ preventScroll: true });
+  };
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (
@@ -212,6 +240,7 @@ export function initSitePreview(form: HTMLFormElement) {
       const valid = email.checkValidity() && email.value.trim() !== '';
       email.setAttribute('aria-invalid', String(!valid));
       if (!valid) email.focus();
+      else void send(event.submitter);
       return;
     }
     const value = url.value.trim();

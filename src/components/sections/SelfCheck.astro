@@ -17,6 +17,10 @@ interface Props {
   introMobile: string;
   hint: string;
   urlHint: string;
+  sent: string;
+  failed: string;
+  contact: string;
+  accessKey: string;
 }
 const {
   id = 'fit',
@@ -27,6 +31,10 @@ const {
   introMobile,
   hint,
   urlHint,
+  sent,
+  failed,
+  contact,
+  accessKey,
 } = Astro.props;
 const checks = (await getCollection('checks')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -39,6 +47,7 @@ const checks = (await getCollection('checks')).sort(
       <form
         novalidate
         data-site-preview
+        data-access-key={accessKey}
         class="group/assess grid gap-x-20 lg:grid-cols-2"
       >
         <hgroup class="pb-6">
@@ -75,27 +84,52 @@ const checks = (await getCollection('checks')).sort(
               ))}
             </ul>
           </fieldset>
-          <InfoNote class="mt-4 ml-5 site-added:flex site-added:has-issues:hidden">
+          <InfoNote class="mt-4 ml-5 hidden site-added:flex site-added:has-issues:hidden">
             {hint}
           </InfoNote>
           <div data-report class="report-reveal mt-4 pl-5 lg:pr-17">
-            <InlineField
-              id={`${id}-email`}
-              name="email"
-              type="email"
-              label="Work email"
-              placeholder="email@yourwebsite.com"
-              autocomplete="email"
-              inputmode="email"
-              action="Get the Report"
-              compact
-            />
-            <label class="group mt-0.5 flex min-h-11 w-fit cursor-pointer items-center gap-2.5">
-              <Checkbox name="audit" value="yes" size="sm" checked />
-              <span class="text-ocean text-base font-normal">
-                Free technical audit (Performance, SEO, AEO & Accessibility)
-              </span>
-            </label>
+            <div data-report-fields>
+              <InlineField
+                id={`${id}-email`}
+                name="email"
+                type="email"
+                label="Work email"
+                placeholder="email@yourwebsite.com"
+                autocomplete="email"
+                inputmode="email"
+                action="Get the Report"
+                loading="Sending..."
+                compact
+              />
+              <label class="group mt-0.5 flex min-h-11 w-fit cursor-pointer items-center gap-2.5">
+                <Checkbox name="audit" value="yes" size="sm" checked />
+                <span class="text-ocean text-base font-normal">
+                  Free technical audit (Performance, SEO, AEO & Accessibility)
+                </span>
+              </label>
+              <input
+                type="checkbox"
+                name="botcheck"
+                tabindex="-1"
+                aria-hidden="true"
+                class="hidden"
+              />
+              <p
+                data-report-failed
+                role="alert"
+                hidden
+                class="text-alert mt-2 text-sm"
+              >
+                {failed}{' '}
+                <a href={`mailto:${contact}`} class="underline">
+                  {contact}
+                </a>
+                .
+              </p>
+            </div>
+            <div data-report-sent tabindex="-1" hidden class="outline-none">
+              <InfoNote class="flex">{sent}</InfoNote>
+            </div>
           </div>
         </div>
         <Laptop
