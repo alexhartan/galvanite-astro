@@ -1348,9 +1348,13 @@
 }
 
 @utility laptop-prompt {
-  font-size: max(1rem, 5cqw);
-  line-height: 1.2;
-  margin-bottom: 0.7em;
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(32 / 296 * 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: max(0.75rem, 3cqw);
 }
 
 @utility report-reveal {

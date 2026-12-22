@@ -155,7 +155,7 @@ next:
   heading: 'How Quotient’s rebrand led to a successful exit in under two months'
   body: 'Quotient had a breakthrough product, but their website and brand told a fraction of that story. We sharpened their positioning, their brand and website, giving the product the spotlight it deserves.'
   note: 'Acquired by Databricks, 2 months after the revamp'
-  href: work/quotient/
+  href: '#work'
   picture:
     image: ../../assets/case-studies/tobiko/next-quotient.jpg
     alt: 'The new Quotient website on a laptop between rocks: “Expanding the frontiers of AI reliability”'

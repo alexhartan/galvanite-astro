@@ -30,7 +30,10 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
       <GridMark class="left-gutter absolute top-0" />
     </Container>
     <Container class="pb-24 lg:pb-32">
-      <div data-cover class="relative aspect-16/7 overflow-clip rounded-2xl">
+      <div
+        data-cover
+        class="vt-case relative aspect-16/7 overflow-clip rounded-2xl"
+      >
         <Picture
           src={cover.image}
           alt={cover.alt}
@@ -66,5 +69,6 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
 </Section>
 
 <script>
+  import '../../scripts/case-transition';
   import '../../scripts/parallax';
 </script>
