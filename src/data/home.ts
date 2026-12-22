@@ -68,9 +68,9 @@ export const check = {
   eyebrow: 'Brand & Website assessment',
   heading: 'Let’s see where the gap is',
   intro:
-    'Check all the things that ring true and add your website URL on the right to get your free Brand and Website Assessment in your inbox.',
+    'Check everything that applies, add your website URL on the right, and get your free Brand and Website Assessment delivered to your inbox.',
   introMobile:
-    'Check all the things that ring true and add your website URL below to get your free Brand and Website Assessment in your inbox.',
+    'Check everything that applies, add your website URL below, and get your free Brand and Website Assessment delivered to your inbox.',
   prompt: 'Add your website URL',
   hint: 'Now tick at least one issue to get your free report.',
 };
