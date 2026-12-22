@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  placeholder?: string;
+  maxlength?: number;
+}
+const { id, name, label, placeholder, maxlength = 2000 } = Astro.props;
+---
+
+<div class="border-line-control hover:border-sky/50 focus-within:border-sky motion-ui flex rounded-xl border bg-white p-1.5 transition-colors">
+  <label for={id} class="sr-only">
+    {label}
+  </label>
+  <textarea
+    id={id}
+    name={name}
+    rows="2"
+    maxlength={maxlength}
+    placeholder={placeholder}
+    class="text-ocean placeholder:text-ocean/33 field-sizing-content max-h-52 min-h-11.5 min-w-0 flex-1 resize-none bg-transparent px-4 py-1.75 text-2xl font-normal outline-none"
+  ></textarea>
+</div>
