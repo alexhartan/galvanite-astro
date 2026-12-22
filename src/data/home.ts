@@ -77,7 +77,7 @@ export const check = {
   sent: 'Thank you! Your assessment will arrive in your inbox soon.',
   failed: 'Something went wrong. Please try again, or write to',
   contact: 'alex@galvanite.io',
-  accessKey: '',
+  accessKey: '41e73341-1e75-4ef5-937f-0bec1e0b57fa',
 };
 
 export const faq = {
