@@ -44,7 +44,7 @@ const answer =
       <div class="pt-33 pb-30 lg:py-40">
         <h3 class="text-assess text-ocean pb-3 font-normal">{heading}</h3>
         <div class="relative grid gap-x-8 gap-y-12 px-4 lg:grid-cols-12">
-          <div class="bg-line absolute top-0 -left-page-bleed h-px w-screen"></div>
+          <div class="bg-line absolute top-0 -left-edge-bleed h-px w-screen"></div>
           <GridMark class="absolute top-0 left-0" />
           <div class="grid lg:col-span-7">
             <ul role="list" class="col-start-1 row-start-1">
@@ -52,7 +52,7 @@ const answer =
                 <li class="group before:bg-line relative first:before:hidden has-open:z-10 before:absolute before:inset-x-2 before:top-0 before:h-px pointer-fine:hover:z-20">
                   <div
                     aria-hidden="true"
-                    class="rounded-surface bg-white motion-ui pointer-events-none absolute inset-x-0 top-0 -bottom-px border border-ink/20 opacity-0 transition-opacity group-has-open:opacity-100 pointer-fine:group-hover:opacity-100"
+                    class="rounded-surface bg-white motion-ui pointer-events-none absolute inset-x-0 top-0 -bottom-px border border-line opacity-0 transition-opacity group-has-open:opacity-100 pointer-fine:group-hover:opacity-100"
                   />
                   <details name="faq" class="details-expand relative">
                     <summary class={question}>{data.question}</summary>
