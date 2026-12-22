@@ -1,14 +1,11 @@
 ---
-import InfoNote from './InfoNote.astro';
-
 interface Props {
   id: string;
   prompt: string;
-  hint: string;
   issues: { key: string; tag: string }[];
   class?: string;
 }
-const { id, prompt, hint, issues, class: className } = Astro.props;
+const { id, prompt, issues, class: className } = Astro.props;
 ---
 
 <div data-laptop class:list={['group/laptop relative @container', className]}>
@@ -18,11 +15,12 @@ const { id, prompt, hint, issues, class: className } = Astro.props;
       viewBox="0 0 601 337"
       fill="none"
       stroke-width="1.5"
-      class="text-field-hint block w-full stroke-field-hint/55"
+      class="text-field-hint block w-full overflow-visible stroke-field-hint/85"
     >
       <path
         d="M61 311V17A16 16 0 0 1 77 1h446a16 16 0 0 1 16 16v294"
-        class="fill-ocean-50"
+        stroke-width="3"
+        class="fill-ocean-50/40"
       />
       <rect x="76" y="17" width="448" height="280" rx="5" class="fill-white" />
       <path
@@ -39,7 +37,8 @@ const { id, prompt, hint, issues, class: className } = Astro.props;
       <path d="M61 311h478l61 11H1Z" class="fill-field-hint/35" />
       <path
         d="M1 322h599v7a7 7 0 0 1-7 7H8a7 7 0 0 1-7-7Z"
-        class="fill-ocean-50"
+        stroke-width="3"
+        class="fill-ocean-50/40"
       />
       <path d="M263 322v2a2.5 2.5 0 0 0 2.5 2.5h81a2.5 2.5 0 0 0 2.5-2.5v-2" />
     </svg>
@@ -50,7 +49,7 @@ const { id, prompt, hint, issues, class: className } = Astro.props;
       <label for={id} class="laptop-prompt text-sky font-semibold">
         {prompt}
       </label>
-      <div class="laptop-field foil-border relative border-field-hint focus-within:border-sky motion-ui flex items-stretch border-2 bg-white transition-colors">
+      <div class="laptop-field border-field-hint focus-within:border-sky motion-ui relative flex border bg-white transition-colors">
         <input
           id={id}
           type="text"
@@ -62,11 +61,26 @@ const { id, prompt, hint, issues, class: className } = Astro.props;
           aria-describedby={`${id}-error`}
           class="peer text-field-text placeholder:text-field-hint min-w-0 flex-1 bg-transparent font-light outline-none"
         />
+        <span
+          aria-hidden="true"
+          class="pulse-rings invisible opacity-0 peer-placeholder-shown:visible peer-placeholder-shown:opacity-100"
+        ></span>
         <button
           type="submit"
-          class="laptop-go bg-field-hint focus-visible:outline-ocean motion-ui focus-ring peer-placeholder-shown:opacity-60 cursor-pointer font-semibold text-white caps transition hover:bg-sky"
+          aria-label="Go"
+          class="laptop-go text-azure-deep hover:text-ocean peer-placeholder-shown:text-field-hint focus-visible:outline-ocean motion-ui focus-ring rounded-control relative flex cursor-pointer items-center justify-center transition-colors"
         >
-          Go
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 12h18m-8-8 8 8-8 8" />
+          </svg>
         </button>
       </div>
       <p
@@ -115,7 +129,4 @@ const { id, prompt, hint, issues, class: className } = Astro.props;
       </li>
     ))}
   </ul>
-  <InfoNote class="absolute hidden top-4/5 sm:top-17/25 left-0 -translate-y-1/2 has-issues:flex site-added:hidden">
-    {hint}
-  </InfoNote>
 </div>

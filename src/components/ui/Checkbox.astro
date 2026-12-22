@@ -4,21 +4,29 @@ interface Props {
   value: string;
   size?: 'md' | 'sm';
   checked?: boolean;
+  pulse?: number;
 }
-const { name, value, size = 'md', checked = false } = Astro.props;
+const { name, value, size = 'md', checked = false, pulse } = Astro.props;
 const box = size === 'sm' ? 'size-4' : 'size-6';
 ---
 
 <span
   class:list={['relative flex shrink-0', size === 'sm' ? 'size-4' : 'size-6']}
 >
+  {pulse !== undefined && (
+    <span
+      aria-hidden="true"
+      class="pulse-rings pulse-rings-sm rounded-control has-issues:invisible has-issues:opacity-0"
+      style={`--delay: -${pulse}ms`}
+    />
+  )}
   <input
     type="checkbox"
     name={name}
     value={value}
     checked={checked}
     class:list={[
-      'peer border-2 border-line-control group-hover:border-glacier checked:border-glacier focus-visible:outline-ocean rounded-control motion-ui focus-ring cursor-pointer appearance-none bg-white transition-colors',
+      'peer relative border-2 border-line-control group-hover:border-glacier checked:border-glacier focus-visible:outline-ocean rounded-control motion-ui focus-ring cursor-pointer appearance-none bg-white transition-colors',
       box,
     ]}
   />
