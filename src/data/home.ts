@@ -74,6 +74,10 @@ export const check = {
   prompt: 'Add your website URL',
   hint: 'Great, now tick at least one issue to get your free report.',
   urlHint: 'Great, please enter your website URL as well.',
+  sent: 'Thank you! Your assessment will arrive in your inbox soon.',
+  failed: 'Something went wrong. Please try again, or write to',
+  contact: 'alex@galvanite.io',
+  accessKey: '',
 };
 
 export const faq = {
