@@ -37,7 +37,7 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
       <GridMark inverted class="absolute -top-px left-gutter" />
     </Container>
     <Container class="@container py-20">
-      <p class="font-heading text-headline lg:text-footer font-extralight text-balance text-white lg:w-1/2 lg:text-wrap">
+      <p class="text-headline lg:text-footer font-extralight text-balance text-white lg:w-1/2 lg:text-wrap">
         {statement.map(({ text, strong }) =>
           strong ? <strong class="font-medium">{text}</strong> : text,
         )}
@@ -49,7 +49,7 @@ const { statement, cta, email, linkedin, copyright } = Astro.props;
       </div>
     </Container>
     <Container class="pb-20">
-      <p class="text-glacier text-sm">{copyright}</p>
+      <p class="text-glacier text-sm font-extralight">{copyright}</p>
       <div class="text-glacier -ml-1.5 mt-2 flex gap-1">
         <a
           href={linkedin}
