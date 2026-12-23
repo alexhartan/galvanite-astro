@@ -57,7 +57,10 @@ const logoHeight = data.logo
         />
       )}
       <div class="case-meta text-white">
-        <p data-rotator class="case-reveal case-stats grid leading-tight">
+        <p
+          data-rotator
+          class="case-reveal case-stats grid leading-tight font-medium"
+        >
           {data.stats.map((stat, i) => (
             <span
               data-active={i === 0 ? '' : undefined}
