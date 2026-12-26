@@ -256,6 +256,7 @@ export function initSitePreview(form: HTMLFormElement) {
     }
     setError(false);
     form.dataset.submitted = '';
+    if (!boxes.some((box) => box.checked)) form.dataset.nudge = '';
     window.clearTimeout(timer);
     tries = 0;
     target = /^https?:\/\//i.test(value) ? value : `https://${value}`;
