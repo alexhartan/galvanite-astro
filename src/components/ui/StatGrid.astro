@@ -81,14 +81,18 @@ const motion = 'motion-ui duration-350 ease-premium';
 
 <script>
   import { reducedMotion } from '../../scripts/env';
+  import { initGem } from '../../scripts/gem';
 
   if (!reducedMotion.matches) {
+    const gem = document.querySelector<SVGGElement>('[data-gem]');
+    const playGem = gem && initGem(gem);
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ isIntersecting, target }) => {
           if (!isIntersecting) return;
           (target as HTMLElement).dataset.stat = 'play';
           observer.unobserve(target);
+          if (target.contains(gem)) playGem?.();
         }),
       { threshold: 0.6 },
     );
