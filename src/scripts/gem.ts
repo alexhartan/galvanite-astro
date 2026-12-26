@@ -1,5 +1,5 @@
-const DURATION = 1500;
-const TURN = -Math.PI / 2;
+const REVEAL = { duration: 1500, from: -Math.PI / 2 };
+const SPIN = { duration: 1400, from: -Math.PI * 2 };
 const CENTER = 33.375;
 const MIDDLE = 25;
 const GIRDLE = 33.375;
@@ -11,6 +11,7 @@ const TABLE_LEAN = (3.7 * Math.PI) / 180;
 
 const grow = (t: number) => 1 - (1 - t) ** 4;
 const turn = (t: number) => 1 - (1 - t) ** 2;
+const spin = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 const path = (points: number[][]) =>
   `M${points.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L')}Z`;
 
@@ -76,30 +77,40 @@ export function initGem(gem: SVGGElement) {
   const cuts = gem.querySelector<SVGPathElement>('[data-gem-cuts]')!;
   const still = shape.getAttribute('d')!;
   const place = gem.getAttribute('transform')!;
-  const paint = (t: number) => {
-    const drawn = gemAt(TURN * (1 - turn(t)));
+  let busy = true;
+  const paint = (angle: number, scale: number) => {
+    const drawn = gemAt(angle);
     shape.setAttribute('d', drawn.outline);
+    shape.setAttribute('mask', 'url(#gem-mask)');
     cuts.setAttribute('d', drawn.cuts);
     gem.setAttribute(
       'transform',
-      `${place} translate(${CENTER} ${MIDDLE}) scale(${grow(t)}) translate(${-CENTER} ${-MIDDLE})`,
+      `${place} translate(${CENTER} ${MIDDLE}) scale(${scale}) translate(${-CENTER} ${-MIDDLE})`,
     );
   };
-  shape.setAttribute('mask', 'url(#gem-mask)');
-  paint(0);
-  return () => {
+  const run = (duration: number, draw: (t: number) => void) => {
+    busy = true;
     const start = performance.now();
     const step = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / DURATION));
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
       if (t < 1) {
-        paint(t);
+        draw(t);
         requestAnimationFrame(step);
         return;
       }
       shape.setAttribute('d', still);
       shape.removeAttribute('mask');
       gem.setAttribute('transform', place);
+      busy = false;
     };
     requestAnimationFrame(step);
+  };
+  paint(REVEAL.from, 0);
+  return {
+    reveal: () =>
+      run(REVEAL.duration, (t) => paint(REVEAL.from * (1 - turn(t)), grow(t))),
+    spin: () => {
+      if (!busy) run(SPIN.duration, (t) => paint(SPIN.from * (1 - spin(t)), 1));
+    },
   };
 }
