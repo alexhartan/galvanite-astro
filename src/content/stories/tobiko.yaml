@@ -10,7 +10,7 @@ hero:
   facts:
     - { label: Product, value: "Data Transformation\nPlatform" }
     - { label: Stage, value: "Post-PMF,\nSeries A Funding" }
-    - { label: Engagement, value: "Positioning &\nFull Website" }
+    - { label: Engagement, value: "Positioning &\nMarketing Website" }
     - { label: Timeline, value: 12 Weeks }
     - { label: Today, value: "Acquired by\nFivetran", strong: true }
 before:

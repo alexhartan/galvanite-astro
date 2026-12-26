@@ -1,5 +1,4 @@
 ---
-import type { Stat } from '../../data/home';
 import CtaButton from '../ui/CtaButton.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
@@ -15,7 +14,7 @@ interface Props {
   id?: string;
   label: string;
   heading: string;
-  stats: Stat[];
+  stats: { value: string; label: string; href: string }[];
 }
 const { id = 'testimonials', label, heading, stats } = Astro.props;
 const testimonials = (

@@ -1,10 +1,9 @@
 ---
-import type { Stat } from '../../data/home';
 import ColumnLines from './ColumnLines.astro';
-import StatIcon from './StatIcon.astro';
+import SparkIcon from './SparkIcon.astro';
 
 interface Props {
-  stats: Stat[];
+  stats: { value: string; label: string; href: string }[];
 }
 const { stats } = Astro.props;
 const motion = 'motion-ui duration-350 ease-premium';
@@ -20,16 +19,15 @@ const motion = 'motion-ui duration-350 ease-premium';
     mark="z-20"
   />
   <ul role="list" class="grid sm:grid-cols-3">
-    {stats.map(({ icon, value, label, href }) => (
+    {stats.map(({ value, label, href }) => (
       <li class="relative">
         <a
           href={`${import.meta.env.BASE_URL}${href}`}
           class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip rounded-lg px-8 pt-31.25 pb-10 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
         >
-          <StatIcon
-            name={icon}
+          <SparkIcon
             class:list={[
-              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-11.5 left-8 size-12 origin-bottom-left transition group-hover:scale-110 group-focus-visible:scale-110 lg:left-12.5',
+              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-11.5 left-8 size-spark transition group-hover:scale-125 group-focus-visible:scale-125 lg:left-12.5',
               motion,
             ]}
           />

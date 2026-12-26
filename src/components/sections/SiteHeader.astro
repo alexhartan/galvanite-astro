@@ -12,8 +12,10 @@ interface Props {
 const { ctaHref = booking, clear = false } = Astro.props;
 const links = [
   { href: `${import.meta.env.BASE_URL}#work`, label: 'Work' },
-  { href: `${import.meta.env.BASE_URL}#engagements`, label: 'Pricing' },
   { href: `${import.meta.env.BASE_URL}#why`, label: 'Why Galvanite' },
+  { href: `${import.meta.env.BASE_URL}#engagements`, label: 'Engagements' },
+  { href: `${import.meta.env.BASE_URL}#fit`, label: 'Assessment' },
+  { href: `${import.meta.env.BASE_URL}#faq`, label: 'FAQ' },
   { href: `${import.meta.env.BASE_URL}#contact`, label: 'Contact' },
 ];
 ---
@@ -46,9 +48,9 @@ const links = [
     >
       <Logo />
     </a>
-    <div class="absolute top-0 right-gutter -mt-0.5 flex items-center gap-6 md:gap-9 lg:gap-12 ease-premium transition-opacity duration-600 group-data-case:opacity-0 motion-reduce:transition-none">
+    <div class="absolute top-0 right-gutter -mt-0.5 flex items-center gap-6 md:gap-5 lg:gap-12 ease-premium transition-opacity duration-600 group-data-case:opacity-0 motion-reduce:transition-none">
       <nav aria-label="Main" class="pointer-events-auto max-md:hidden">
-        <ul role="list" class="flex gap-9 lg:gap-12">
+        <ul role="list" class="flex gap-5 lg:gap-12">
           {links.map(({ href, label }) => (
             <li>
               <a

@@ -1,5 +1,5 @@
 ---
-name: Positioning & Full Website
+name: Positioning & Marketing Website
 order: 2
 tier: featured
 audience: For teams whose website no longer matches their product and their ambitions.
