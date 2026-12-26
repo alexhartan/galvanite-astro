@@ -29,7 +29,9 @@ const motion = 'motion-ui duration-350 ease-premium';
           <StatIcon
             name={icon}
             class:list={[
-              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-14 left-8 size-15 origin-bottom-left transition group-hover:-translate-y-2.5 group-hover:scale-110 group-focus-visible:-translate-y-2.5 group-focus-visible:scale-110 lg:left-12.5',
+              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-14 left-8 size-15 origin-bottom-left transition group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
+              icon !== 'value' &&
+                'group-hover:scale-110 group-focus-visible:scale-110',
               motion,
             ]}
           />
@@ -85,14 +87,19 @@ const motion = 'motion-ui duration-350 ease-premium';
 
   if (!reducedMotion.matches) {
     const gem = document.querySelector<SVGGElement>('[data-gem]');
-    const playGem = gem && initGem(gem);
+    const motion = gem && initGem(gem);
+    const card = gem?.closest('a');
+    card?.addEventListener('mouseenter', () => motion?.spin());
+    card?.addEventListener('focus', () => {
+      if (card.matches(':focus-visible')) motion?.spin();
+    });
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ isIntersecting, target }) => {
           if (!isIntersecting) return;
           (target as HTMLElement).dataset.stat = 'play';
           observer.unobserve(target);
-          if (target.contains(gem)) playGem?.();
+          if (target.contains(gem)) motion?.reveal();
         }),
       { threshold: 0.6 },
     );
