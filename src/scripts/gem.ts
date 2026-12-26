@@ -1,13 +1,15 @@
 const REVEAL = { duration: 1500, from: -Math.PI / 2 };
-const SPIN = { duration: 1400, from: -Math.PI };
+const SPIN = { duration: 1400, from: (-Math.PI * 2) / 3 };
 const CENTER = 33.375;
 const MIDDLE = 25;
 const GIRDLE = 33.375;
 const TABLE = 16.6875;
-const SIDES = [0, 1].flatMap((half) =>
-  [25, 90, 155].map((angle) => ((angle + half * 180) * Math.PI) / 180),
+const SIDES = Array.from(
+  { length: 6 },
+  (_, index) => ((30 + index * 60) * Math.PI) / 180,
 );
-const TABLE_LEAN = (3.7 * Math.PI) / 180;
+const bend = (angle: number, amount: number) =>
+  angle - amount * Math.sin(2 * angle);
 
 const grow = (t: number) => 1 - (1 - t) ** 4;
 const turn = (t: number) => 1 - (1 - t) ** 2;
@@ -16,12 +18,12 @@ const path = (points: number[][]) =>
   `M${points.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L')}Z`;
 
 export function gemAt(angle: number) {
-  const corners = SIDES.map((side, index) => {
-    const lean = [TABLE_LEAN, 0, -TABLE_LEAN][index % 3];
+  const corners = SIDES.map((side) => {
+    const edge = bend(side + angle, 0.1);
     return {
-      x: GIRDLE * Math.sin(side + angle),
-      top: TABLE * Math.sin(side + lean + angle),
-      front: Math.cos(side + angle) > 0,
+      x: GIRDLE * Math.sin(edge),
+      top: TABLE * Math.sin(bend(side + angle, 0.026)),
+      front: Math.cos(edge) > 0,
     };
   });
   const reach = (values: number[]) => [
