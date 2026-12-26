@@ -31,30 +31,20 @@ export const mission = {
   ],
 };
 
-export interface Stat {
-  icon: 'exits' | 'days' | 'search';
-  value: string;
-  label: string;
-  href: string;
-}
-
-export const wins: { heading: string; stats: Stat[] } = {
+export const wins = {
   heading: 'Recent Client Wins',
   stats: [
     {
-      icon: 'exits',
       value: '$120M+',
       label: 'Combined value of client exits,\nlast 2 years',
       href: 'case-study/tobiko/',
     },
     {
-      icon: 'days',
       value: '60 days',
       label: 'From rebrand and launch\nto successful exit',
       href: '#work',
     },
     {
-      icon: 'search',
       value: '3.62x',
       label: 'Boost in organic search traffic,\nwithin two months',
       href: '#work',
