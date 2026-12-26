@@ -8,11 +8,11 @@ interface Props {
 const { name, class: className } = Astro.props;
 const blades = [
   {
-    open: '0 -5px',
+    squeeze: '5px',
     d: 'M16.104 0.669C16.928 -0.564 18.851 0.02 18.851 1.503L18.851 25.196C18.851 26.025 18.179 26.696 17.351 26.696H1.503C0.303 26.696 -0.411 25.359 0.256 24.362L16.104 0.669Z',
   },
   {
-    open: '0 5px',
+    squeeze: '-5px',
     d: 'M11.535 46.456C10.711 47.688 8.788 47.105 8.788 45.622L8.788 21.928C8.788 21.1 9.46 20.428 10.288 20.428H26.137C27.336 20.428 28.05 21.766 27.383 22.762L11.535 46.456Z',
   },
 ];
@@ -54,8 +54,8 @@ const blades = [
       >
         <path fill="white" d="M-1-1H51V41H-1Z" />
         <g transform="translate(25.1 20)" stroke="black" stroke-width="8">
-          {blades.map(({ open, d }) => (
-            <g class="icon-blade" style={`--open: ${open}`}>
+          {blades.map(({ squeeze, d }) => (
+            <g class="icon-blade" style={`--squeeze: ${squeeze}`}>
               <path fill="black" transform="translate(-13.8 -23.6)" d={d} />
             </g>
           ))}
@@ -69,8 +69,8 @@ const blades = [
         />
       </g>
       <g transform="translate(25.1 20)">
-        {blades.map(({ open, d }) => (
-          <g class="icon-blade" style={`--open: ${open}`}>
+        {blades.map(({ squeeze, d }) => (
+          <g class="icon-blade" style={`--squeeze: ${squeeze}`}>
             <path transform="translate(-13.8 -23.6)" d={d} />
           </g>
         ))}
