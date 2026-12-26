@@ -29,9 +29,7 @@ const motion = 'motion-ui duration-350 ease-premium';
           <StatIcon
             name={icon}
             class:list={[
-              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-14 left-8 size-15 origin-bottom-left transition group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
-              icon !== 'value' &&
-                'group-hover:scale-110 group-focus-visible:scale-110',
+              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-14 left-8 size-15 transition group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
               motion,
             ]}
           />
@@ -88,11 +86,6 @@ const motion = 'motion-ui duration-350 ease-premium';
   if (!reducedMotion.matches) {
     const gem = document.querySelector<SVGGElement>('[data-gem]');
     const motion = gem && initGem(gem);
-    const card = gem?.closest('a');
-    card?.addEventListener('mouseenter', () => motion?.spin());
-    card?.addEventListener('focus', () => {
-      if (card.matches(':focus-visible')) motion?.spin();
-    });
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ isIntersecting, target }) => {
@@ -105,6 +98,25 @@ const motion = 'motion-ui duration-350 ease-premium';
     );
     document.querySelectorAll<HTMLElement>('[data-stat]').forEach((stat) => {
       stat.dataset.stat = 'wait';
+      const animate = () => {
+        if (stat.contains(gem)) motion?.spin();
+        else if (
+          !stat
+            .getAnimations({ subtree: true })
+            .some((animation) =>
+              (animation as CSSAnimation).animationName?.startsWith('icon-'),
+            )
+        )
+          stat.dataset.statHover = '';
+      };
+      stat.addEventListener('animationend', ({ animationName }) => {
+        if (animationName.startsWith('icon-hover'))
+          delete stat.dataset.statHover;
+      });
+      stat.addEventListener('mouseenter', animate);
+      stat.addEventListener('focusin', () => {
+        if (stat.querySelector(':focus-visible')) animate();
+      });
       observer.observe(stat);
     });
   }
