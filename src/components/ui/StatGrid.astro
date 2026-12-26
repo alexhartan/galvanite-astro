@@ -1,9 +1,10 @@
 ---
+import type { Stat } from '../../data/home';
 import ColumnLines from './ColumnLines.astro';
-import SparkIcon from './SparkIcon.astro';
+import StatIcon from './StatIcon.astro';
 
 interface Props {
-  stats: { value: string; label: string; href: string }[];
+  stats: Stat[];
 }
 const { stats } = Astro.props;
 const motion = 'motion-ui duration-350 ease-premium';
@@ -19,15 +20,16 @@ const motion = 'motion-ui duration-350 ease-premium';
     mark="z-20"
   />
   <ul role="list" class="grid sm:grid-cols-3">
-    {stats.map(({ value, label, href }) => (
-      <li class="relative">
+    {stats.map(({ icon, value, label, href }, index) => (
+      <li data-stat class="relative" style={`--delay: ${index * 200}ms`}>
         <a
           href={`${import.meta.env.BASE_URL}${href}`}
           class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip rounded-lg px-8 pt-31.25 pb-10 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
         >
-          <SparkIcon
+          <StatIcon
+            name={icon}
             class:list={[
-              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-11.5 left-8 size-spark transition group-hover:scale-125 group-focus-visible:scale-125 lg:left-12.5',
+              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-14 left-8 size-15 origin-bottom-left transition group-hover:-translate-y-2.5 group-hover:scale-110 group-focus-visible:-translate-y-2.5 group-focus-visible:scale-110 lg:left-12.5',
               motion,
             ]}
           />
@@ -76,3 +78,23 @@ const motion = 'motion-ui duration-350 ease-premium';
     ))}
   </ul>
 </div>
+
+<script>
+  import { reducedMotion } from '../../scripts/env';
+
+  if (!reducedMotion.matches) {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ isIntersecting, target }) => {
+          if (!isIntersecting) return;
+          (target as HTMLElement).dataset.stat = 'play';
+          observer.unobserve(target);
+        }),
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll<HTMLElement>('[data-stat]').forEach((stat) => {
+      stat.dataset.stat = 'wait';
+      observer.observe(stat);
+    });
+  }
+</script>
