@@ -115,6 +115,13 @@ const motion = 'motion-ui duration-350 ease-premium';
           delete stat.dataset.statHover;
       });
       stat.addEventListener('mouseenter', animate);
+      stat.addEventListener('mousemove', ({ clientX, clientY }) => {
+        const { left, top, width, height } = stat.getBoundingClientRect();
+        const place = (offset: number, size: number) =>
+          ((offset / size) * 2 - 1).toFixed(3);
+        stat.style.setProperty('--pointer-x', place(clientX - left, width));
+        stat.style.setProperty('--pointer-y', place(clientY - top, height));
+      });
       stat.addEventListener('focusin', () => {
         if (stat.querySelector(':focus-visible')) animate();
       });

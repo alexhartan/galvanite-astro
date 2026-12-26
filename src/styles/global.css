@@ -1636,6 +1636,18 @@
   }
 }
 
+@property --glow-x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --glow-y {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
 @utility kpi-glow {
   &::before,
   &::after {
@@ -1644,16 +1656,24 @@
     inset: 0;
     z-index: -1;
     opacity: 0;
-    transition: opacity 575ms var(--ease-premium);
+    transition:
+      opacity 575ms var(--ease-premium),
+      --glow-x 700ms var(--ease-out-soft),
+      --glow-y 700ms var(--ease-out-soft);
     pointer-events: none;
   }
   &::before {
+    --glow-x: calc(var(--pointer-x, 0) * -10%);
+    --glow-y: calc(var(--pointer-y, 0) * -5%);
     background: radial-gradient(
-      174.8% 115.78% at 0% 0%,
+      174.8% 115.78% at var(--glow-x) var(--glow-y),
       rgb(13 19 38 / 0.6) 33%,
       rgb(7 37 85 / 0.425) 49%,
-      rgb(0 55 133 / 0.25) 65%,
+      rgb(5 48 112 / 0.36) 57%,
+      rgb(8 64 142 / 0.36) 65%,
+      rgb(24 94 168 / 0.44) 71%,
       rgb(38 118 194 / 0.5) 77.5%,
+      rgb(57 149 225 / 0.62) 84%,
       rgb(77 181 255 / 0.75) 90%,
       rgb(108 195 255 / 0.8125) 92.5%,
       rgb(140 208 255 / 0.875) 95%,
