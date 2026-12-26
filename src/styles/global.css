@@ -1578,9 +1578,9 @@
   }
 }
 
-@keyframes icon-scissor {
+@keyframes icon-part {
   from {
-    rotate: var(--open);
+    translate: var(--open);
   }
 }
 
@@ -1590,15 +1590,9 @@
   }
 }
 
-@keyframes icon-hover-scissor {
+@keyframes icon-hover-part {
   50% {
-    rotate: var(--open);
-  }
-}
-
-@keyframes icon-hover-swell {
-  50% {
-    scale: 1.1;
+    translate: var(--open);
   }
 }
 
@@ -1615,7 +1609,7 @@
 @utility icon-blade {
   --reveal:
     icon-grow 1.1s var(--ease-in-out-sine) var(--delay, 0ms) backwards,
-    icon-scissor 1.2s var(--ease-in-out-soft) var(--delay, 0ms) backwards;
+    icon-part 1.2s var(--ease-in-out-soft) var(--delay, 0ms) backwards;
   [data-stat='wait'] &,
   [data-stat='play'] & {
     animation: var(--reveal);
@@ -1626,7 +1620,7 @@
   [data-stat='play'][data-stat-hover] & {
     animation:
       var(--reveal),
-      icon-hover-scissor 800ms var(--ease-in-out-sine);
+      icon-hover-part 800ms var(--ease-in-out-sine);
   }
 }
 
@@ -1638,12 +1632,6 @@
   }
   [data-stat='wait'] & {
     animation-play-state: paused;
-  }
-}
-
-@utility icon-swell {
-  [data-stat='play'][data-stat-hover] & {
-    animation: icon-hover-swell 600ms var(--ease-in-out-sine);
   }
 }
 

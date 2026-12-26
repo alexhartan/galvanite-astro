@@ -1,5 +1,5 @@
 const REVEAL = { duration: 1500, from: -Math.PI / 2 };
-const SPIN = { duration: 1400, from: -Math.PI * 2 };
+const SPIN = { duration: 1400, from: -Math.PI };
 const CENTER = 33.375;
 const MIDDLE = 25;
 const GIRDLE = 33.375;

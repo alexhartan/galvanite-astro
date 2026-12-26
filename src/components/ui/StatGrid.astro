@@ -101,6 +101,7 @@ const motion = 'motion-ui duration-350 ease-premium';
       const animate = () => {
         if (stat.contains(gem)) motion?.spin();
         else if (
+          stat.querySelector('[data-bolt]') &&
           !stat
             .getAnimations({ subtree: true })
             .some((animation) =>
