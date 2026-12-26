@@ -158,7 +158,6 @@
 
   --spacing-gutter: 1.5rem;
   --spacing-gallery-shift: 3vw;
-  --spacing-spark: 1.7843rem;
   --spacing-nav: 5.5rem;
   --spacing-raise: 20svh;
   --spacing-copy: calc(40svh - 2rem);
@@ -1570,6 +1569,42 @@
   width: max(2.75rem, 8.9cqw);
   & svg {
     width: max(1.25rem, 4.6cqw);
+  }
+}
+
+@keyframes icon-piece {
+  from {
+    opacity: 0;
+    translate: var(--from);
+  }
+}
+
+@keyframes icon-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@utility icon-piece {
+  [data-stat='wait'] &,
+  [data-stat='play'] & {
+    animation: icon-piece 700ms var(--ease-out-expo)
+      calc(var(--delay, 0ms) + var(--step, 0ms)) backwards;
+  }
+  [data-stat='wait'] & {
+    animation-play-state: paused;
+  }
+}
+
+@utility icon-draw {
+  stroke-dasharray: 1;
+  [data-stat='wait'] &,
+  [data-stat='play'] & {
+    animation: icon-draw 900ms var(--ease-in-out-soft)
+      calc(var(--delay, 0ms) + var(--step, 0ms)) backwards;
+  }
+  [data-stat='wait'] & {
+    animation-play-state: paused;
   }
 }
 
