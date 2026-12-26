@@ -74,7 +74,7 @@ const checks = (await getCollection('checks')).sort(
               {checks.map(({ id: key, data }, index) => (
                 <li>
                   <label class="group flex h-full cursor-pointer items-center gap-4 py-4 pr-5">
-                    <Checkbox name="issues" value={key} pulse={index * 160} />
+                    <Checkbox name="issues" value={key} nudge={index * 90} />
                     <span class="text-graphite/80 group-hover:text-graphite group-has-checked:text-ocean motion-ui text-sm leading-snug font-medium text-balance transition-colors">
                       {data.statement}
                     </span>

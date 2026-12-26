@@ -4,20 +4,20 @@ interface Props {
   value: string;
   size?: 'md' | 'sm';
   checked?: boolean;
-  pulse?: number;
+  nudge?: number;
 }
-const { name, value, size = 'md', checked = false, pulse } = Astro.props;
+const { name, value, size = 'md', checked = false, nudge } = Astro.props;
 const box = size === 'sm' ? 'size-4' : 'size-6';
 ---
 
 <span
   class:list={['relative flex shrink-0', size === 'sm' ? 'size-4' : 'size-6']}
 >
-  {pulse !== undefined && (
+  {nudge !== undefined && (
     <span
       aria-hidden="true"
-      class="pulse-rings pulse-rings-sm rounded-control has-issues:invisible has-issues:opacity-0"
-      style={`--delay: -${pulse}ms`}
+      class="nudge-ring rounded-control"
+      style={`--delay: ${nudge}ms`}
     />
   )}
   <input

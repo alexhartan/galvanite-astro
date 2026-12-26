@@ -72,7 +72,7 @@ export const check = {
   introMobile:
     'Check everything that applies, add your website URL below, and get your free Brand and Website Assessment delivered to your inbox.',
   prompt: 'Add your website URL',
-  message: 'Anything else',
+  message: 'Anything else?',
   sent: 'Thank you! Your assessment will soon be delivered to your inbox.',
   failed: 'Something went wrong. Please try again, or write to',
   contact: 'alex@galvanite.io',
