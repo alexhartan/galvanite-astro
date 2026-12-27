@@ -1658,13 +1658,13 @@
     opacity: 0;
     transition:
       opacity 575ms var(--ease-premium),
-      --glow-x 700ms var(--ease-out-soft),
-      --glow-y 700ms var(--ease-out-soft);
+      --glow-x 120ms var(--ease-out-soft),
+      --glow-y 120ms var(--ease-out-soft);
     pointer-events: none;
   }
   &::before {
-    --glow-x: calc(var(--pointer-x, 0) * -10%);
-    --glow-y: calc(var(--pointer-y, 0) * -5%);
+    --glow-x: calc(var(--pointer-x, 0) * 10%);
+    --glow-y: calc(var(--pointer-y, 0) * 5%);
     background: radial-gradient(
       174.8% 115.78% at var(--glow-x) var(--glow-y),
       rgb(13 19 38 / 0.6) 33%,
