@@ -1658,8 +1658,8 @@
     opacity: 0;
     transition:
       opacity 575ms var(--ease-premium),
-      --glow-x 120ms var(--ease-out-soft),
-      --glow-y 120ms var(--ease-out-soft);
+      --glow-x 350ms var(--ease-out-soft),
+      --glow-y 350ms var(--ease-out-soft);
     pointer-events: none;
   }
   &::before {
