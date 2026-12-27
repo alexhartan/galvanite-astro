@@ -9,7 +9,7 @@ interface Props {
 const { id, name, label, placeholder, maxlength = 2000 } = Astro.props;
 ---
 
-<div class="border-line-control hover:border-sky/50 focus-within:border-sky motion-ui flex rounded-lg border bg-white transition-colors">
+<div class="border-line-control hover:border-sky/50 focus-within:border-sky motion-ui flex rounded-md border bg-white transition-colors">
   <label for={id} class="sr-only">
     {label}
   </label>
