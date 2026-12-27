@@ -69,7 +69,7 @@ solutions:
       alt: 'Tobiko Cloud results on a desktop screen: 6x faster, 35% lower costs, 42% productivity boost'
 transformation:
   heading: Before and after
-  caption: Tobiko Data homepage hero section
+  caption: Tobiko Data Homepage
   before:
     label: Before
     image: ../../assets/case-studies/tobiko/old-tobiko.jpg
@@ -109,7 +109,7 @@ brand:
 quote:
   parts:
     - {
-        text: '“Any small update that took an hour from me and the developer, now takes a few minutes. The website is lightning fast, codeless, and easy to manage.',
+        text: '“Small updates that used to take an hour from me and the developer, now take just minutes. The website is lightning fast, codeless, and easy to manage.',
         strong: true,
       }
     - {

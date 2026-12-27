@@ -155,6 +155,7 @@
   --container-lead-hero: 22em;
   --container-stat-label: 14.5625rem;
   --container-mission: 14.5em;
+  --container-compare-note: min(24rem, calc((100vw - 52.667rem) / 2));
 
   --spacing-gutter: 1.5rem;
   --spacing-gallery-shift: 3vw;

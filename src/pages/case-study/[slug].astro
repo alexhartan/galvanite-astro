@@ -46,7 +46,7 @@ const { data } = Astro.props.entry;
   <StoryBrand {...data.brand} />
   <StoryImpact {...data.impact} />
   <StoryOutcome {...data.outcome} />
-  <StoryQuote id="closing-quote" {...data.closingQuote} />
+  <StoryQuote id="closing-quote" plain {...data.closingQuote} />
   <StoryNext {...data.next} />
   <SiteFooter slot="footer" {...footer} />
 </BaseLayout>
