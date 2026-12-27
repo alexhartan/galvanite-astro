@@ -4,11 +4,19 @@ import { Image } from 'astro:assets';
 import RichText from '../ui/RichText.astro';
 import StoryBlock from './StoryBlock.astro';
 
-type Props = CollectionEntry<'stories'>['data']['quote'] & { id?: string };
-const { id = 'quote', parts, name, role, photo } = Astro.props;
+type Props = CollectionEntry<'stories'>['data']['quote'] & {
+  id?: string;
+  plain?: boolean;
+};
+const { id = 'quote', plain = false, parts, name, role, photo } = Astro.props;
 ---
 
-<StoryBlock id={id} tint>
+<StoryBlock
+  id={id}
+  tint={!plain}
+  line={!plain}
+  class={plain ? 'pb-28 lg:pb-36' : undefined}
+>
   <h2 id={`${id}-heading`} class="sr-only">
     What the client says
   </h2>

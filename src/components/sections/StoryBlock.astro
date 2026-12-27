@@ -6,11 +6,13 @@ import SectionFrame from '../ui/SectionFrame.astro';
 interface Props {
   id: string;
   tint?: boolean;
+  line?: boolean;
   class?: string;
 }
 const {
   id,
   tint = false,
+  line = true,
   class: className = 'pt-24 pb-28 lg:pt-28 lg:pb-36',
 } = Astro.props;
 ---
@@ -22,8 +24,8 @@ const {
       class="from-tint pointer-events-none absolute inset-0 bg-linear-to-b to-transparent"
     />
   )}
-  <SectionFrame edge={false} />
-  <div data-guide class="border-line relative border-t">
+  <SectionFrame top={line} edge={false} />
+  <div data-guide class:list={['relative', line && 'border-line border-t']}>
     <Container class:list={['@container', className]}>
       <slot />
     </Container>
