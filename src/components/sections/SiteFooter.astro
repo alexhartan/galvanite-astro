@@ -17,7 +17,7 @@ const { statement, cta, links, copyright } = Astro.props;
 
 <footer id="contact" class="relative z-10 overflow-clip text-white">
   <SectionFrame inverted top={false} edge={false} />
-  <Container class="pt-30 pb-3">
+  <Container class="pt-20 pb-3">
     <a
       href={import.meta.env.BASE_URL}
       class="inline-flex focus-ring focus-visible:outline-white"
@@ -26,14 +26,11 @@ const { statement, cta, links, copyright } = Astro.props;
     </a>
   </Container>
   <div class="border-line-dark relative border-t">
-    <GridGallery
-      slant
-      class="translate-x-gallery-shift -right-12 left-3/5 max-xl:hidden"
-    />
+    <GridGallery slant class="-right-12 w-120 4xl:w-140 max-xl:hidden" />
     <Container class="pointer-events-none absolute inset-0">
       <GridMark inverted class="absolute -top-px left-gutter" />
     </Container>
-    <Container class="@container py-20">
+    <Container class="@container pt-20 pb-22">
       <p class="text-headline lg:text-footer font-extralight text-balance text-white lg:w-1/2 lg:text-wrap">
         {statement.map(({ text, strong }) =>
           strong ? <strong class="font-medium">{text}</strong> : text,
@@ -45,7 +42,10 @@ const { statement, cta, links, copyright } = Astro.props;
         </CtaButton>
       </div>
     </Container>
-    <Container>
+  </div>
+  <div class="border-line-dark relative border-t">
+    <Container class="relative flex flex-wrap items-center justify-between gap-x-8 pb-20 sm:pb-17">
+      <GridMark inverted class="absolute -top-px left-gutter" />
       <nav aria-label="Footer">
         <ul role="list" class="flex flex-wrap gap-x-6 sm:gap-x-8">
           {links.map(({ label, href }) => (
@@ -64,11 +64,6 @@ const { statement, cta, links, copyright } = Astro.props;
           ))}
         </ul>
       </nav>
-    </Container>
-  </div>
-  <div class="border-line-dark relative border-t">
-    <Container class="relative pt-3 pb-20">
-      <GridMark inverted class="absolute -top-px left-gutter" />
       <p class="text-glacier text-sm font-extralight">{copyright}</p>
     </Container>
   </div>

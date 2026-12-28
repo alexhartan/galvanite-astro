@@ -19,12 +19,12 @@ const columns: { motion: string; duration: number; tiles: ImageMetadata[] }[] =
   [
     {
       motion: 'motion-safe:animate-marquee-up',
-      duration: 140,
+      duration: 105,
       tiles: [lsLogo, scroll43, start2coin, scroll4],
     },
     {
       motion: 'motion-safe:animate-marquee-down',
-      duration: 170,
+      duration: 128,
       tiles: [scroll63, scroll62, scroll42, scroll6],
     },
   ];
@@ -33,7 +33,7 @@ const columns: { motion: string; duration: number; tiles: ImageMetadata[] }[] =
 <div
   aria-hidden="true"
   class:list={[
-    'pointer-events-none mask-t-from-70% absolute inset-y-0',
+    'pointer-events-none absolute inset-y-0',
     slant && 'gallery-slant',
     className,
   ]}
@@ -53,7 +53,7 @@ const columns: { motion: string; duration: number; tiles: ImageMetadata[] }[] =
                 alt=""
                 format="webp"
                 widths={[240, 360, 480, 640]}
-                sizes="(min-width: 1280px) 21vw, 1px"
+                sizes="(min-width: 1280px) 16rem, 1px"
                 quality={72}
                 data-tile
                 class="mb-5 aspect-square w-full shrink-0 object-cover opacity-70"

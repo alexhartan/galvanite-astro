@@ -159,7 +159,6 @@
   --container-compare-note: min(24rem, calc((100vw - 52.667rem) / 2));
 
   --spacing-gutter: 1.5rem;
-  --spacing-gallery-shift: 3vw;
   --spacing-nav: 5.5rem;
   --spacing-raise: 20svh;
   --spacing-copy: calc(40svh - 2rem);
