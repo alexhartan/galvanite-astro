@@ -86,14 +86,14 @@ brand:
   heading:
     - { text: "One identity,\n" }
     - { text: 'on every surface', strong: true }
-  body: 'We carried the new identity from the website into Quotient’s marketing collateral. The same gradients, grid and typography run from the homepage to the billboard, so buyers recognize Quotient wherever they meet it.'
+  body: 'We carried the new identity from the website into Quotient’s marketing collateral. The same gradients, grid and typography run through every touchpoint, so buyers recognize Quotient wherever they meet it.'
   pictures:
     - image: ../../assets/case-studies/quotient-ai/brand-form.jpg
       alt: 'Quotient AI early access form on a phone'
     - image: ../../assets/case-studies/quotient-ai/brand-homepage.jpg
       alt: 'Quotient AI homepage on a laptop'
-    - image: ../../assets/case-studies/quotient-ai/brand-billboard.jpg
-      alt: 'Quotient AI billboard: “The Engine of Agentic Superintelligence”'
+    - image: ../../assets/case-studies/quotient-ai/brand-screen.jpg
+      alt: 'Quotient AI brand visual on an outdoor screen: “The Engine of Agentic Superintelligence”'
     - image: ../../assets/case-studies/quotient-ai/brand-tablet.jpg
       alt: 'Quotient AI product page on a tablet: “For every agent, at any scale”'
     - image: ../../assets/case-studies/quotient-ai/brand-results.jpg
