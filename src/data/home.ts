@@ -113,8 +113,8 @@ export const footer = {
     { text: 'worthy of your product', strong: true },
     { text: '.' },
   ],
-  cta: { label: 'Book a Call', href: '#contact' },
-  email: 'hello@galvanite.com',
+  cta: { label: 'Book a Call', href: booking },
+  email: 'alex@galvanite.io',
   linkedin: 'https://www.linkedin.com/company/galvanite',
   links: [
     { label: 'Work', href: '#work' },
