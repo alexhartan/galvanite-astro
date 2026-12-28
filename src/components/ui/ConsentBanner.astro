@@ -1,0 +1,62 @@
+---
+const button =
+  'motion-ui focus-ring focus-visible:outline-ocean h-11 flex-1 cursor-pointer rounded-md px-5 font-semibold transition-colors';
+---
+
+<section
+  data-consent-banner
+  aria-label="Cookie consent"
+  hidden
+  class="border-line-solid drop-shadow-card ease-out-soft fixed inset-x-4 bottom-4 z-40 rounded-lg border bg-white p-5 text-sm transition-[opacity,translate] duration-500 motion-reduce:transition-none sm:left-auto sm:w-80 starting:translate-y-2 starting:opacity-0"
+>
+  <p class="text-graphite/80">
+    We use cookies to improve your experience on this site.{' '}
+    <a
+      href={`${import.meta.env.BASE_URL}legal/privacy-policy/#cookies`}
+      class="text-azure-deep hover:text-ink focus-ring focus-visible:outline-ocean motion-ui underline underline-offset-4 transition-colors"
+    >
+      Cookie policy
+    </a>
+  </p>
+  <div class="mt-4 flex gap-2">
+    <button
+      type="button"
+      data-consent="denied"
+      class:list={[
+        button,
+        'border-line-control text-ink hover:bg-ocean-50 border',
+      ]}
+    >
+      Decline
+    </button>
+    <button
+      type="button"
+      data-consent="granted"
+      class:list={[button, 'bg-ink hover:bg-ocean text-white']}
+    >
+      Accept
+    </button>
+  </div>
+</section>
+
+<script>
+  const KEY = 'cookie-consent';
+  const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(KEY);
+  } catch {}
+  if (banner && !saved) {
+    banner.hidden = false;
+    banner
+      .querySelectorAll<HTMLButtonElement>('[data-consent]')
+      .forEach((button) =>
+        button.addEventListener('click', () => {
+          banner.hidden = true;
+          try {
+            localStorage.setItem(KEY, button.dataset.consent!);
+          } catch {}
+        }),
+      );
+  }
+</script>

@@ -1,0 +1,54 @@
+---
+import { getEntry, render } from 'astro:content';
+import SiteFooter from '../../components/sections/SiteFooter.astro';
+import SiteHeader from '../../components/sections/SiteHeader.astro';
+import Container from '../../components/ui/Container.astro';
+import GridMark from '../../components/ui/GridMark.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionFrame from '../../components/ui/SectionFrame.astro';
+import StarBackdrop from '../../components/ui/StarBackdrop.astro';
+import { footer } from '../../data/home';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const { data, ...entry } = (await getEntry('legal', 'privacy-policy'))!;
+const { Content } = await render({ data, ...entry });
+const updated = data.updated.toLocaleDateString('en-US', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout title={`${data.title} | Galvanite`} description={data.description}>
+  <SiteHeader slot="header" clear />
+  <StarBackdrop />
+  <Section id="privacy" labelledby="privacy-heading">
+    <SectionFrame top={false} edge={false} />
+    <Container class="pt-nav">
+      <div class="pt-16 pb-9.5 lg:pt-20">
+        <p class="text-azure-deep caps text-xs">
+          Updated on{' '}
+          <time datetime={data.updated.toISOString().slice(0, 10)}>
+            {updated}
+          </time>
+        </p>
+        <h1
+          id="privacy-heading"
+          class="text-headline text-ocean mt-2.5 font-medium"
+        >
+          {data.title}
+        </h1>
+      </div>
+    </Container>
+    <div class="border-line relative border-t">
+      <Container class="pointer-events-none absolute inset-x-0 top-0">
+        <GridMark class="left-gutter absolute top-0" />
+      </Container>
+      <Container class="pt-12 pb-28 lg:pb-36">
+        <div class="text-graphite/80 [&_a]:text-azure-deep [&_:is(h2,h3)]:text-ocean [&_:is(h2,h3)]:scroll-mt-28 max-w-3xl space-y-4 text-pretty lg:ml-auto [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-semibold [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+          <Content />
+        </div>
+      </Container>
+    </div>
+  </Section>
+  <SiteFooter slot="footer" {...footer} />
+</BaseLayout>
