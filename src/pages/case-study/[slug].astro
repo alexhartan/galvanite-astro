@@ -43,7 +43,7 @@ const { data } = Astro.props.entry;
   <StorySolutions items={data.solutions} />
   <StoryTransformation {...data.transformation} />
   <StoryQuote {...data.quote} />
-  <StoryBrand {...data.brand} />
+  {data.brand && <StoryBrand {...data.brand} />}
   <StoryImpact {...data.impact} />
   <StoryOutcome {...data.outcome} />
   <StoryQuote id="closing-quote" plain {...data.closingQuote} />

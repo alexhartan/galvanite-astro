@@ -1,0 +1,131 @@
+title: 'Quotient AI Case Study: Rebrand to Acquisition | Galvanite'
+description: 'How a sharper position, a new identity and a rebuilt website gave Quotient AI the credibility it deserved, two months before its acquisition by Databricks.'
+hero:
+  eyebrow: Quotient AI Case Study
+  heading: 'How Quotient AI’s rebrand led to a successful exit in under two months'
+  lead: 'Quotient had a breakthrough product, but their website and brand told a fraction of that story. We sharpened their positioning, revitalized the brand and rebuilt the website, giving the product the stage it deserves.'
+  cover:
+    image: ../../assets/case-studies/quotient-ai/hero.jpg
+    alt: 'The new Quotient AI homepage on a laptop: “Turn your AI agents into experts”'
+  facts:
+    - { label: Product, value: "AI Agent\nEvaluation" }
+    - { label: Founders, value: "Julia Neagu &\nFreddie Vargus" }
+    - { label: Engagement, value: "Full Brand &\nWebsite Revamp" }
+    - { label: Today, value: "Acquired by\nDatabricks", strong: true }
+before:
+  eyebrow: The Context
+  heading:
+    - { text: "The product had momentum.\n" }
+    - { text: "The website was\nholding it back.", strong: true }
+  body:
+    - 'Julia Neagu and Freddie Vargus built the evaluation systems behind GitHub Copilot, and saw how manual and fragile that work was. They founded Quotient to make AI agents reliably better over time, automatically.'
+    - 'Customers were getting results, but the website made the company look smaller than it was. The messaging wasn’t focused, enterprise sales were harder than they needed to be, and most leads still came from outbound.'
+  shots:
+    - image: ../../assets/case-studies/quotient-ai/problem.jpg
+      alt: 'A person viewing the old Quotient AI homepage on a laptop: “Catch AI failures before your users do”'
+      caption: Quotient AI old website
+challenge:
+  eyebrow: The brand strategy
+  heading:
+    - { text: "Deep research,\n" }
+    - { text: 'clear at a glance', strong: true }
+  lead: 'After the brand strategy workshops, one thing became clear: Quotient’s roots run deep in practical, research-driven rigor, but engineering leaders had to dig to find it.'
+  conclusion: 'As a result, the direction became simple: show, don’t tell.'
+  picture:
+    image: ../../assets/case-studies/quotient-ai/strategy.jpg
+    alt: 'The Quotient AI brand strategy workshop board on a laptop, with the overview, brand attributes and customer profile'
+solutions:
+  - eyebrow: The solution
+    heading:
+      - { text: 'One home', strong: true }
+      - { text: " for the\nQuotient ecosystem" }
+    body: 'We brought the product, the research, the case studies and the Limbic sub-brand under one roof. Quotient Labs got its own stage, turning the research behind the product into a reason to trust it.'
+    picture:
+      image: ../../assets/case-studies/quotient-ai/process-labs.jpg
+      alt: 'The Quotient Labs page on a laptop between rocks: “Expanding the frontiers of AI reliability”'
+  - eyebrow: The solution
+    heading:
+      - { text: "An identity that\n" }
+      - { text: 'looks the part', strong: true }
+    body: 'Quotient was selling to enterprise players, so the brand had to stand alongside them. The new identity gave them that credibility, and stays consistent from the homepage down to the team’s badges.'
+    picture:
+      image: ../../assets/case-studies/quotient-ai/process-badge.jpg
+      alt: 'A Quotient AI identity pass for Julia Neagu, Founder and CEO, on a lanyard'
+  - eyebrow: The solution
+    heading:
+      - { text: "Making the value\n" }
+      - { text: 'obvious in seconds', strong: true }
+    body: 'Clear messaging and visual storytelling replaced the dense tech specs. The new structure makes the product’s value obvious within seconds, and leads engineering leaders to one next step: requesting early access.'
+    picture:
+      image: ../../assets/case-studies/quotient-ai/process-form.jpg
+      alt: 'The Quotient AI early access form on a phone: “Ready to level up your AI agents?”'
+transformation:
+  heading: Before and after
+  caption: Quotient AI Homepage
+  before:
+    label: Before
+    image: ../../assets/case-studies/quotient-ai/old-quotient.jpg
+    alt: 'The old Quotient AI homepage hero: “Catch AI failures before your users do”'
+    items:
+      - Made Quotient look smaller than it was
+      - Messaging without a clear focus
+      - The value, buried under tech specs
+      - Most leads came from outbound
+  after:
+    label: After
+    image: ../../assets/case-studies/quotient-ai/quotient-loop-poster.jpg
+    video: quotient-loop
+    alt: 'The new Quotient AI homepage hero: “Turn your AI agents into experts”'
+    items:
+      - The value, obvious within seconds
+      - Visual storytelling instead of tech specs
+      - Product, research and case studies in one place
+      - Content updates without developer support
+quote:
+  parts:
+    - { text: '“Alex is organized, thoughtful, and technically precise, ' }
+    - {
+        text: 'and he transformed our confusing site into a flawless build that clearly communicates our value.”',
+        strong: true,
+      }
+  name: Julia Neagu
+  role: Founder & CEO of Quotient AI
+  photo: ../../assets/case-studies/quotient-ai/julia.jpg
+impact:
+  heading: The Impact
+  items:
+    - title: One ecosystem, one story
+      summary: 'Buyers had one place to learn about the product, the research behind it and the results it delivers.'
+      art: voice
+    - title: Updates took minutes
+      summary: 'The team could publish content and make changes in minutes, without developer support.'
+      art: updates
+    - title: Interest from acquirers
+      summary: 'Shortly after launch, several companies reached out about an acquisition, and the website became the landing page for their due diligence.'
+      art: growth
+outcome:
+  heading:
+    - { text: 'Acquired by Databricks', strong: true }
+    - { text: ",\nin under two months" }
+  body: 'The rebrand gave Quotient the credibility and clarity to stand alongside the enterprise players they were selling to, and ultimately, the one that acquired them. Julia and Freddie joined Databricks to lead agent evaluation and reinforcement learning.'
+closingQuote:
+  parts:
+    - {
+        text: '“Shortly after launching, we received M&A interest from several companies, ',
+      }
+    - {
+        text: 'so the website became the perfect landing page for anyone doing due diligence.”',
+        strong: true,
+      }
+  name: Julia Neagu
+  role: Founder & CEO of Quotient AI
+  photo: ../../assets/case-studies/quotient-ai/julia.jpg
+next:
+  eyebrow: Next case study
+  heading: 'How the Tobiko Data rebrand primed them for rapid growth & acquisition'
+  body: 'Data engineers loved all three Tobiko products, but they seemed like disconnected tools. We brought them together under the same brand, positioning them as the superior alternative to legacy solutions.'
+  note: 'Acquired by Fivetran, 5 months after the revamp'
+  href: 'case-study/tobiko/'
+  picture:
+    image: ../../assets/case-studies/tobiko.jpg
+    alt: 'Tobiko Cloud homepage on a phone: “The new standard in data transformations”'

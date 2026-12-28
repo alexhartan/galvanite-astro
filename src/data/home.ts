@@ -51,7 +51,7 @@ export const wins: { heading: string; stats: Stat[] } = {
       icon: 'speed',
       value: '60 days',
       label: 'From rebrand and launch\nto successful exit',
-      href: '#work',
+      href: 'case-study/quotient-ai/',
     },
     {
       icon: 'growth',

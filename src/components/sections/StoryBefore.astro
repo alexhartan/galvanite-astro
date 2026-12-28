@@ -20,47 +20,60 @@ const { eyebrow, heading, body, shots } = Astro.props;
         ))}
       </div>
     </div>
-    <div data-stack class="shot-stack relative lg:col-span-6 lg:col-start-7">
-      <ul role="list" class="absolute inset-0">
-        {shots.map((shot, index) => (
-          <li
-            data-shot
-            data-front={index === 0 || undefined}
-            class="shot-card absolute bottom-0 left-0"
-            style={`--slot: ${index}`}
-          >
-            <figure>
-              <div class="border-ink/10 relative overflow-clip rounded-lg border bg-white">
-                <StoryPicture
-                  picture={shot}
-                  sizes="(min-width: 64rem) 33rem, 75vw"
-                  class="aspect-30/17 object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  class="shot-veil absolute inset-0 bg-white"
-                />
-              </div>
-              <figcaption class="sr-only">{shot.caption}</figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-      <div
-        aria-hidden="true"
-        class="text-graphite/80 absolute top-full left-0 mt-3 grid w-(--shot-width) text-center text-sm"
-      >
-        {shots.map((shot, index) => (
-          <p
-            data-caption
-            data-front={index === 0 || undefined}
-            class="ease-in-out-soft col-start-1 row-start-1 opacity-0 transition-opacity duration-200 data-front:opacity-100 data-front:delay-200 data-front:duration-500 motion-reduce:transition-none"
-          >
-            {shot.caption}
-          </p>
-        ))}
+    {shots.length === 1 ? (
+      <figure class="lg:col-span-6 lg:col-start-7">
+        <StoryPicture
+          picture={shots[0]!}
+          sizes="(min-width: 64rem) 44rem, 100vw"
+          class="aspect-27/16 rounded-lg object-cover"
+        />
+        <figcaption class="text-graphite/80 mt-3 text-center text-sm">
+          {shots[0]!.caption}
+        </figcaption>
+      </figure>
+    ) : (
+      <div data-stack class="shot-stack relative lg:col-span-6 lg:col-start-7">
+        <ul role="list" class="absolute inset-0">
+          {shots.map((shot, index) => (
+            <li
+              data-shot
+              data-front={index === 0 || undefined}
+              class="shot-card absolute bottom-0 left-0"
+              style={`--slot: ${index}`}
+            >
+              <figure>
+                <div class="border-ink/10 relative overflow-clip rounded-lg border bg-white">
+                  <StoryPicture
+                    picture={shot}
+                    sizes="(min-width: 64rem) 33rem, 75vw"
+                    class="aspect-30/17 object-cover object-top"
+                  />
+                  <div
+                    aria-hidden="true"
+                    class="shot-veil absolute inset-0 bg-white"
+                  />
+                </div>
+                <figcaption class="sr-only">{shot.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <div
+          aria-hidden="true"
+          class="text-graphite/80 absolute top-full left-0 mt-3 grid w-(--shot-width) text-center text-sm"
+        >
+          {shots.map((shot, index) => (
+            <p
+              data-caption
+              data-front={index === 0 || undefined}
+              class="ease-in-out-soft col-start-1 row-start-1 opacity-0 transition-opacity duration-200 data-front:opacity-100 data-front:delay-200 data-front:duration-500 motion-reduce:transition-none"
+            >
+              {shot.caption}
+            </p>
+          ))}
+        </div>
       </div>
-    </div>
+    )}
   </div>
 </StoryBlock>
 
