@@ -42,13 +42,12 @@ const box =
     <Container class="pt-12 pb-28 lg:pb-36">
       <figure
         data-compare
-        data-after
         class="group/compare relative grid gap-x-8 gap-y-6 lg:grid-cols-12"
       >
         <div
           data-slider
           class="border-ink/10 relative isolate aspect-video overflow-clip rounded-lg border lg:col-span-8 lg:col-start-3"
-          style="--pos: 19.5%"
+          style="--pos: 50%"
         >
           <Picture
             src={after.image}
@@ -105,7 +104,7 @@ const box =
             type="range"
             min="0"
             max="100"
-            value="19.5"
+            value="50"
             step="0.1"
             aria-label="Compare the old and new homepage"
             class="absolute inset-0 z-20 size-full cursor-ew-resize appearance-none opacity-0"
@@ -142,14 +141,30 @@ const box =
 </Section>
 
 <script>
+  import { reducedMotion } from '../../scripts/env';
   document
     .querySelectorAll<HTMLElement>('[data-compare]')
     .forEach((compare) => {
       const slider = compare.querySelector<HTMLElement>('[data-slider]');
       const input = slider?.querySelector('input');
       if (!slider || !input) return;
+      const intro = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry?.isIntersecting) return;
+          intro.disconnect();
+          slider.setAttribute('data-intro', '');
+          slider.style.setProperty('--pos', '50%');
+        },
+        { threshold: 0.6 },
+      );
+      if (!reducedMotion.matches) {
+        slider.style.setProperty('--pos', '0%');
+        intro.observe(slider);
+      }
       const set = (value: number, snap = false) => {
         const pos = Math.min(Math.max(value, 0), 100);
+        intro.disconnect();
+        slider.removeAttribute('data-intro');
         slider.toggleAttribute('data-snap', snap);
         input.value = String(pos);
         slider.style.setProperty('--pos', `${pos}%`);

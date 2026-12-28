@@ -101,8 +101,10 @@ const { items } = Astro.props;
             direction === 'prev' ? 'Previous solution' : 'Next solution'
           }
           class:list={[
-            'focus-ring pointer-events-auto absolute cursor-pointer bottom-6 hidden size-14 items-center justify-center text-white opacity-80 transition-opacity duration-150 ease-out-soft hover:opacity-100 disabled:pointer-events-none disabled:opacity-0 in-data-pin:flex lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2',
-            direction === 'prev' ? 'left-4 lg:left-5' : 'right-4 lg:right-5',
+            'focus-ring pointer-events-auto absolute cursor-pointer bottom-7.5 hidden size-11 items-center justify-center text-white opacity-60 transition-opacity duration-150 ease-out-soft hover:opacity-100 disabled:pointer-events-none disabled:opacity-0 in-data-pin:flex lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2',
+            direction === 'prev'
+              ? 'left-5.5 lg:left-6.5'
+              : 'right-5.5 lg:right-6.5',
           ]}
         >
           <svg
@@ -111,7 +113,7 @@ const { items } = Astro.props;
             stroke="currentColor"
             stroke-width="6"
             aria-hidden="true"
-            class:list={['h-13 w-5', direction === 'prev' && '-scale-x-100']}
+            class:list={['h-9 w-3.5', direction === 'prev' && '-scale-x-100']}
           >
             <path d="M2.4 1.8 21.4 27.8 2.4 53.8" />
           </svg>
