@@ -3,7 +3,7 @@ name: Homepage Sprint
 order: 1
 tier: standard
 audience: For early-stage startups whose homepage undersells their product.
-price: '$6,500'
+price: '$7,000'
 duration: 2-3 weeks
 features:
   - 'Positioning workshop to understand the product, who it’s for and why it matters'
