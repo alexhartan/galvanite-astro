@@ -81,6 +81,23 @@ transformation:
       - Visual storytelling instead of tech specs
       - Product, research and case studies in one place
       - Content updates without developer support
+brand:
+  eyebrow: The Brand Identity
+  heading:
+    - { text: "One identity,\n" }
+    - { text: 'on every surface', strong: true }
+  body: 'We carried the new identity from the website into Quotient’s marketing collateral. The same gradients, grid and typography run from the homepage to the billboard, so buyers recognize Quotient wherever they meet it.'
+  pictures:
+    - image: ../../assets/case-studies/quotient-ai/brand-form.jpg
+      alt: 'Quotient AI early access form on a phone'
+    - image: ../../assets/case-studies/quotient-ai/brand-homepage.jpg
+      alt: 'Quotient AI homepage on a laptop'
+    - image: ../../assets/case-studies/quotient-ai/brand-billboard.jpg
+      alt: 'Quotient AI billboard: “The Engine of Agentic Superintelligence”'
+    - image: ../../assets/case-studies/quotient-ai/brand-tablet.jpg
+      alt: 'Quotient AI product page on a tablet: “For every agent, at any scale”'
+    - image: ../../assets/case-studies/quotient-ai/brand-results.jpg
+      alt: 'Quotient AI results section on a laptop: “The impact of post-training intelligence”'
 quote:
   parts:
     - { text: '“Alex is organized, thoughtful, and technically precise, ' }
@@ -108,6 +125,9 @@ outcome:
     - { text: 'Acquired by Databricks', strong: true }
     - { text: ",\nin under two months" }
   body: 'The rebrand gave Quotient the credibility and clarity to stand alongside the enterprise players they were selling to, and ultimately, the one that acquired them. Julia and Freddie joined Databricks to lead agent evaluation and reinforcement learning.'
+  picture:
+    image: ../../assets/case-studies/quotient-ai/acquired.jpg
+    alt: 'The Quotient AI team above the announcement: Databricks acquires Quotient AI to power AI agent evaluations'
 closingQuote:
   parts:
     - {
