@@ -52,6 +52,7 @@
   --tracking-snug: -0.02em;
 
   --leading-display: 0.9;
+  --leading-headline: 0.95;
   --leading-heading: 1;
   --leading-statement: 1.113;
   --leading-lead-hero: 1.456;
@@ -152,7 +153,7 @@
   --container-page: 83rem;
   --container-headline: 8.5em;
   --container-lead: 30rem;
-  --container-lead-hero: 22em;
+  --container-lead-hero: 32em;
   --container-stat-label: 14.5625rem;
   --container-mission: 14.5em;
   --container-compare-note: min(24rem, calc((100vw - 52.667rem) / 2));

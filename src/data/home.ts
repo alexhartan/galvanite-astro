@@ -116,5 +116,11 @@ export const footer = {
   cta: { label: 'Book a Call', href: '#contact' },
   email: 'hello@galvanite.com',
   linkedin: 'https://www.linkedin.com/company/galvanite',
+  links: [
+    { label: 'Work', href: '#work' },
+    { label: 'Contact', href: 'mailto:alex@galvanite.io' },
+    { label: 'FAQ', href: '#faq' },
+    { label: 'Privacy', href: 'legal/privacy-policy/' },
+  ],
   copyright: '©2026 Galvanite. All rights reserved.',
 };

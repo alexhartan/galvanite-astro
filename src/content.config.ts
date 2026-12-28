@@ -198,6 +198,15 @@ const clients = defineCollection({
     }),
 });
 
+const legal = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    updated: z.date(),
+  }),
+});
+
 export const collections = {
   caseStudies,
   stories,
@@ -207,4 +216,5 @@ export const collections = {
   faqs,
   testimonials,
   clients,
+  legal,
 };
