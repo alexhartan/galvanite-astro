@@ -807,6 +807,9 @@
   [data-slider][data-snap] & {
     transition: clip-path 320ms var(--ease-out-soft);
   }
+  [data-slider][data-intro] & {
+    transition: clip-path 600ms var(--ease-out);
+  }
   @media (prefers-reduced-motion: reduce) {
     [data-slider][data-snap] & {
       transition: none;
@@ -818,6 +821,9 @@
   left: var(--pos);
   [data-slider][data-snap] & {
     transition: left 320ms var(--ease-out-soft);
+  }
+  [data-slider][data-intro] & {
+    transition: left 600ms var(--ease-out);
   }
   @media (prefers-reduced-motion: reduce) {
     [data-slider][data-snap] & {
