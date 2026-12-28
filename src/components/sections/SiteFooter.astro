@@ -3,20 +3,16 @@ import Container from '../ui/Container.astro';
 import CtaButton from '../ui/CtaButton.astro';
 import GridGallery from '../ui/GridGallery.astro';
 import GridMark from '../ui/GridMark.astro';
-import LinkedInIcon from '../ui/LinkedInIcon.astro';
 import LogoWordmark from '../ui/LogoWordmark.astro';
-import MailIcon from '../ui/MailIcon.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
 interface Props {
   statement: { text: string; strong?: boolean }[];
   cta: { label: string; href: string };
-  email: string;
-  linkedin: string;
   links: { label: string; href: string }[];
   copyright: string;
 }
-const { statement, cta, email, linkedin, links, copyright } = Astro.props;
+const { statement, cta, links, copyright } = Astro.props;
 ---
 
 <footer id="contact" class="relative z-10 overflow-clip text-white">
@@ -49,14 +45,14 @@ const { statement, cta, email, linkedin, links, copyright } = Astro.props;
         </CtaButton>
       </div>
     </Container>
-    <Container class="pb-20">
-      <nav aria-label="Footer" class="mb-6">
-        <ul role="list" class="flex flex-wrap gap-x-8">
+    <Container>
+      <nav aria-label="Footer">
+        <ul role="list" class="flex flex-wrap gap-x-6 sm:gap-x-8">
           {links.map(({ label, href }) => (
             <li>
               <a
                 href={
-                  href.startsWith('mailto:')
+                  /^(https|mailto):/.test(href)
                     ? href
                     : `${import.meta.env.BASE_URL}${href}`
                 }
@@ -68,23 +64,12 @@ const { statement, cta, email, linkedin, links, copyright } = Astro.props;
           ))}
         </ul>
       </nav>
-      <p class="text-glacier text-sm font-extralight">{copyright}</p>
-      <div class="text-glacier -ml-1.5 mt-2 flex gap-1">
-        <a
-          href={linkedin}
-          class="flex size-11 items-center justify-center transition-colors duration-200 ease-out-soft hover:text-white focus-ring focus-visible:outline-white"
-        >
-          <LinkedInIcon class="size-6" />
-          <span class="sr-only">LinkedIn</span>
-        </a>
-        <a
-          href={`mailto:${email}`}
-          class="flex size-11 items-center justify-center transition-colors duration-200 ease-out-soft hover:text-white focus-ring focus-visible:outline-white"
-        >
-          <MailIcon class="size-6" />
-          <span class="sr-only">Email</span>
-        </a>
-      </div>
     </Container>
+    <div class="border-line-dark border-t">
+      <Container class="relative pt-3 pb-20">
+        <GridMark inverted class="absolute -top-px left-gutter" />
+        <p class="text-glacier text-sm font-extralight">{copyright}</p>
+      </Container>
+    </div>
   </div>
 </footer>
