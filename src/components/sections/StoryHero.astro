@@ -49,7 +49,7 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
           class="absolute inset-x-0 -top-1/3 h-5/3 w-full translate-y-(--shift) object-cover"
         />
       </div>
-      <dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+      <dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
         {facts.map(({ label, value, strong }) => (
           <div>
             <dt class="text-azure-deep caps text-xs">{label}</dt>
