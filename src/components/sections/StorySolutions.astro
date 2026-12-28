@@ -25,7 +25,7 @@ const { items } = Astro.props;
     The solution
   </h2>
   <div data-pin-track class="solution-pin" style={`--count: ${items.length}`}>
-    <div data-stage class="pointer-events-none relative">
+    <div data-stage class="bg-space-950 pointer-events-none relative">
       {items.map(({ eyebrow, heading, body, picture }, index) => (
         <article
           data-current={!index || undefined}
