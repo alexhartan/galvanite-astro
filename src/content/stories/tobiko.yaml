@@ -143,7 +143,7 @@ closingQuote:
         text: '“Many agencies I’ve worked with in the past required hand-holding and extensive feedback, but not Alex. ',
       }
     - {
-        text: 'He had a clear vision and was proactive from day one, going above and beyond to build a cohesive brand and website for our highly technical product.”',
+        text: "He had a clear vision and was proactive from day one, going above and beyond to build a cohesive brand and website for our highly technical\u00A0product.”",
         strong: true,
       }
   name: Carol Lu-Vernooij
