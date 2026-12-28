@@ -83,12 +83,14 @@ const stories = defineCollection({
         before: side,
         after: side,
       }),
-      brand: z.object({
-        eyebrow: z.string(),
-        heading: parts,
-        body: z.string(),
-        pictures: z.array(picture),
-      }),
+      brand: z
+        .object({
+          eyebrow: z.string(),
+          heading: parts,
+          body: z.string(),
+          pictures: z.array(picture),
+        })
+        .optional(),
       quote,
       closingQuote: quote,
       impact: z.object({
@@ -112,7 +114,7 @@ const stories = defineCollection({
       outcome: z.object({
         heading: parts,
         body: z.string(),
-        picture,
+        picture: picture.optional(),
       }),
     });
   },

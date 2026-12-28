@@ -7,7 +7,7 @@ import SectionFrame from '../ui/SectionFrame.astro';
 import StoryHeading from '../ui/StoryHeading.astro';
 import StoryPicture from '../ui/StoryPicture.astro';
 
-type Props = CollectionEntry<'stories'>['data']['brand'];
+type Props = NonNullable<CollectionEntry<'stories'>['data']['brand']>;
 const { eyebrow, heading, body, pictures } = Astro.props;
 ---
 
