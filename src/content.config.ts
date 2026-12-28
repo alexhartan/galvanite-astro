@@ -48,13 +48,15 @@ const stories = defineCollection({
         heading: z.string(),
         lead: z.string(),
         cover: picture,
-        facts: z.array(
-          z.object({
-            label: z.string(),
-            value: z.string(),
-            strong: z.boolean().default(false),
-          }),
-        ),
+        facts: z
+          .array(
+            z.object({
+              label: z.string(),
+              value: z.string(),
+              strong: z.boolean().default(false),
+            }),
+          )
+          .length(4),
       }),
       before: z.object({
         eyebrow: z.string(),
