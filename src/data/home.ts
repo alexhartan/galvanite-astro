@@ -57,7 +57,7 @@ export const wins: { heading: string; stats: Stat[] } = {
       icon: 'growth',
       value: '3.62x',
       label: 'Boost in organic search traffic,\nwithin two months',
-      href: '#work',
+      href: 'case-study/lumenstream/',
     },
   ],
 };

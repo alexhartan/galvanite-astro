@@ -40,8 +40,8 @@ const { data } = Astro.props.entry;
   <StoryHero {...data.hero} />
   <StoryBefore {...data.before} />
   <StoryChallenge {...data.challenge} />
-  <StorySolutions items={data.solutions} />
-  <StoryTransformation {...data.transformation} />
+  {data.solutions && <StorySolutions items={data.solutions} />}
+  {data.transformation && <StoryTransformation {...data.transformation} />}
   <StoryQuote {...data.quote} />
   {data.brand && <StoryBrand {...data.brand} />}
   <StoryImpact {...data.impact} />

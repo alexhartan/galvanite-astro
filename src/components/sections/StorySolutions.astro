@@ -9,7 +9,7 @@ import SectionFrame from '../ui/SectionFrame.astro';
 import StoryHeading from '../ui/StoryHeading.astro';
 
 interface Props {
-  items: CollectionEntry<'stories'>['data']['solutions'];
+  items: NonNullable<CollectionEntry<'stories'>['data']['solutions']>;
 }
 const { items } = Astro.props;
 ---
