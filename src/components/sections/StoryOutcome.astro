@@ -7,7 +7,7 @@ import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
 type Props = CollectionEntry<'stories'>['data']['outcome'];
-const { heading, body, picture } = Astro.props;
+const { heading, body, picture, stats } = Astro.props;
 ---
 
 <Section id="outcome" labelledby="outcome-heading" class="pb-27.5 lg:pb-39.5">
@@ -22,7 +22,7 @@ const { heading, body, picture } = Astro.props;
       <div
         class:list={[
           'relative z-10 px-8 pt-12 lg:w-1/2 lg:px-15 lg:py-0',
-          !picture && 'pb-12',
+          !picture && !stats && 'pb-12',
         ]}
       >
         <h2
@@ -47,6 +47,18 @@ const { heading, body, picture } = Astro.props;
           }}
           class="w-full lg:h-full lg:w-auto lg:max-w-none"
         />
+      )}
+      {stats && (
+        <dl class="relative z-10 grid gap-8 px-8 pt-10 pb-12 lg:w-1/2 lg:px-15 lg:py-0">
+          {stats.map(({ value, label }) => (
+            <div class="flex flex-col-reverse">
+              <dt class="text-frost caps mt-3 border-t border-white/15 pt-3 text-xs">
+                {label}
+              </dt>
+              <dd class="text-headline font-semibold">{value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
     </div>
   </Container>

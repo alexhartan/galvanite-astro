@@ -11,7 +11,7 @@ hero:
     - { label: Product, value: "Lighting\nas a Service" }
     - { label: Founded, value: "2017, in Belfast\nby Alistair Brown" }
     - { label: Engagement, value: "Full Brand &\nWebsite Revamp" }
-    - { label: Result, value: "3.6× Organic\nSearch Traffic", strong: true }
+    - { label: Result, value: "+262% Organic\nSearch Traffic", strong: true }
 before:
   eyebrow: The Context
   heading:
@@ -79,7 +79,9 @@ transformation:
       - The payoff, clear from the headline
       - Well-known clients on the first screen
       - Clear visuals that explain the business model
-      - A sales tool that works around the clock
+      - +262% organic search traffic
+      - +125% organic engagement time
+      - +21.4% organic engagement rate
 brand:
   eyebrow: The Brand Identity
   heading:
@@ -119,16 +121,17 @@ impact:
       summary: 'The new website explains the pay-as-you-save model and builds trust with social proof, around the clock.'
       art: updates
     - title: Visitors stay longer
-      summary: 'Engagement time from organic search grew 2.3× within the first two months.'
+      summary: 'Engagement time from organic search grew 125% within the first two months.'
       art: growth
 outcome:
   heading:
-    - { text: '3.6× organic traffic', strong: true }
-    - { text: ",\nin two months" }
+    - { text: "The numbers,\n" }
+    - { text: 'two months after launch', strong: true }
   body: 'Since the rebrand, LumenStream has continued to grow, helping clients modernize their lighting, unlock savings and cut carbon emissions. Their model benefits everyone, from finance and facilities managers to frontline teams and the planet.'
-  picture:
-    image: ../../assets/case-studies/lumenstream/award.webp
-    alt: 'Two men in black tie on stage, holding a glass award between them'
+  stats:
+    - { value: '+262%', label: Organic search traffic }
+    - { value: '+125%', label: Organic engagement time }
+    - { value: '+21.4%', label: Organic engagement rate }
 closingQuote:
   parts:
     - { text: '“We’ve seen a significant boost in traffic, ' }

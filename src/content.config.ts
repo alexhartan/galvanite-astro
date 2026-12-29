@@ -121,6 +121,9 @@ const stories = defineCollection({
         heading: parts,
         body: z.string(),
         picture: picture.optional(),
+        stats: z
+          .array(z.object({ value: z.string(), label: z.string() }))
+          .optional(),
       }),
     });
   },
