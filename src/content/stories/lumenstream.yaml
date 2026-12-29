@@ -34,6 +34,31 @@ challenge:
   picture:
     image: ../../assets/case-studies/lumenstream/strategy.png
     alt: 'Pages from the LumenStream brand strategy roadmap, with customer profiles for a CFO and a facilities manager'
+solutions:
+  - eyebrow: The solution
+    heading:
+      - { text: "An identity built on\n" }
+      - { text: 'clarity and light', strong: true }
+    body: 'Inspired by how rays of light flow, the logo’s three symmetrical arcs stand for clarity, cohesion and control. We built a full identity system around it, and distilled it into brand guidelines the team can use with confidence.'
+    picture:
+      image: ../../assets/case-studies/lumenstream/process-guidelines.webp
+      alt: 'The LumenStream brand guidelines, one book closed and one open on the color palette and logo clearspace pages'
+  - eyebrow: The solution
+    heading:
+      - { text: "A website that\n" }
+      - { text: 'earns trust', strong: true }
+    body: 'Lighting as a Service was a new model that buyers had to understand before they could commit. The website explains it in plain words, and backs it up with case studies and well-known clients.'
+    picture:
+      image: ../../assets/case-studies/lumenstream/process-laptop.webp
+      alt: 'The new LumenStream homepage on a laptop next to a coffee cup: “Smarter lighting that pays for itself”'
+  - eyebrow: The solution
+    heading:
+      - { text: "One clear offer\n" }
+      - { text: 'in every message', strong: true }
+    body: 'We carried the identity into LumenStream’s marketing collateral. Each piece leads with one simple idea, so buyers can grasp the offer at a glance, before they ever visit the website.'
+    picture:
+      image: ../../assets/case-studies/lumenstream/process-phone.webp
+      alt: 'A LumenStream social media story on a phone held in one hand: “Get Lighting as a Service”'
 transformation:
   heading: Before and after
   caption: LumenStream Homepage
@@ -55,6 +80,23 @@ transformation:
       - Well-known clients on the first screen
       - Clear visuals that explain the business model
       - A sales tool that works around the clock
+brand:
+  eyebrow: The Brand Identity
+  heading:
+    - { text: "Easy to recognize,\n" }
+    - { text: 'wherever it shows up', strong: true }
+  body: 'The same symbol, colors and typography run through every touchpoint. Customers, partners and investors see one confident company, whether they open a guide, read a case study or meet the team.'
+  pictures:
+    - image: ../../assets/case-studies/lumenstream/brand-polo.webp
+      alt: 'Front and back of a navy LumenStream polo shirt with yellow trim'
+    - image: ../../assets/case-studies/lumenstream/brand-guide.png
+      alt: 'LumenStream article on a phone: “The Ultimate Guide to LED Lighting Upgrades”'
+    - image: ../../assets/case-studies/lumenstream/brand-wickes.webp
+      alt: 'LumenStream case study on a laptop: “Wickes Stores Distribution Centre: Shedding Light on Modern Solutions”'
+    - image: ../../assets/case-studies/lumenstream/brand-symbol.png
+      alt: 'A hand holding a glowing glass tile with the LumenStream symbol'
+    - image: ../../assets/case-studies/lumenstream/brand-station.webp
+      alt: 'LumenStream ad on a station platform: “Smarter lighting, zero money down”'
 quote:
   parts:
     - {
@@ -84,6 +126,9 @@ outcome:
     - { text: '3.6× organic traffic', strong: true }
     - { text: ",\nin two months" }
   body: 'Since the rebrand, LumenStream has continued to grow, helping clients modernize their lighting, unlock savings and cut carbon emissions. Their model benefits everyone, from finance and facilities managers to frontline teams and the planet.'
+  picture:
+    image: ../../assets/case-studies/lumenstream/award.webp
+    alt: 'Two men in black tie on stage, holding a glass award between them'
 closingQuote:
   parts:
     - { text: '“We’ve seen a significant boost in traffic, ' }
