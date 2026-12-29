@@ -29,8 +29,8 @@ challenge:
   heading:
     - { text: "Buying lighting,\n" }
     - { text: 'getting much more', strong: true }
-  lead: 'After the brand strategy workshops, one thing became clear: customers came for a lighting upgrade, but they also got confidence, clarity and, most importantly, cash flow.'
-  conclusion: 'As a result, the brand had to show what everyone gains, from CFOs to energy and facilities managers.'
+  lead: 'During the brand strategy workshops, we understood that the client objections regarding cashflow were LumenStream’s competitive advantage.'
+  conclusion: 'So we focused their messaging around this promise: that LumenStream helps you upgrade your lighting and puts money in your pocket.'
   picture:
     image: ../../assets/case-studies/lumenstream/strategy.png
     alt: 'Pages from the LumenStream brand strategy roadmap, with customer profiles for a CFO and a facilities manager'
