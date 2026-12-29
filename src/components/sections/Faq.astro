@@ -40,8 +40,10 @@ const answer =
     class="border-line from-tint to-transparent relative border-t bg-linear-to-b"
   >
     <Container>
-      <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
-      <div class="pt-33 pb-30 lg:py-40">
+      <Eyebrow id={`${id}-label`} quiet>
+        {label}
+      </Eyebrow>
+      <div class="pt-24 pb-30 lg:py-40">
         <h3 class="text-assess text-ocean pb-3 font-normal">{heading}</h3>
         <div class="relative grid gap-x-8 gap-y-12 lg:grid-cols-12 lg:pr-4">
           <div class="bg-line absolute top-0 -left-edge-bleed h-px w-screen"></div>
@@ -63,7 +65,10 @@ const answer =
                 </li>
               ))}
             </ul>
-            <div aria-hidden="true" class="invisible col-start-1 row-start-1">
+            <div
+              aria-hidden="true"
+              class="invisible col-start-1 row-start-1 max-lg:hidden"
+            >
               {faqs.map(({ data }) => (
                 <p class={question}>{data.question}</p>
               ))}
@@ -78,14 +83,14 @@ const answer =
           </div>
           <aside
             aria-labelledby={`${id}-contact`}
-            class="bg-space-950 @container relative isolate flex aspect-4/5 flex-col justify-end self-start overflow-clip rounded-2xl p-4 text-white lg:col-span-4 lg:col-start-9"
+            class="bg-space-950 @container relative isolate flex aspect-4/5 flex-col justify-end self-start sm:max-lg:max-w-md overflow-clip rounded-2xl p-4 text-white lg:col-span-4 lg:col-start-9"
           >
             <Picture
               src={photo}
               alt={contact.alt}
               formats={['avif', 'webp']}
               widths={[400, 576, 800]}
-              sizes="(min-width: 64rem) 40vw, 100vw"
+              sizes="(min-width: 64rem) 40vw, (min-width: 40rem) 28rem, 100vw"
               class="absolute inset-0 -z-10 size-full object-cover object-top"
             />
             <div

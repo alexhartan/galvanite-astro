@@ -18,7 +18,7 @@ const picture = {
   pictureAttributes: { class: 'absolute inset-0 block' },
 };
 const box =
-  'rounded-2xl border border-t-2 border-line-solid bg-white py-6.5 pr-6.5 pl-4 drop-shadow-card transition-opacity duration-500 ease-in-out-soft motion-reduce:transition-none order-last lg:order-none lg:pointer-events-none lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:opacity-0';
+  'rounded-2xl border border-t-2 border-line-solid bg-white py-6.5 px-6.5 drop-shadow-card transition-opacity duration-500 ease-in-out-soft motion-reduce:transition-none order-last lg:order-none lg:pointer-events-none lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:opacity-0';
 ---
 
 <Section id="transformation" labelledby="transformation-heading">
@@ -44,11 +44,11 @@ const box =
     <Container class="pt-12 pb-36 lg:pb-48">
       <figure
         data-compare
-        class="group/compare relative grid gap-x-8 gap-y-6 lg:grid-cols-12"
+        class="group/compare relative grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-12"
       >
         <div
           data-slider
-          class="border-ink/10 relative isolate aspect-video overflow-clip rounded-lg border lg:col-span-8 lg:col-start-3"
+          class="border-ink/10 relative isolate aspect-video overflow-clip rounded-lg border md:col-span-2 lg:col-span-8 lg:col-start-3"
           style="--pos: 50%"
         >
           <Picture
@@ -109,32 +109,40 @@ const box =
             value="50"
             step="0.1"
             aria-label="Compare the old and new homepage"
-            class="absolute inset-0 z-20 size-full cursor-ew-resize appearance-none opacity-0"
+            class="absolute inset-0 z-20 size-full touch-pan-y cursor-ew-resize appearance-none opacity-0"
           />
         </div>
-        <ul
-          aria-label={before.label}
+        <div
           class:list={[
             box,
-            'text-graphite/80 text-answer lg:text-link-sm 4xl:text-answer list-disc space-y-1 text-balance pl-10 lg:-left-5 hang:col-span-2 hang:col-start-1 hang:-right-13 hang:left-auto hang:w-max hang:max-w-compare-note lg:group-data-before/compare:opacity-100',
+            'text-graphite/80 text-answer lg:text-link-sm 4xl:text-answer text-balance lg:-left-5 hang:col-span-2 hang:col-start-1 hang:-right-13 hang:left-auto hang:w-max hang:max-w-compare-note lg:group-data-before/compare:opacity-100',
           ]}
         >
-          {before.items.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-        <ul
-          aria-label={after.label}
+          <p id="before-label" class="mb-2 font-semibold lg:sr-only">
+            {before.label}
+          </p>
+          <ul aria-labelledby="before-label" class="list-disc space-y-1 pl-3.5">
+            {before.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div
           class:list={[
             box,
-            'text-ocean text-answer lg:text-link-sm 4xl:text-answer list-disc space-y-1 text-balance pl-10 font-medium lg:-right-5 lg:max-w-sm hang:col-span-2 hang:col-start-11 hang:right-auto hang:-left-13 hang:w-max hang:max-w-compare-note lg:group-data-after/compare:opacity-100',
+            'text-ocean text-answer lg:text-link-sm 4xl:text-answer text-balance font-medium lg:-right-5 lg:max-w-sm hang:col-span-2 hang:col-start-11 hang:right-auto hang:-left-13 hang:w-max hang:max-w-compare-note lg:group-data-after/compare:opacity-100',
           ]}
         >
-          {after.items.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-        <figcaption class="text-graphite/80 text-center text-sm lg:col-span-12 lg:-mt-3.5">
+          <p id="after-label" class="mb-2 font-semibold lg:sr-only">
+            {after.label}
+          </p>
+          <ul aria-labelledby="after-label" class="list-disc space-y-1 pl-3.5">
+            {after.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <figcaption class="text-graphite/80 text-center text-sm md:col-span-2 lg:col-span-12 lg:-mt-3.5">
           {caption}
         </figcaption>
       </figure>

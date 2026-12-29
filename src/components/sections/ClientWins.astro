@@ -23,7 +23,12 @@ const testimonials = (
 ).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Section id={id} tone="dark" labelledby={`${id}-heading`}>
+<Section
+  id={id}
+  tone="dark"
+  labelledby={`${id}-heading`}
+  class="max-lg:bg-space-950/65"
+>
   <div class="relative pt-35 pb-3 lg:pt-49">
     <SectionFrame inverted top={false} />
     <Container>
@@ -39,7 +44,7 @@ const testimonials = (
     <div class="relative pb-35">
       <SectionFrame inverted top={false} />
       <Container class="@container">
-        <Eyebrow id={`${id}-label`} inverted>
+        <Eyebrow id={`${id}-label`} inverted quiet>
           {label}
         </Eyebrow>
         <div id="results">
@@ -90,7 +95,7 @@ const testimonials = (
                           <p class="text-person font-semibold tracking-wider uppercase">
                             {data.name}
                           </p>
-                          <p class="text-sky text-role mt-1 font-medium tracking-wider uppercase">
+                          <p class="text-sky text-role max-lg:text-xs mt-1 font-medium tracking-wider uppercase">
                             {data.role}
                           </p>
                         </div>
