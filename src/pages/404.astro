@@ -1,23 +1,46 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import SlimFooter from '../components/sections/SlimFooter.astro';
 import Container from '../components/ui/Container.astro';
+import CtaButton from '../components/ui/CtaButton.astro';
+import Logo from '../components/ui/Logo.astro';
+import StarBackdrop from '../components/ui/StarBackdrop.astro';
+import { footer } from '../data/home';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
   title="Page not found | Galvanite"
-  description="The page you are looking for does not exist."
+  description="The page you are looking for is not available."
 >
-  <section class="from-space-900 to-space-800 flex min-h-svh items-center bg-linear-to-br">
+  <header slot="header" class="absolute inset-x-0 top-0 z-20 pt-5.5">
     <Container>
-      <h1 class="text-display font-extralight text-white">Page not found</h1>
-      <p class="text-lead text-white/85 mt-5">
-        <a
-          href={import.meta.env.BASE_URL}
-          class="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          Return to the homepage
-        </a>
+      <a
+        href={import.meta.env.BASE_URL}
+        aria-label="Galvanite home"
+        class="focus-ring rounded-surface -m-0.5 inline-flex size-11 items-center justify-center text-white focus-visible:outline-white"
+      >
+        <Logo />
+      </a>
+    </Container>
+  </header>
+  <StarBackdrop planet />
+  <section
+    aria-labelledby="missing-heading"
+    class="py-nav relative flex min-h-svh items-center text-white"
+  >
+    <Container class="py-12">
+      <h1 id="missing-heading" class="text-display font-light">
+        <span class="text-code block font-semibold">404</span> Not Found
+      </h1>
+      <p class="text-code-note text-frost mt-6 font-light text-balance">
+        It seems that the page you’re looking for is not available.
       </p>
+      <div class="mt-8 flex">
+        <CtaButton href={import.meta.env.BASE_URL} link="h-12 px-8">
+          Back to Homepage
+        </CtaButton>
+      </div>
     </Container>
   </section>
+  <SlimFooter slot="footer" copyright={footer.copyright} />
 </BaseLayout>

@@ -60,6 +60,10 @@ const footerSteps = defaultSteps
     step.section === 'faq' ? { ...step, section: 'contact', at: -1.45 } : step,
   );
 
+const parkedSteps = defaultSteps.filter(
+  ({ section, at }) => section === 'page' && at === 0.5,
+);
+
 const easings: Record<CameraEasing, (t: number) => number> = {
   linear: (t) => t,
   'ease-in': (t) => t * t,
@@ -349,6 +353,7 @@ export function initHeroScene(
   let entry = window.scrollY === 0 && !reducedMotion.matches ? -1 : 0;
   let entering = false;
   const fixed = canvas.hasAttribute('data-sky-only');
+  const parked = canvas.hasAttribute('data-parked');
 
   const hero = canvas.closest<HTMLElement>('[data-hero]');
   const layer = canvas.closest<HTMLElement>('[data-scene-layer]');
@@ -366,8 +371,8 @@ export function initHeroScene(
   let zoneActive = false;
   let skyOnly = fixed;
   let sky = +fixed;
+  if (fixed || parked) entry = 0;
   if (fixed) {
-    entry = 0;
     hero?.toggleAttribute('data-sky', true);
   }
 
@@ -378,6 +383,10 @@ export function initHeroScene(
   ];
   const footer = fixed ? document.getElementById('contact') : null;
   const measure = () => {
+    if (parked) {
+      progress = 0;
+      return;
+    }
     if (fixed) {
       visible = true;
       const near =
@@ -469,7 +478,9 @@ export function initHeroScene(
 
     document.documentElement.style.setProperty(
       '--grid-invert',
-      (fixed || zoneActive ? 1 : smoothstep(0.85, 1, target)).toFixed(4),
+      (fixed || parked || zoneActive ? 1 : smoothstep(0.85, 1, target)).toFixed(
+        4,
+      ),
     );
 
     if (renderer) {
@@ -480,7 +491,11 @@ export function initHeroScene(
       if (entry < 0) entry = now;
       const k = entry > 0 ? clamp01((now - entry) / ENTRY_MS) : 1;
       entering = k < 1;
-      const list = fixed && !skyOnly ? footerSteps : steps;
+      const list = parked
+        ? parkedSteps
+        : fixed && !skyOnly
+          ? footerSteps
+          : steps;
       const base = list?.length
         ? poseAt(list, scroll)
         : {

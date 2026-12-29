@@ -141,6 +141,10 @@
   --text-display: clamp(3.25rem, 6.77vw, 8.125rem);
   --text-display--line-height: var(--leading-display);
   --text-display--letter-spacing: var(--tracking-display);
+  --text-code: calc(var(--text-display) * 2.18);
+  --text-code--line-height: 0.8;
+  --text-code--letter-spacing: var(--tracking-snug);
+  --text-code-note: clamp(1rem, 1.1vw, 1.32rem);
   --text-display-half: calc(50cqi / 7.4974);
   --text-display-half--line-height: var(--leading-display);
   --text-display-half--letter-spacing: var(--tracking-display);
