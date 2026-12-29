@@ -5,7 +5,7 @@ hero:
   heading: 'How Quotient AI’s rebrand led to a successful exit in under two months'
   lead: 'Quotient had a breakthrough product, but their website and brand told a fraction of that story. We sharpened their positioning, revitalized the brand and rebuilt the website, giving the product the stage it deserves.'
   cover:
-    image: ../../assets/case-studies/quotient-ai/hero.jpg
+    image: ../../assets/case-studies/quotient-ai/hero.webp
     alt: 'The new Quotient AI homepage on a laptop: “Turn your AI agents into experts”'
   facts:
     - { label: Product, value: "AI Agent\nEvaluation" }
@@ -126,7 +126,7 @@ outcome:
     - { text: ",\nin under two months" }
   body: 'The rebrand gave Quotient the credibility and clarity to stand alongside the enterprise players they were selling to, and ultimately, the one that acquired them. Julia and Freddie joined Databricks to lead agent evaluation and reinforcement learning.'
   picture:
-    image: ../../assets/case-studies/quotient-ai/acquired.jpg
+    image: ../../assets/case-studies/quotient-ai/acquired.webp
     alt: 'The Quotient AI team above the announcement: Databricks acquires Quotient AI to power AI agent evaluations'
 closingQuote:
   parts:
