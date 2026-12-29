@@ -136,9 +136,10 @@ closingQuote:
   parts:
     - { text: '“We’ve seen a significant boost in traffic, ' }
     - {
-        text: 'and received so many compliments from visitors at events.”',
+        text: 'and received so many compliments from visitors at events. ',
         strong: true,
       }
+    - { text: 'Hire Alex for any strategic design work!”' }
   name: Stephanie McNeill
   role: CMO of LumenStream
   photo: ../../assets/case-studies/lumenstream/stephanie.jpg
