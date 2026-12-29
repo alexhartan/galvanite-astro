@@ -142,10 +142,10 @@ closingQuote:
   photo: ../../assets/case-studies/quotient-ai/julia.jpg
 next:
   eyebrow: Next case study
-  heading: 'How the Tobiko Data rebrand primed them for rapid growth & acquisition'
-  body: 'Data engineers loved all three Tobiko products, but they seemed like disconnected tools. We brought them together under the same brand, positioning them as the superior alternative to legacy solutions.'
-  note: 'Acquired by Fivetran, 5 months after the revamp'
-  href: 'case-study/tobiko/'
+  heading: 'Lighting the way: Building trust around an innovative business model'
+  body: 'LumenStream’s pay-as-you-save model had a lot of momentum, but their branding was holding them back. We clarified their edge and built a cohesive brand story around it, one that educates buyers and earns their trust.'
+  note: '+262% organic search traffic, 2 months after launch'
+  href: 'case-study/lumenstream/'
   picture:
-    image: ../../assets/case-studies/tobiko.jpg
-    alt: 'Tobiko Cloud homepage on a phone: “The new standard in data transformations”'
+    image: ../../assets/case-studies/lumenstream/hero.webp
+    alt: 'The new LumenStream homepage on a laptop: “Smarter lighting that pays for itself”'
