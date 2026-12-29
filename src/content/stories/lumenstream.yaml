@@ -34,6 +34,27 @@ challenge:
   picture:
     image: ../../assets/case-studies/lumenstream/strategy.png
     alt: 'Pages from the LumenStream brand strategy roadmap, with customer profiles for a CFO and a facilities manager'
+transformation:
+  heading: Before and after
+  caption: LumenStream Homepage
+  before:
+    label: Before
+    image: ../../assets/case-studies/lumenstream/old-lumenstream.webp
+    alt: 'The old LumenStream homepage: “Sustainability simplified”'
+    items:
+      - A headline that could belong to anyone
+      - Zero upfront cost, lost in the small text
+      - Navigation hidden behind a menu icon
+      - Limited how the business was perceived
+  after:
+    label: After
+    image: ../../assets/case-studies/lumenstream/new-lumenstream.png
+    alt: 'The new LumenStream homepage: “Smarter lighting that pays for itself”'
+    items:
+      - The payoff, clear from the headline
+      - Well-known clients on the first screen
+      - Clear visuals that explain the business model
+      - A sales tool that works around the clock
 quote:
   parts:
     - {
