@@ -7,7 +7,7 @@ import LoopVideo from '../ui/LoopVideo.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
-type Props = CollectionEntry<'stories'>['data']['transformation'];
+type Props = NonNullable<CollectionEntry<'stories'>['data']['transformation']>;
 const { heading, caption, before, after } = Astro.props;
 const picture = {
   formats: ['avif', 'webp'] as ('avif' | 'webp')[],

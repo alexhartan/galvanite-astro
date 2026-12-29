@@ -1,0 +1,84 @@
+title: 'LumenStream Case Study: Building Trust | Galvanite'
+description: 'How a clear position, a new identity and a modern website helped LumenStream build trust around its pay-as-you-save lighting model.'
+hero:
+  eyebrow: LumenStream Case Study
+  heading: 'Lighting the way: Building trust around an innovative business model'
+  lead: 'LumenStream’s pay-as-you-save model had a lot of momentum, but their branding was holding them back. We clarified their edge and built a cohesive brand story around it, one that educates buyers and earns their trust.'
+  cover:
+    image: ../../assets/case-studies/lumenstream/hero.webp
+    alt: 'The new LumenStream homepage on a laptop: “Smarter lighting that pays for itself”'
+  facts:
+    - { label: Product, value: "Lighting\nas a Service" }
+    - { label: Founded, value: "2017, in Belfast\nby Alistair Brown" }
+    - { label: Engagement, value: "Full Brand &\nWebsite Revamp" }
+    - { label: Result, value: "3.6× Organic\nSearch Traffic", strong: true }
+before:
+  eyebrow: The Context
+  heading:
+    - { text: "A proven model,\n" }
+    - { text: "growing faster\nthan its brand", strong: true }
+  body:
+    - 'Alistair Brown founded LumenStream in 2017, on the belief that energy efficiency should be as accessible as it is essential. Their pay-as-you-save model removes the upfront cost of a lighting upgrade, so businesses cut carbon and save from day one.'
+    - 'By the time we met, the model was proven and the company was growing fast. The brand that had served them well was now limiting how the business was perceived, and holding back the next phase of growth.'
+  shots:
+    - image: ../../assets/case-studies/lumenstream/context.webp
+      alt: 'A smiling man in a striped shirt, leaning on a railing at the Belfast waterfront'
+      caption: 'Belfast, home of LumenStream'
+challenge:
+  eyebrow: The brand strategy
+  heading:
+    - { text: "Buying lighting,\n" }
+    - { text: 'getting much more', strong: true }
+  lead: 'After the brand strategy workshops, one thing became clear: customers came for a lighting upgrade, but they also got confidence, clarity and, most importantly, cash flow.'
+  conclusion: 'As a result, the brand had to show what everyone gains, from CFOs to energy and facilities managers.'
+  picture:
+    image: ../../assets/case-studies/lumenstream/strategy.png
+    alt: 'Pages from the LumenStream brand strategy roadmap, with customer profiles for a CFO and a facilities manager'
+quote:
+  parts:
+    - {
+        text: '“The rebrand and new website are incredibly impactful and truly reflect who we are. ',
+      }
+    - {
+        text: 'Alex translated what we do into a genuine masterpiece!”',
+        strong: true,
+      }
+  name: Stephanie McNeill
+  role: CMO of LumenStream
+  photo: ../../assets/case-studies/lumenstream/stephanie.jpg
+impact:
+  heading: The Impact
+  items:
+    - title: One promise for every buyer
+      summary: 'CFOs, energy managers and facilities managers all get the same clear message: smarter lighting that pays for itself.'
+      art: voice
+    - title: A website that sells
+      summary: 'The new website explains the pay-as-you-save model and builds trust with social proof, around the clock.'
+      art: updates
+    - title: Visitors stay longer
+      summary: 'Engagement time from organic search grew 2.3× within the first two months.'
+      art: growth
+outcome:
+  heading:
+    - { text: '3.6× organic traffic', strong: true }
+    - { text: ",\nin two months" }
+  body: 'Since the rebrand, LumenStream has continued to grow, helping clients modernize their lighting, unlock savings and cut carbon emissions. Their model benefits everyone, from finance and facilities managers to frontline teams and the planet.'
+closingQuote:
+  parts:
+    - { text: '“We’ve seen a significant boost in traffic, ' }
+    - {
+        text: 'and received so many compliments from visitors at events.”',
+        strong: true,
+      }
+  name: Stephanie McNeill
+  role: CMO of LumenStream
+  photo: ../../assets/case-studies/lumenstream/stephanie.jpg
+next:
+  eyebrow: Next case study
+  heading: 'How the Tobiko Data rebrand primed them for rapid growth & acquisition'
+  body: 'Data engineers loved all three Tobiko products, but they seemed like disconnected tools. We brought them together under the same brand, positioning them as the superior alternative to legacy solutions.'
+  note: 'Acquired by Fivetran, 5 months after the revamp'
+  href: 'case-study/tobiko/'
+  picture:
+    image: ../../assets/case-studies/tobiko.jpg
+    alt: 'Tobiko Cloud homepage on a phone: “The new standard in data transformations”'

@@ -71,20 +71,24 @@ const stories = defineCollection({
         conclusion: z.string(),
         picture,
       }),
-      solutions: z.array(
-        z.object({
-          eyebrow: z.string(),
-          heading: parts,
-          body: z.string(),
-          picture,
-        }),
-      ),
-      transformation: z.object({
-        heading: z.string(),
-        caption: z.string(),
-        before: side,
-        after: side,
-      }),
+      solutions: z
+        .array(
+          z.object({
+            eyebrow: z.string(),
+            heading: parts,
+            body: z.string(),
+            picture,
+          }),
+        )
+        .optional(),
+      transformation: z
+        .object({
+          heading: z.string(),
+          caption: z.string(),
+          before: side,
+          after: side,
+        })
+        .optional(),
       brand: z
         .object({
           eyebrow: z.string(),
