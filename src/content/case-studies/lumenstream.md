@@ -10,5 +10,5 @@ imageAlt: 'LumenStream homepage on a laptop, reading “Smarter lighting that pa
 logo: ../../assets/case-studies/logos/lumenstream.svg
 stats:
   - '3.6× Organic Search Traffic, within the first 2 months'
-  - '2.3× Organic Engagement Time, within the first 2 months'
+  - '2.25× Organic Engagement Rate, within the first 2 months'
 ---
