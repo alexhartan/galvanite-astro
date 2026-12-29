@@ -48,7 +48,7 @@ const { eyebrow, heading, body, note, href, picture } = Astro.props;
               <path d="M18.91 17.68h13.77v13.77M32.68 17.68l-15 15" />
             </svg>
           </span>
-          <div class="from-space-950/0 to-space-950/80 ease-in-out-soft case-open:ease-out-soft case-open:opacity-100 case-open:duration-700 absolute inset-x-0 bottom-0 flex h-26 items-end bg-linear-to-b px-7 pb-4 opacity-0 transition-opacity duration-500 pointer-coarse:opacity-100">
+          <div class="from-space-950/0 to-space-950/80 pointer-coarse:via-space-950/90 pointer-coarse:to-space-950 ease-in-out-soft case-open:ease-out-soft case-open:opacity-100 case-open:duration-700 absolute inset-x-0 bottom-0 flex h-26 items-end bg-linear-to-b px-7 pb-4 opacity-0 transition-opacity duration-500 pointer-coarse:opacity-100">
             <p class="case-reveal pointer-coarse:opacity-100 pointer-coarse:translate-0 text-lg font-semibold text-white">
               {note}
             </p>
@@ -56,7 +56,7 @@ const { eyebrow, heading, body, note, href, picture } = Astro.props;
         </div>
         <div class="text-balance lg:col-span-5">
           <p class="text-azure-deep caps text-xs">{eyebrow}</p>
-          <h2 id="next-heading" class="text-assess text-ocean mt-2 font-normal">
+          <h2 id="next-heading" class="text-assess text-ocean headline mt-2">
             {heading}
           </h2>
           <p class="text-graphite/80 text-answer mt-6">{body}</p>
