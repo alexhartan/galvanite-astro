@@ -76,7 +76,7 @@ const stories = defineCollection({
           eyebrow: z.string(),
           heading: parts,
           body: z.string(),
-          picture: picture.extend({ portrait: image().optional() }),
+          picture,
         }),
       ),
       transformation: z.object({

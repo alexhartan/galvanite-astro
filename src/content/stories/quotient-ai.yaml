@@ -41,7 +41,7 @@ solutions:
       - { text: " for the\nQuotient ecosystem" }
     body: 'We brought the product, the research, the case studies and the Limbic sub-brand under one roof. Quotient Labs got its own stage, turning the research behind the product into a reason to trust it.'
     picture:
-      image: ../../assets/case-studies/quotient-ai/process-phone.jpg
+      image: ../../assets/case-studies/quotient-ai/process-phone.webp
       alt: 'The Quotient AI mobile homepage on a phone held in one hand: “Turn your AI agents into experts”'
   - eyebrow: The solution
     heading:
@@ -49,7 +49,7 @@ solutions:
       - { text: 'looks the part', strong: true }
     body: 'Quotient was selling to enterprise players, so the brand had to stand alongside them. The new identity gave them that credibility, and stays consistent from the homepage down to the team’s badges.'
     picture:
-      image: ../../assets/case-studies/quotient-ai/process-badge.jpg
+      image: ../../assets/case-studies/quotient-ai/process-badge.webp
       alt: 'A Quotient AI identity pass for Julia Neagu, Founder and CEO, on a lanyard'
   - eyebrow: The solution
     heading:
@@ -57,8 +57,7 @@ solutions:
       - { text: 'obvious in seconds', strong: true }
     body: 'Clear messaging and visual storytelling replaced the dense tech specs. The new structure makes the product’s value obvious within seconds, and leads engineering leaders to one next step: requesting early access.'
     picture:
-      image: ../../assets/case-studies/quotient-ai/process-billboard.jpg
-      portrait: ../../assets/case-studies/quotient-ai/process-billboard-mobile.jpg
+      image: ../../assets/case-studies/quotient-ai/process-billboard.webp
       alt: 'A large Quotient AI screen in a dark hall: “The Engine of Agentic Superintelligence”'
 transformation:
   heading: Before and after
@@ -91,7 +90,7 @@ brand:
   pictures:
     - image: ../../assets/case-studies/quotient-ai/brand-form.jpg
       alt: 'Quotient AI early access form on a phone'
-    - image: ../../assets/case-studies/quotient-ai/brand-homepage.jpg
+    - image: ../../assets/case-studies/quotient-ai/brand-homepage.webp
       alt: 'Quotient AI homepage on a laptop between rocks: “Integrates in minutes” and a featured case study'
     - image: ../../assets/case-studies/quotient-ai/brand-phone.jpg
       alt: 'Quotient AI mobile homepage on a phone: “Turn your AI agents into experts”'
