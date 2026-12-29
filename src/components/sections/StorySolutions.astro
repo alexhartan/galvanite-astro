@@ -42,31 +42,10 @@ const { items } = Astro.props;
               ]}
               sizes="100vw"
               quality={78}
-              loading={picture.portrait ? 'lazy' : 'eager'}
-              pictureAttributes={{
-                class: [
-                  'block size-full',
-                  picture.portrait && 'max-lg:portrait:hidden',
-                ]
-                  .filter(Boolean)
-                  .join(' '),
-              }}
+              loading="eager"
+              pictureAttributes={{ class: 'block size-full' }}
               class="size-full object-cover"
             />
-            {picture.portrait && (
-              <Picture
-                src={picture.portrait}
-                alt={picture.alt}
-                formats={['avif', 'webp']}
-                widths={[720, picture.portrait.width]}
-                sizes="100vw"
-                quality={78}
-                pictureAttributes={{
-                  class: 'hidden size-full max-lg:portrait:block',
-                }}
-                class="size-full object-cover"
-              />
-            )}
             {picture.video && (
               <LoopVideo
                 name={picture.video}
