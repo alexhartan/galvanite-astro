@@ -3,7 +3,7 @@ description: 'How a clear position, a new identity and a modern website helped L
 hero:
   eyebrow: LumenStream Case Study
   heading: 'Lighting the way: Building trust around an innovative business model'
-  lead: 'LumenStream’s pay-as-you-save model was gaining momentum, but their branding and website were holding them back. We clarified their edge and created the new story around it, plus a fast website and a complete brand toolkit.'
+  lead: 'LumenStream’s pay-as-you-save model had real momentum, but their branding and website were becoming the bottleneck. We refined their positioning, and built a performant website and a complete brand toolkit to support their new story.'
   cover:
     image: ../../assets/case-studies/lumenstream/hero.webp
     alt: 'The new LumenStream homepage on a laptop: “Smarter lighting that pays for itself”'
@@ -37,9 +37,9 @@ challenge:
 solutions:
   - eyebrow: The solution
     heading:
-      - { text: "An identity built on\n" }
-      - { text: 'clarity and light', strong: true }
-    body: 'Inspired by how rays of light flow, the logo’s three symmetrical arcs stand for clarity, cohesion and control. We built a full identity system around it, and distilled it into brand guidelines the team can use with confidence.'
+      - { text: "A complete\n" }
+      - { text: 'identity system', strong: true }
+    body: 'Rooted in sustainability and Celtic lore, their new brand identity is a bold embodiment of their core promise: seamless, accessible and intelligent energy upgrades.'
     picture:
       image: ../../assets/case-studies/lumenstream/process-guidelines.webp
       alt: 'The LumenStream brand guidelines, one book closed and one open on the color palette and logo clearspace pages'
@@ -47,14 +47,14 @@ solutions:
     heading:
       - { text: "A website that\n" }
       - { text: 'earns trust', strong: true }
-    body: 'Lighting as a Service was a new model that buyers had to understand before they could commit. The website explains it in plain words, and backs it up with case studies and well-known clients.'
+    body: 'We built a modern website that reflects LumenStream’s credibility, clarity, and ambition. A round-the-clock sales rep, positioning LumenStream as the go-to partner for effortless energy-efficiency upgrades.'
     picture:
       image: ../../assets/case-studies/lumenstream/process-laptop.webp
       alt: 'The new LumenStream homepage on a laptop next to a coffee cup: “Smarter lighting that pays for itself”'
   - eyebrow: The solution
     heading:
-      - { text: "One clear offer\n" }
-      - { text: 'in every message', strong: true }
+      - { text: "Consistently\n" }
+      - { text: 'applied everywhere', strong: true }
     body: 'We carried the identity into LumenStream’s marketing collateral. Each piece leads with one simple idea, so buyers can grasp the offer at a glance, before they ever visit the website.'
     picture:
       image: ../../assets/case-studies/lumenstream/process-phone.webp
@@ -67,10 +67,11 @@ transformation:
     image: ../../assets/case-studies/lumenstream/old-lumenstream.webp
     alt: 'The old LumenStream homepage: “Sustainability simplified”'
     items:
-      - A headline that could belong to anyone
-      - Zero upfront cost, lost in the small text
+      - Generic template, no ownable branding
+      - Unique value is buried in the copy
+      - No social proof or visible case studies
       - Navigation hidden behind a menu icon
-      - Limited how the business was perceived
+      - Poor user experience and conversions
   after:
     label: After
     image: ../../assets/case-studies/lumenstream/new-lumenstream.png
@@ -78,16 +79,15 @@ transformation:
     items:
       - The payoff, clear from the headline
       - Well-known clients on the first screen
-      - Clear visuals that explain the business model
-      - +262% organic search traffic
-      - +125% organic engagement time
-      - +21.4% organic engagement rate
+      - Visuals that demonstrate how it works
+      - 3.62x boost in organic search traffic
+      - 2.25x boost in organic engagement time
 brand:
   eyebrow: The Brand Identity
   heading:
     - { text: "Easy to recognize,\n" }
     - { text: 'wherever it shows up', strong: true }
-  body: 'The same symbol, colors and typography run through every touchpoint. Customers, partners and investors see one confident company, whether they open a guide, read a case study or meet the team.'
+  body: 'The new identity, reinforced through every touchpoint. Customers, partners and investors experience the same company, when it shows up consistently across channels.'
   pictures:
     - image: ../../assets/case-studies/lumenstream/brand-polo.webp
       alt: 'Front and back of a navy LumenStream polo shirt with yellow trim'
@@ -115,19 +115,19 @@ impact:
   heading: The Impact
   items:
     - title: One promise for every buyer
-      summary: 'CFOs, energy managers and facilities managers all get the same clear message: smarter lighting that pays for itself.'
+      summary: 'CFOs, energy managers and facilities managers all understand how LumenStream impacts their business positively.'
       art: voice
     - title: A website that sells
-      summary: 'The new website explains the pay-as-you-save model and builds trust with social proof, around the clock.'
+      summary: 'The new website demonstrates how LumenStream’s model works, and the impact it’s made for established companies.'
       art: updates
     - title: Visitors stay longer
-      summary: 'Engagement time from organic search grew 125% within the first two months.'
+      summary: 'The boost in traffic and engagement rate is a testament to what happens when a great product is presented the right way.'
       art: growth
 outcome:
   heading:
     - { text: "The numbers,\n" }
-    - { text: 'two months after launch', strong: true }
-  body: 'Since the rebrand, LumenStream has continued to grow, helping clients modernize their lighting, unlock savings and cut carbon emissions. Their model benefits everyone, from finance and facilities managers to frontline teams and the planet.'
+    - { text: 'two months in', strong: true }
+  body: 'Since the rebrand, LumenStream has seen sustained growth, helping clients modernize their lighting, unlock savings and cut carbon emissions.'
   stats:
     - { value: '+262%', label: Organic search traffic }
     - { value: '+125%', label: Organic engagement time }
