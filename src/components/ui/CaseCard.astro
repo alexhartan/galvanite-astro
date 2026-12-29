@@ -48,6 +48,10 @@ const logoHeight = data.logo
       </div>
     </div>
     <div class="case-media">
+      <div
+        aria-hidden="true"
+        class="from-space-950/95 absolute inset-x-0 bottom-0 hidden h-1/2 rounded-b-xl bg-linear-to-t from-40% to-transparent pointer-coarse:block"
+      ></div>
       {data.logo && (
         <Image
           src={data.logo}
@@ -56,10 +60,10 @@ const logoHeight = data.logo
           style={`--logo-h: ${logoHeight}cqw`}
         />
       )}
-      <div class="case-meta text-white">
+      <div class="case-meta pointer-coarse:inset-x-4 pointer-coarse:bottom-3 text-white">
         <p
           data-rotator
-          class="case-reveal case-stats grid leading-tight font-medium"
+          class="case-reveal case-stats pointer-coarse:opacity-100 pointer-coarse:translate-0 pointer-coarse:items-end grid leading-tight font-medium"
         >
           {data.stats.map((stat, i) => (
             <span
@@ -73,7 +77,7 @@ const logoHeight = data.logo
         </p>
         <span
           aria-hidden="true"
-          class="case-rule block h-px bg-white/30"
+          class="case-rule pointer-coarse:hidden block h-px bg-white/30"
         ></span>
       </div>
     </div>

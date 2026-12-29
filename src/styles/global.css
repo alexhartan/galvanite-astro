@@ -169,6 +169,7 @@
 
   --spacing-gutter: 1.5rem;
   --spacing-nav: 5.5rem;
+  --spacing-hero: clamp(6rem, 26.5svh, 14rem);
   --spacing-raise: 20svh;
   --spacing-copy: calc(40svh - 2rem);
   --spacing-lift: 0.175rem;

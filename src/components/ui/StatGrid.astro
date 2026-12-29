@@ -24,18 +24,18 @@ const motion = 'motion-ui duration-350 ease-premium';
       <li data-stat class="relative" style={`--delay: ${index * 200}ms`}>
         <a
           href={`${import.meta.env.BASE_URL}${href}`}
-          class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip rounded-lg px-8 pt-31.25 pb-10 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
+          class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip rounded-lg px-8 pt-31.25 pb-10 max-sm:pt-24 max-sm:pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
         >
           <StatIcon
             name={icon}
             class:list={[
-              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-14 left-8 size-15 transition group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
+              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-14 max-sm:top-6 left-8 size-15 transition group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
               motion,
             ]}
           />
           <span
             aria-hidden="true"
-            class="stat-badge group/badge absolute top-6 right-6 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+            class="stat-badge group/badge absolute top-6 right-6 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100"
           >
             <span class="motion-ui ease-premium -mr-1 pl-4 text-xs leading-3.5 font-semibold whitespace-nowrap opacity-0 transition-opacity duration-375 group-hover/badge:opacity-100">
               Featured
@@ -66,7 +66,7 @@ const motion = 'motion-ui duration-350 ease-premium';
             </span>
             <span
               class:list={[
-                'text-stat-label max-w-stat-label text-stat-muted group-hover:text-frost group-focus-visible:text-frost block font-medium text-balance transition-colors',
+                'text-stat-label max-w-stat-label text-stat-muted max-lg:text-frost/90 group-hover:text-frost group-focus-visible:text-frost block font-medium text-balance transition-colors',
                 motion,
               ]}
             >

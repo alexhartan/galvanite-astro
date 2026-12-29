@@ -44,11 +44,16 @@ const tiers = {
 };
 ---
 
-<Section id={id} tone="dark" data-scene-path={JSON.stringify(camera)}>
+<Section
+  id={id}
+  tone="dark"
+  class="max-lg:bg-space-950/65"
+  data-scene-path={JSON.stringify(camera)}
+>
   <SectionFrame inverted top={false} />
   <div data-guide class="relative">
     <Container class="pb-32 lg:pb-48">
-      <Eyebrow id={`${id}-label`} inverted>
+      <Eyebrow id={`${id}-label`} inverted quiet>
         {label}
       </Eyebrow>
       <div class="pt-24 lg:pt-32">
