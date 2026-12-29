@@ -54,6 +54,12 @@ export interface SceneStep {
 
 export const defaultSteps = savedSteps as SceneStep[];
 
+const footerSteps = defaultSteps
+  .filter(({ section }) => section === 'faq' || section === 'contact')
+  .map((step) =>
+    step.section === 'faq' ? { ...step, section: 'contact', at: -1.45 } : step,
+  );
+
 const easings: Record<CameraEasing, (t: number) => number> = {
   linear: (t) => t,
   'ease-in': (t) => t * t,
@@ -370,9 +376,20 @@ export function initHeroScene(
   const clipped = [
     ...(content?.querySelectorAll<HTMLElement>('[data-hero-clip]') ?? []),
   ];
+  const footer = fixed ? document.getElementById('contact') : null;
   const measure = () => {
     if (fixed) {
       visible = true;
+      const near =
+        !!footer &&
+        footer.getBoundingClientRect().top < window.innerHeight * 1.25;
+      scrollTarget = near ? window.scrollY : 0;
+      if (near === skyOnly) {
+        skyOnly = !near;
+        sky = +skyOnly;
+        scroll = scrollTarget;
+        hero?.toggleAttribute('data-sky', skyOnly);
+      }
       return;
     }
     if (content) {
@@ -463,8 +480,9 @@ export function initHeroScene(
       if (entry < 0) entry = now;
       const k = entry > 0 ? clamp01((now - entry) / ENTRY_MS) : 1;
       entering = k < 1;
-      const base = steps?.length
-        ? poseAt(steps, scroll)
+      const list = fixed && !skyOnly ? footerSteps : steps;
+      const base = list?.length
+        ? poseAt(list, scroll)
         : {
             pose: {
               x: mix('x'),
@@ -526,7 +544,7 @@ export function initHeroScene(
       visible &&
       !document.hidden &&
       (entering ||
-        (fixed && !reducedMotion.matches) ||
+        (fixed && skyOnly && !reducedMotion.matches) ||
         !(settled && (still || !renderer)))
     ) {
       schedule();
@@ -557,7 +575,7 @@ export function initHeroScene(
     window.addEventListener(
       'pointermove',
       (event) => {
-        if (fixed || reducedMotion.matches || event.pointerType !== 'mouse')
+        if (skyOnly || reducedMotion.matches || event.pointerType !== 'mouse')
           return;
         pointer.targetX = (event.clientX / window.innerWidth) * 2 - 1;
         pointer.targetY = (event.clientY / window.innerHeight) * 2 - 1;
@@ -569,6 +587,7 @@ export function initHeroScene(
 
   let skyTimer = 0;
   document.addEventListener('scene-sky', (event) => {
+    if (fixed) return;
     const next = (event as CustomEvent<boolean>).detail;
     clearTimeout(skyTimer);
     const apply = () => {
