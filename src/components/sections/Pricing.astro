@@ -60,7 +60,7 @@ const tiers = {
         <SplitHeading
           as="h3"
           lead={heading}
-          class="text-assess text-center font-semibold"
+          class="text-assess headline text-center"
         />
         <div class="lg:grid-rows-offer mt-14 grid gap-6 lg:grid-cols-3 lg:gap-0">
           {engagements.map(({ data }, index) => {
@@ -82,12 +82,7 @@ const tiers = {
                       Most popular
                     </p>
                   )}
-                  <h4
-                    class:list={[
-                      'text-2xl font-semibold tracking-tight',
-                      tier.name,
-                    ]}
-                  >
+                  <h4 class:list={['text-2xl headline', tier.name]}>
                     {data.name}
                   </h4>
                   <p
