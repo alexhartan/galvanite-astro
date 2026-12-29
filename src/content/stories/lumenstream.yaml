@@ -130,8 +130,8 @@ outcome:
   body: 'Since the rebrand, LumenStream has seen sustained growth, helping clients modernize their lighting, unlock savings and cut carbon emissions.'
   stats:
     - { value: '+262%', label: Organic search traffic }
-    - { value: '+125%', label: Organic engagement time }
-    - { value: '+21.4%', label: Organic engagement rate }
+    - { value: '+125%', label: Organic engagement rate }
+    - { value: '+21.4%', label: Organic engagement time }
 closingQuote:
   parts:
     - { text: '“We’ve seen a significant boost in traffic, ' }
