@@ -13,6 +13,8 @@ const picture = {
   formats: ['avif', 'webp'] as ('avif' | 'webp')[],
   sizes: '(min-width: 64rem) 58rem, 100vw',
   quality: 78,
+  loading: 'eager' as const,
+  fetchpriority: 'low' as const,
   pictureAttributes: { class: 'absolute inset-0 block' },
 };
 const box =
@@ -148,10 +150,15 @@ const box =
       const slider = compare.querySelector<HTMLElement>('[data-slider]');
       const input = slider?.querySelector('input');
       if (!slider || !input) return;
+      let touched = false;
       const intro = new IntersectionObserver(
-        ([entry]) => {
+        async ([entry]) => {
           if (!entry?.isIntersecting) return;
           intro.disconnect();
+          await Promise.allSettled(
+            [...slider.querySelectorAll('img')].map((image) => image.decode()),
+          );
+          if (touched) return;
           slider.setAttribute('data-intro', '');
           slider.style.setProperty('--pos', '50%');
         },
@@ -163,6 +170,7 @@ const box =
       }
       const set = (value: number, snap = false) => {
         const pos = Math.min(Math.max(value, 0), 100);
+        touched = true;
         intro.disconnect();
         slider.removeAttribute('data-intro');
         slider.toggleAttribute('data-snap', snap);
