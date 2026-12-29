@@ -90,6 +90,7 @@
   --text-person: 0.9375rem;
   --text-person--line-height: 1.4;
   --text-role: 0.71875rem;
+  --text-3xl: 1.9rem;
   --text-quote: 1.375rem;
   --text-quote--line-height: 1.4;
   --text-card: clamp(1.5094rem, 6.1525cqw, 2.7313rem);
