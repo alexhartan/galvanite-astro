@@ -18,7 +18,7 @@ const picture = {
   pictureAttributes: { class: 'absolute inset-0 block' },
 };
 const box =
-  'rounded-2xl border border-t-2 border-line-solid bg-white py-6.5 px-6.5 drop-shadow-card transition-opacity duration-500 ease-in-out-soft motion-reduce:transition-none order-last lg:order-none lg:pointer-events-none lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:opacity-0';
+  'lg:rounded-2xl lg:border lg:border-t-2 lg:border-line-solid lg:bg-white lg:p-6.5 lg:drop-shadow-card transition-opacity duration-500 ease-in-out-soft motion-reduce:transition-none lg:pointer-events-none lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:opacity-0';
 ---
 
 <Section id="transformation" labelledby="transformation-heading">
@@ -44,11 +44,11 @@ const box =
     <Container class="pt-12 pb-36 lg:pb-48">
       <figure
         data-compare
-        class="group/compare relative grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-12"
+        class="group/compare relative grid gap-x-8 gap-y-6 lg:grid-cols-12"
       >
         <div
           data-slider
-          class="border-ink/10 relative isolate aspect-video overflow-clip rounded-lg border md:col-span-2 lg:col-span-8 lg:col-start-3"
+          class="border-ink/10 relative isolate aspect-video overflow-clip rounded-lg border lg:col-span-8 lg:col-start-3"
           style="--pos: 50%"
         >
           <Picture
@@ -118,7 +118,7 @@ const box =
         <div
           class:list={[
             box,
-            'text-graphite/80 text-answer lg:text-link-sm 4xl:text-answer text-balance lg:-left-5 hang:col-span-2 hang:col-start-1 hang:-right-13 hang:left-auto hang:w-max hang:max-w-compare-note lg:group-data-before/compare:opacity-100',
+            'max-lg:order-first text-graphite/80 text-answer lg:text-link-sm 4xl:text-answer text-balance lg:-left-5 hang:col-span-2 hang:col-start-1 hang:-right-13 hang:left-auto hang:w-max hang:max-w-compare-note lg:group-data-before/compare:opacity-100',
           ]}
         >
           <p id="before-label" class="mb-2 font-semibold lg:sr-only">
@@ -145,7 +145,7 @@ const box =
             ))}
           </ul>
         </div>
-        <figcaption class="text-graphite/80 text-center text-sm md:col-span-2 lg:col-span-12 lg:-mt-3.5">
+        <figcaption class="text-graphite/80 text-center text-sm max-lg:hidden lg:col-span-12 lg:-mt-3.5">
           {caption}
         </figcaption>
       </figure>
