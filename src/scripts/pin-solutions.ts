@@ -37,11 +37,26 @@ export function initPin(track: HTMLElement) {
       item.toggleAttribute('data-past', index < current);
     });
   };
+  const measure = () => {
+    const heights = items.map((item) => {
+      const heading = item.querySelector('hgroup')?.getBoundingClientRect();
+      const body = item
+        .querySelector('[data-copy] hgroup + p')
+        ?.getBoundingClientRect();
+      return heading && body ? body.bottom - heading.top : 0;
+    });
+    const tallest = `${Math.ceil(Math.max(...heights))}px`;
+    if (track.style.getPropertyValue('--copy-height') !== tallest)
+      track.style.setProperty('--copy-height', tallest);
+  };
   const apply = () => {
     track.toggleAttribute('data-pin', !reducedMotion.matches && count > 1);
+    measure();
     update();
   };
   reducedMotion.addEventListener('change', apply);
   apply();
+  addEventListener('resize', measure);
+  void document.fonts.ready.then(measure);
   onScrollFrame(update);
 }
