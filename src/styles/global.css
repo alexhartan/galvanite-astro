@@ -769,11 +769,12 @@
     --spacing-copy: max(8rem, 100svh - 15rem);
   }
   @variant max-sm {
+    --slide-scroll: 90svh;
     --spacing-copy: max(8rem, 100svh - var(--copy-height, 15rem) - 1.625rem);
   }
   &[data-pin] {
     position: relative;
-    height: calc(100svh + (var(--count) - 1) * 75svh);
+    height: calc(100svh + (var(--count) - 1) * var(--slide-scroll, 75svh));
     clip-path: inset(0);
   }
   &[data-pin] [data-stage] {
