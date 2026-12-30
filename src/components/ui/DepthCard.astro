@@ -54,7 +54,7 @@ const tiles: {
 
 <div
   class:list={[
-    'bg-radial-[ellipse_50%_133%_at_50%_0%] from-space-800 via-space-900 to-space-950 depth-card relative aspect-2/3 overflow-clip rounded-3xl sm:aspect-1600/648',
+    'bg-radial-[ellipse_50%_133%_at_50%_0%] from-space-800 via-space-900 to-space-950 depth-card relative aspect-2/3 overflow-clip rounded-3xl sm:aspect-video lg:aspect-1600/648',
     className,
   ]}
 >
@@ -121,7 +121,7 @@ const tiles: {
               </svg>
             </button>
             <div id="contact-copy" class="depth-copy" inert>
-              <p class="text-graphite/80 text-copy-sm max-w-[27.5ch] font-normal text-balance sm:text-copy-xs lg:text-copy-sm 2xl:text-copy-base">
+              <p class="text-graphite/80 text-copy-sm max-w-[27.5ch] font-normal text-balance sm:text-copy-xs lg:text-copy-sm 2xl:text-copy-base sm:handheld:text-answer">
                 {greeting} {text}
                 {emphasis && ' '}
                 {emphasis && <strong class="font-semibold">{emphasis}</strong>}
@@ -133,7 +133,7 @@ const tiles: {
     ))}
   </div>
   <div class="pointer-events-none relative p-8 lg:p-12">
-    <h3 class="text-contact lg:text-contact-lg 4xl:text-contact-xl leading-display font-light whitespace-pre-line text-white">
+    <h3 class="text-contact sm:text-contact-tablet lg:text-contact-lg 4xl:text-contact-xl leading-display font-light whitespace-pre-line text-white">
       {heading}
     </h3>
   </div>

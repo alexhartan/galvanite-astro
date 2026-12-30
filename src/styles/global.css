@@ -68,6 +68,8 @@
   --text-dialog--letter-spacing: var(--tracking-display);
   --text-answer: 0.9375rem;
   --text-ask: clamp(0.875rem, 5cqi, 1rem);
+  --text-faq-phone: 1.05rem;
+  --text-faq-phone--line-height: 1.4;
   --text-faq: 1.3125rem;
   --text-faq--line-height: 1.556;
   --text-feature: 0.85rem;
@@ -149,6 +151,8 @@
   --text-intent-xl--letter-spacing: var(--tracking-display);
   --text-contact: calc(var(--text-intent) * 0.88);
   --text-contact--letter-spacing: var(--tracking-headline);
+  --text-contact-tablet: clamp(2.25rem, 5.2cqi, 2.65rem);
+  --text-contact-tablet--letter-spacing: var(--tracking-display);
   --text-contact-lg: calc(var(--text-intent-lg) * 0.88);
   --text-contact-lg--letter-spacing: var(--tracking-display);
   --text-contact-xl: calc(var(--text-intent-xl) * 0.88);
