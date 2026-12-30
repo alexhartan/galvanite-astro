@@ -28,12 +28,12 @@ const {
 <section
   data-hero
   data-scene-steps={steps ? '' : undefined}
-  class="group from-space-950 to-space-900 fixed inset-0 still-scene:absolute still-scene:bottom-auto still-scene:h-svh bg-linear-to-br"
+  class="group from-space-950 to-space-900 fixed inset-0 handheld:absolute handheld:bottom-auto handheld:h-svh bg-linear-to-br"
 >
   <div class="h-full overflow-hidden">
     <div
       data-scene-layer
-      class="absolute inset-0 still-scene:fixed still-scene:bottom-auto still-scene:h-lvh"
+      class="absolute inset-0 handheld:fixed handheld:bottom-auto handheld:h-lvh"
     >
       <canvas
         data-hero-canvas
@@ -42,7 +42,7 @@ const {
       ></canvas>
     </div>
     <Container class="pointer-events-none absolute inset-0 z-10 group-data-scene:invisible">
-      <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 still-scene:bg-white/10 w-px"></div>
+      <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 handheld:bg-white/10 w-px"></div>
     </Container>
     <div
       data-hero-content
@@ -98,7 +98,7 @@ const {
           ></div>
           <div
             data-hero-clip
-            class="bg-grid/5 still-scene:bg-white/5 absolute top-0 left-gutter right-bleed h-px"
+            class="bg-grid/5 handheld:bg-white/5 absolute top-0 left-gutter right-bleed h-px"
           ></div>
         </Container>
         {logos && (

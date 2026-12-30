@@ -1,4 +1,4 @@
-import { reducedMotion } from './env';
+import { handheld, reducedMotion } from './env';
 import { lab } from './lab';
 import { HALFWAY } from './letter-reveal';
 
@@ -163,7 +163,9 @@ export function initMarquee(root: HTMLElement) {
     { passive: true },
   );
   window.addEventListener('resize', measure, { passive: true });
-  root.addEventListener('focusin', () => (paused = true));
+  root.addEventListener('focusin', ({ target }) => {
+    paused = !handheld.matches || (target as Element).matches(':focus-visible');
+  });
   root.addEventListener('focusout', () => (paused = false));
   measure();
   const box = root.getBoundingClientRect();

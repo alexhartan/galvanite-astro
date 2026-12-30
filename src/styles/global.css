@@ -92,6 +92,8 @@
   --text-person--line-height: 1.4;
   --text-role: 0.71875rem;
   --text-3xl: 1.9rem;
+  --text-quote-phone: 1.1rem;
+  --text-quote-phone--line-height: 1.4;
   --text-quote: 1.375rem;
   --text-quote--line-height: 1.4;
   --text-card: clamp(1.5094rem, 6.1525cqw, 2.7313rem);
@@ -224,6 +226,7 @@
   --animate-marquee: marquee 185s linear infinite;
   --animate-marquee-slow: marquee 224s linear infinite;
   --animate-marquee-quotes: marquee 144s linear infinite;
+  --animate-marquee-quotes-phone: marquee 90s linear infinite;
   --animate-marquee-gallery: marquee 80s linear infinite;
   --animate-marquee-up: marquee-y 90s linear infinite;
   --animate-marquee-down: marquee-y 90s linear infinite reverse;
@@ -416,8 +419,14 @@
   clip-path: inset(-100vh -100vw -100vh 0);
 }
 
-@custom-variant still-scene {
+@custom-variant handheld {
   @media (width < 64rem), (hover: none) and (pointer: coarse) {
+    @slot;
+  }
+}
+@custom-variant desktop {
+  @media (width >= 64rem) and (hover: hover),
+    (width >= 64rem) and (pointer: fine) {
     @slot;
   }
 }
@@ -1082,6 +1091,9 @@
   --case-lift: 1.6cqw;
   --case-rule-rise: 0;
   --case-open: 800ms var(--ease-out-expo);
+  @variant handheld {
+    --text-card: 6.3cqw;
+  }
   @variant lg {
     --case-pad: calc(var(--spacing) * 10);
   }
@@ -1155,14 +1167,22 @@
 }
 
 @utility hover-pause {
-  &:focus-within,
-  &[data-dragging] {
+  &:has(:focus-visible),
+  &[data-dragging],
+  &[data-held] {
     animation-play-state: paused;
   }
-  @media (hover: hover) {
-    &:hover {
+  @variant desktop {
+    &:is(:hover, :focus-within) {
       animation-play-state: paused;
     }
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -1758,8 +1778,12 @@
     z-index: 1;
     border-bottom: 2px solid rgb(255 255 255 / 0.5);
   }
-  &:hover::before,
-  &:hover::after,
+  @variant desktop {
+    &:hover::before,
+    &:hover::after {
+      opacity: 1;
+    }
+  }
   &:focus-visible::before,
   &:focus-visible::after,
   &[data-lit]::before,
@@ -1791,11 +1815,13 @@
     opacity: 0;
     transition: opacity 375ms var(--ease-premium);
   }
-  &:hover {
-    clip-path: inset(0 round 1.25rem);
-  }
-  &:hover::before {
-    opacity: 1;
+  @variant desktop {
+    &:hover {
+      clip-path: inset(0 round 1.25rem);
+    }
+    &:hover::before {
+      opacity: 1;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;
