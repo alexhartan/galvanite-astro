@@ -145,9 +145,13 @@
   --text-lead-phone: 1.0625rem;
   --text-lead-phone--line-height: 1.42;
   --text-outcome-label: calc(var(--text-copy-base) * 0.88);
+  --text-outcome-label-phone: min(var(--text-outcome-label), 3.2vw);
   --text-outcome: calc(var(--text-headline) * 1.188);
   --text-outcome--line-height: var(--leading-heading);
   --text-outcome--letter-spacing: var(--tracking-display);
+  --text-outcome-phone: calc(var(--text-outcome) * 1.22);
+  --text-outcome-phone--line-height: var(--leading-heading);
+  --text-outcome-phone--letter-spacing: var(--tracking-display);
   --text-panel: calc(var(--text-section) * 0.8333);
   --text-panel--line-height: var(--leading-heading);
   --text-panel--letter-spacing: var(--tracking-headline);
