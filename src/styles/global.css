@@ -767,10 +767,21 @@
 @utility stat-cycle {
   @media (prefers-reduced-motion: no-preference) {
     grid-area: 1 / 1;
-    animation: stat-cycle 12s calc(var(--slot) * 4s) infinite both;
-    .group:hover > & {
+    animation: stat-cycle 16.2s calc(var(--slot) * 5.4s) infinite both;
+    .group:hover & {
       animation-play-state: paused;
     }
+  }
+}
+
+@utility stat-track {
+  bottom: calc(1lh + --spacing(3));
+}
+
+@utility stat-timer {
+  animation: stat-timer 5.4s linear infinite both;
+  .group:hover & {
+    animation-play-state: paused;
   }
 }
 
@@ -780,16 +791,27 @@
     translate: 0 1rem;
     animation-timing-function: var(--ease-out-soft);
   }
-  7%,
-  29.5% {
+  5.2%,
+  30.2% {
     opacity: 1;
     translate: 0 0;
     animation-timing-function: var(--ease-in-out-soft);
   }
-  35%,
+  34.3%,
   100% {
     opacity: 0;
     translate: 0 -1rem;
+  }
+}
+
+@keyframes stat-timer {
+  from {
+    opacity: 0;
+    scale: 0 1;
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
   }
 }
 
