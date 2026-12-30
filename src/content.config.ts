@@ -39,6 +39,7 @@ const stories = defineCollection({
       name: z.string(),
       role: z.string(),
       photo: image(),
+      pretty: z.boolean().default(false),
     });
     return z.object({
       title: z.string(),

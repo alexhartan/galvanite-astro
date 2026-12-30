@@ -104,6 +104,9 @@
   --text-assess: clamp(1.875rem, 2.5vw, 3rem);
   --text-assess--line-height: var(--leading-heading);
   --text-assess--letter-spacing: var(--tracking-headline);
+  --text-next: calc(var(--text-assess) * 0.825);
+  --text-next--line-height: var(--leading-heading);
+  --text-next--letter-spacing: var(--tracking-headline);
   --text-section: clamp(2.1875rem, 3vw, 3.625rem);
   --text-section--line-height: var(--leading-heading);
   --text-section--letter-spacing: var(--tracking-headline);
@@ -1129,7 +1132,9 @@
 }
 
 @utility vt-case {
-  view-transition-name: case-hero;
+  [data-case-enter] & {
+    view-transition-name: case-hero;
+  }
 }
 
 @utility case-photo {
