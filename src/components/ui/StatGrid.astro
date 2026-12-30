@@ -28,7 +28,7 @@ const motion = 'motion-ui duration-350 ease-premium';
       >
         <a
           href={`${import.meta.env.BASE_URL}${href}`}
-          class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip rounded-lg px-8 pt-31.25 pb-10 max-sm:pt-24 max-sm:pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
+          class="handheld:pointer-events-none group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip rounded-lg px-8 pt-31.25 pb-10 max-sm:pt-24 max-sm:pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
         >
           <StatIcon
             name={icon}
@@ -39,7 +39,7 @@ const motion = 'motion-ui duration-350 ease-premium';
           />
           <span
             aria-hidden="true"
-            class="stat-badge group/badge absolute top-6 right-6 opacity-0 desktop:group-hover:opacity-100 group-focus-visible:opacity-100 handheld:opacity-100"
+            class="stat-badge group/badge absolute top-6 right-6 opacity-0 desktop:group-hover:opacity-100 group-focus-visible:opacity-100 handheld:hidden"
           >
             <span class="motion-ui ease-premium -mr-1 pl-4 text-xs leading-3.5 font-semibold whitespace-nowrap opacity-0 transition-opacity duration-375 desktop:group-hover/badge:opacity-100">
               Featured
