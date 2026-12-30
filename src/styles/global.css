@@ -1,8 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: var(--font-hanken-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-prata), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 
   --color-space-950: #070a16;
   --color-space-900: #141a3c;
@@ -20,7 +19,6 @@
   --color-glacier-tint: color-mix(in oklab, var(--color-glacier) 40%, white);
   --color-frost: #ccecff;
   --color-signal: #ffd23f;
-  --color-signal-vivid: #ffdd00;
   --color-alert: #d6455e;
   --color-graphite: #1f2937;
   --color-stat-muted: #5ba7d9;
@@ -53,12 +51,10 @@
   --tracking-title: -0.03em;
   --tracking-snug: -0.02em;
   --tracking-open: 0.02em;
-  --tracking-serif: -0.02em;
 
   --leading-display: 0.9;
   --leading-headline: 0.95;
   --leading-heading: 1;
-  --leading-serif: 1.12;
   --leading-statement: 1.113;
   --leading-lead-hero: 1.456;
 
@@ -143,9 +139,9 @@
   --text-contact-lg--letter-spacing: var(--tracking-display);
   --text-contact-xl: calc(var(--text-intent-xl) * 0.88);
   --text-contact-xl--letter-spacing: var(--tracking-display);
-  --text-footer: calc(50cqi / 12);
+  --text-footer: calc(50cqi / 9.95);
   --text-footer--line-height: 0.95;
-  --text-display: max(min(13.1vw, 3.25rem), min(6.77vw, 8.125rem));
+  --text-display: clamp(3.25rem, 6.77vw, 8.125rem);
   --text-display--line-height: var(--leading-display);
   --text-display--letter-spacing: var(--tracking-display);
   --text-code: calc(var(--text-display) * 2.18);
@@ -155,17 +151,16 @@
   --text-display-half: calc(50cqi / 7.4974);
   --text-display-half--line-height: var(--leading-display);
   --text-display-half--letter-spacing: var(--tracking-display);
-  --text-display-mission: calc(100cqi / 15.2);
+  --text-display-mission: calc(100cqi / 13.8);
   --text-display-mission--line-height: var(--leading-display);
   --text-display-mission--letter-spacing: var(--tracking-display);
-  --text-mission: calc(100cqi / 16.6);
   --text-lead-hero: calc(var(--text-display-half) * 0.19);
   --text-lead-hero--line-height: var(--leading-lead-hero);
   --text-lead-hero-xl: calc(var(--text-lead-hero) * 1.1);
   --text-lead-hero-xl--line-height: var(--leading-lead-hero);
 
   --container-page: 83rem;
-  --container-headline: 9.6em;
+  --container-headline: 8.5em;
   --container-lead: 30rem;
   --container-lead-hero: 32em;
   --container-stat-label: 14.5625rem;
@@ -210,8 +205,8 @@
 
   --drop-shadow-card: 0 3px 5px
     color-mix(in oklab, var(--color-space-950) 5%, transparent);
-  --shadow-cta-hover: 0 0 1.5rem -0.25rem
-    color-mix(in oklab, var(--color-signal-vivid) 55%, transparent);
+  --shadow-cta-hover: 0 0 1rem -0.375rem
+    color-mix(in oklab, var(--color-signal) 16%, transparent);
   --animate-marquee: marquee 185s linear infinite;
   --animate-marquee-slow: marquee 224s linear infinite;
   --animate-marquee-quotes: marquee 144s linear infinite;
@@ -275,6 +270,39 @@
   mask-composite: exclude;
   pointer-events: none;
 }
+@utility cta-shine {
+  position: absolute;
+  inset-block: 0;
+  left: -100%;
+  width: 300%;
+  background: linear-gradient(
+    135deg,
+    transparent 38%,
+    color-mix(in oklab, var(--color-signal) 25%, transparent) 44%,
+    var(--color-signal) 50%,
+    transparent 54%
+  );
+  translate: -40% 0;
+  opacity: 0;
+  pointer-events: none;
+  [data-cta]:hover & {
+    opacity: 1;
+    animation: cta-shine 3s 0.5s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-cta]:hover & {
+      animation: none;
+    }
+  }
+}
+@utility cta-shine-fill {
+  background: linear-gradient(
+    135deg,
+    transparent 34%,
+    color-mix(in oklab, var(--color-space-800) 50%, transparent) 50%,
+    transparent 58%
+  );
+}
 @utility cta-glint {
   position: absolute;
   inset-block: 0;
@@ -288,8 +316,12 @@
     transparent 54%
   );
   translate: -40% 0;
+  transition: opacity 300ms var(--ease-out-soft);
   animation: cta-glint 4s 0.5s infinite;
   pointer-events: none;
+  [data-cta]:hover & {
+    opacity: 0;
+  }
   @media (prefers-reduced-motion: reduce) {
     display: none;
   }
@@ -312,6 +344,16 @@
     translate: 40% 0;
   }
 }
+@keyframes cta-shine {
+  0% {
+    translate: -40% 0;
+    animation-timing-function: var(--ease-in-soft);
+  }
+  33.333%,
+  to {
+    translate: 40% 0;
+  }
+}
 
 @utility cta-ripple {
   position: absolute;
@@ -320,8 +362,8 @@
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: var(--color-white);
-  opacity: 0.4;
+  background: currentColor;
+  opacity: 0.2;
   translate: -50% -50%;
   scale: 0;
   pointer-events: none;
@@ -1253,10 +1295,10 @@
   & h2 {
     padding-top: --spacing(10);
     color: var(--color-ocean);
-    font-family: var(--font-serif);
     font-size: var(--text-section);
-    line-height: var(--leading-serif);
-    letter-spacing: var(--tracking-serif);
+    line-height: var(--text-section--line-height);
+    letter-spacing: var(--text-section--letter-spacing);
+    font-weight: var(--font-weight-light);
   }
   & img {
     width: 100%;
@@ -1767,17 +1809,11 @@
   initial-value: white;
 }
 
-@utility headline {
-  --tw-tracking: var(--tracking-serif);
-  --tw-leading: var(--leading-serif);
-  font-family: var(--font-serif);
-  font-synthesis: none;
-  letter-spacing: var(--tracking-serif);
-  line-height: var(--leading-serif);
-}
-
 @utility headline-display {
   font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--font-weight-extralight);
   @variant lg {
     font-size: var(--text-display-mission);
   }
