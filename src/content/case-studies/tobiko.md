@@ -1,5 +1,5 @@
 ---
-title: 'How the rebrand primed Tobiko for rapid growth & acquisition'
+title: 'A rebrand that primed Tobiko for rapid growth and acquisition'
 longHeadline: 'How the Tobiko rebrand primed a niche data startup for rapid growth & acquisition'
 client: 'Tobiko Data'
 summary: 'Tobiko built a new standard in data transformations, but their brand still read like an early project. We sharpened their positioning, rebuilt the website and delivered a marketing kit. Five months later, Fivetran acquired them.'
