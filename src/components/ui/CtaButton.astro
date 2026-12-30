@@ -179,6 +179,7 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
       }
       const href = link.getAttribute('href') ?? '';
       if (
+        event.defaultPrevented ||
         !(link instanceof HTMLAnchorElement) ||
         !link.dataset.loading ||
         href.startsWith('#') ||

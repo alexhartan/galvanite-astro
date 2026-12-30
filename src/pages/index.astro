@@ -7,12 +7,14 @@ import Hero from '../components/sections/Hero.astro';
 import Intro from '../components/sections/Intro.astro';
 import Pricing from '../components/sections/Pricing.astro';
 import SelfCheck from '../components/sections/SelfCheck.astro';
+import BookingDialog from '../components/ui/BookingDialog.astro';
 import SceneTuner from '../components/ui/SceneTuner.astro';
 import SectionLink from '../components/ui/SectionLink.astro';
 import SiteFooter from '../components/sections/SiteFooter.astro';
 import SiteHeader from '../components/sections/SiteHeader.astro';
 import WhyGalvanite from '../components/sections/WhyGalvanite.astro';
 import {
+  booking,
   check,
   faq,
   footer,
@@ -86,5 +88,6 @@ const link = (id: SectionId) => {
   <SectionLink {...link('faq')} />
   <Faq label={label('faq')} {...faq} />
   <SiteFooter slot="footer" {...footer} />
+  <BookingDialog href={booking} />
   {(import.meta.env.DEV || import.meta.env.BASE_URL !== '/') && <SceneTuner />}
 </BaseLayout>
