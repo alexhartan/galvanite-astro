@@ -41,6 +41,20 @@ const FORMATIONS: Record<number, Slot[]> = {
   ],
 };
 
+const PHONE_COLUMNS = [30, 69, 37, 65, 29, 70];
+const PHONE_SPREAD: Record<number, [number, number]> = {
+  2: [24, 74],
+  3: [8, 88],
+  4: [3, 94],
+};
+const phoneFormation = (count: number): Slot[] => {
+  const [top, bottom] = PHONE_SPREAD[count] ?? [0, 98];
+  return PHONE_COLUMNS.slice(0, count).map((x, i) => ({
+    x,
+    y: top + ((bottom - top) * i) / (count - 1),
+  }));
+};
+
 function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -94,6 +108,7 @@ export function initSitePreview(form: HTMLFormElement) {
   const email = form.querySelector<HTMLInputElement>('[name="email"]');
   if (!url || !screen || !laptop || !shot || !message) return;
 
+  const phone = matchMedia('(width < 40rem)');
   const flipY = Math.random() < 0.5;
   const flipX = Math.random() < 0.5;
   const items = new Map<HTMLInputElement, HTMLElement>();
@@ -114,17 +129,24 @@ export function initSitePreview(form: HTMLFormElement) {
   const place = (item: HTMLElement, target: Slot) => {
     const offset = jitter.get(item) ?? { x: 0, y: 0 };
     const x = Math.min(76, Math.max(24, target.x + offset.x));
-    const y = Math.min(78, Math.max(15, target.y + offset.y));
+    const y = phone.matches
+      ? target.y + offset.y / 2
+      : Math.min(78, Math.max(15, target.y + offset.y));
     coords.set(item, { x, y });
     item.style.setProperty('--x', x.toFixed(1));
     item.style.setProperty('--y', y.toFixed(1));
   };
 
-  const formationFor = (count: number): Slot[] =>
-    (FORMATIONS[count] ?? FORMATIONS[6]!).map(({ x, y }) => ({
+  const formationFor = (count: number): Slot[] => {
+    const staggered = phone.matches && count > 1;
+    const slots = staggered
+      ? phoneFormation(count)
+      : (FORMATIONS[count] ?? FORMATIONS[6]!);
+    return slots.map(({ x, y }) => ({
       x: count > 1 && flipX ? 100 - x : x,
-      y: count > 1 && count < 5 && flipY ? 94 - y : y,
+      y: !staggered && count > 1 && count < 5 && flipY ? 94 - y : y,
     }));
+  };
 
   const layout = () => {
     const staying: HTMLElement[] = [];
@@ -187,6 +209,7 @@ export function initSitePreview(form: HTMLFormElement) {
       if (issuesMessage && box.checked) issuesMessage.hidden = true;
     }),
   );
+  phone.addEventListener('change', layout);
   layout();
   let tries = 0;
   let timer = 0;
