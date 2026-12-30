@@ -84,7 +84,7 @@
   --text-benefit: clamp(1rem, 1.033vw, 1.28rem);
   --text-benefit--line-height: 1.04;
   --text-benefit--letter-spacing: var(--tracking-snug);
-  --text-benefit-phone: 1.2rem;
+  --text-benefit-phone: 1.3125rem;
   --text-benefit-phone--line-height: 1.04;
   --text-benefit-phone--letter-spacing: var(--tracking-snug);
   --text-benefit-copy-phone: 0.91875rem;
@@ -1118,6 +1118,7 @@
     --text-card: 6.3cqw;
   }
   @variant max-sm {
+    --text-card: 6.8cqw;
     --case-media: 107cqw;
   }
   @variant lg {
