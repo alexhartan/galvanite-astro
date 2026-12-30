@@ -26,7 +26,8 @@
   --color-badge-from: #79c0f2;
   --color-badge-to: #b3e6ff;
   --color-badge-ink: #1a2b4d;
-  --color-field-hint: #99c1e7;
+  --color-field-hint: #95bcdb;
+  --color-laptop: #ecf1f6;
   --color-field-text: #47688f;
   --color-issue: #c75d63;
   --color-issue-tint: #fff7f8;
@@ -1376,6 +1377,10 @@
   height: 160cqh;
   translate: -50% -50%;
   rotate: 10deg;
+}
+
+@utility laptop-tone {
+  --color-sky: #6aaad1;
 }
 
 @utility laptop-pull {
