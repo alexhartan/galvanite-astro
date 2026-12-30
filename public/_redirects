@@ -1,16 +1,56 @@
 /sitemap.xml /sitemap-index.xml 301
+
+# Booking links
 /discovery https://calendly.com/alexhartan/discovery 302
 /discovery/ https://calendly.com/alexhartan/discovery 302
-/about / 302
-/about/ / 302
+/call https://calendly.com/alexhartan/discovery 302
+/call/ https://calendly.com/alexhartan/discovery 302
+
+# Temporary, until the blog and The Edge move to the new site
+/blog / 302
+/the-foundry / 302
+/the-foundry/ / 302
 /the-edge / 302
 /the-edge/ / 302
-/blog / 302
+
+# Case studies
+/case-studies/quotient-ai /case-study/quotient-ai/ 301
+/case-studies/quotient-ai/ /case-study/quotient-ai/ 301
+/case-study/quotient /case-study/quotient-ai/ 301
+/case-study/quotient/ /case-study/quotient-ai/ 301
+/case-study/tobikodata /case-study/tobiko/ 301
+/case-study/tobikodata/ /case-study/tobiko/ 301
+/case-study/aampe /#work 301
+/case-study/aampe/ /#work 301
+/case-study/day-by-day /#work 301
+/case-study/day-by-day/ /#work 301
+/case-study/start2coin /#work 301
+/case-study/start2coin/ /#work 301
+
+# Services
+/momentum /#engagements 301
+/momentum/ /#engagements 301
+/priority-support /#engagements 301
+/priority-support/ /#engagements 301
+/process /#engagements 301
+/process/ /#engagements 301
+/express-forge /#engagements 301
+/express-forge/ /#engagements 301
+
+# Removed pages
+/about / 301
+/about/ / 301
+/old-home-2 / 301
+/old-home-2/ / 301
+/home-wip / 301
+/home-wip/ / 301
+/wip / 301
+/wip/ / 301
+/home-copy / 301
+/home-copy/ / 301
+/vibe-check / 301
+/vibe-check/ / 301
+
+# Wildcards stay last
 /blog/* / 302
-/case-study/aampe /#work 302
-/case-study/aampe/ /#work 302
-/case-study/day-by-day /#work 302
-/case-study/day-by-day/ /#work 302
-/case-study/start2coin /#work 302
-/case-study/start2coin/ /#work 302
-/thank-you/* / 302
+/thank-you/* / 301
