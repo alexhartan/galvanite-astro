@@ -10,9 +10,16 @@ interface Props {
   canonical?: string;
   noindex?: boolean;
 }
-const { title, description, image, canonical, noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const {
+  title,
+  description,
+  image = `${base}og/home.jpg`,
+  canonical,
+  noindex = base !== '/',
+} = Astro.props;
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, Astro.site);
-const imageUrl = image ? new URL(image, Astro.site) : undefined;
+const imageUrl = new URL(image, Astro.site);
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -42,14 +49,11 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    {imageUrl && <meta property="og:image" content={imageUrl} />}
-    <meta
-      name="twitter:card"
-      content={imageUrl ? 'summary_large_image' : 'summary'}
-    />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    <meta name="twitter:image" content={imageUrl} />
     <Font cssVariable="--font-dm-sans" preload />
     <script
       is:inline

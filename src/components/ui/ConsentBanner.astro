@@ -9,7 +9,8 @@ import CtaButton from './CtaButton.astro';
   class="border-line-dark bg-space-950 ease-out-soft fixed inset-x-4 bottom-4 z-40 rounded-lg border p-5 text-sm transition-[opacity,translate] duration-500 motion-reduce:transition-none sm:right-auto sm:w-80 starting:translate-y-2 starting:opacity-0"
 >
   <p class="text-frost">
-    We use cookies to improve your experience on this site.{' '}
+    We use analytics cookies to see how this site is used. They stay off unless
+    you accept.{' '}
     <a
       href={`${import.meta.env.BASE_URL}legal/privacy-policy/#cookies`}
       class="text-sky focus-ring focus-visible:outline-sky motion-ui underline underline-offset-4 transition-colors hover:text-white"
@@ -31,20 +32,65 @@ import CtaButton from './CtaButton.astro';
 
 <script>
   const KEY = 'cookie-consent';
+  const GA_ID = 'G-SR3D88LTD8';
   const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
-  let saved: string | null = null;
-  try {
-    saved = localStorage.getItem(KEY);
-  } catch {}
-  if (banner && !saved) {
-    banner.hidden = false;
+  const read = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+  let loaded = false;
+  const loadAnalytics = () => {
+    if (loaded || location.hostname !== 'www.galvanite.io') return;
+    loaded = true;
+    const layer: unknown[] = ((
+      window as unknown as { dataLayer?: unknown[] }
+    ).dataLayer ??= []);
+    function gtag(..._args: unknown[]) {
+      layer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.append(script);
+  };
+  const removeAnalytics = () => {
+    for (const cookie of document.cookie.split('; ')) {
+      const name = cookie.split('=')[0]!;
+      if (name.startsWith('_ga'))
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=.galvanite.io`;
+    }
+    if (loaded) location.reload();
+  };
+  if (banner) {
+    const saved = read();
+    if (!saved) banner.hidden = false;
+    if (saved === 'granted') {
+      if (document.readyState === 'complete') loadAnalytics();
+      else addEventListener('load', loadAnalytics, { once: true });
+    }
     banner.querySelectorAll<HTMLElement>('[data-consent]').forEach((choice) =>
       choice.querySelector('button')?.addEventListener('click', () => {
+        const value = choice.dataset.consent!;
         banner.hidden = true;
         try {
-          localStorage.setItem(KEY, choice.dataset.consent!);
+          localStorage.setItem(KEY, value);
         } catch {}
+        if (value === 'granted') loadAnalytics();
+        else removeAnalytics();
       }),
     );
+    document
+      .querySelectorAll<HTMLElement>('[data-consent-open]')
+      .forEach((button) =>
+        button.addEventListener('click', () => {
+          banner.hidden = false;
+          banner.querySelector('button')?.focus();
+        }),
+      );
   }
 </script>

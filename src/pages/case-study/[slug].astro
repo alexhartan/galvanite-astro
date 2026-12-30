@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import SiteFooter from '../../components/sections/SiteFooter.astro';
 import SiteHeader from '../../components/sections/SiteHeader.astro';
@@ -28,12 +29,18 @@ interface Props {
   entry: CollectionEntry<'stories'>;
 }
 const { data } = Astro.props.entry;
+const shareImage = await getImage({
+  src: data.hero.cover.image,
+  width: 1200,
+  format: 'jpg',
+  quality: 80,
+});
 ---
 
 <BaseLayout
   title={data.title}
   description={data.description}
-  image={data.hero.cover.image.src}
+  image={shareImage.src}
 >
   <SiteHeader slot="header" clear />
   <StarBackdrop />
