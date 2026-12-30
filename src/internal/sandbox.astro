@@ -33,7 +33,7 @@ const link = (id: SectionId) => {
   <SiteHeader slot="header" />
   <PageHero {...hero} />
   <SectionLink {...link('overview')} />
-  <Intro id="overview" label={label('overview')} {...overview} />
+  <Intro id="overview" {...overview} />
   <SectionLink {...link('services')} />
   <FeatureGrid id="services" label={label('services')} {...services} />
   <SectionLink {...link('process')} />

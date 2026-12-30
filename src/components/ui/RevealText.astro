@@ -1,9 +1,10 @@
 ---
 interface Props {
+  id?: string;
   parts: { text: string; strong?: boolean }[];
   class?: string;
 }
-const { parts, class: className } = Astro.props;
+const { id, parts, class: className } = Astro.props;
 const fullText = parts.map(({ text }) => text).join('');
 let letterIndex = 0;
 type Run = { strong?: boolean; letters: { char: string; index: number }[] };
@@ -29,7 +30,7 @@ for (const { text, strong } of parts) {
 }
 ---
 
-<p data-reveal class={className} style={`--count: ${letterIndex}`}>
+<h2 id={id} data-reveal class={className} style={`--count: ${letterIndex}`}>
   <span class="sr-only">{fullText}</span>
   {words.map((item) =>
     'space' in item ? (
@@ -51,7 +52,7 @@ for (const { text, strong } of parts) {
       </span>
     ),
   )}
-</p>
+</h2>
 
 <script>
   import { initReveal } from '../../scripts/letter-reveal';

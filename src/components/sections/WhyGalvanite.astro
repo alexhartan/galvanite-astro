@@ -4,7 +4,6 @@ import ColumnLines from '../ui/ColumnLines.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
-import Eyebrow from '../ui/Eyebrow.astro';
 import DepthCard from '../ui/DepthCard.astro';
 import BenefitCard from '../ui/BenefitCard.astro';
 import ContactArt from '../ui/art/ContactArt.astro';
@@ -16,7 +15,6 @@ import ToolsArt from '../ui/art/ToolsArt.astro';
 
 interface Props {
   id?: string;
-  label: string;
   heading: string;
   contact: {
     heading: string;
@@ -26,7 +24,7 @@ interface Props {
     emphasis?: string;
   };
 }
-const { id = 'why', label, heading, contact } = Astro.props;
+const { id = 'why', heading, contact } = Astro.props;
 const benefits = (await getCollection('benefits')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -57,9 +55,6 @@ const art = {
   </div>
   <div data-guide class="border-line relative border-t">
     <Container>
-      <Eyebrow id={`${id}-label`} quiet>
-        {label}
-      </Eyebrow>
       <div class="relative grid sm:grid-cols-2 lg:grid-cols-3">
         <ColumnLines
           class="sm:grid-cols-2 lg:grid-cols-3"

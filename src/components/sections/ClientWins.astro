@@ -6,18 +6,16 @@ import { getCollection } from 'astro:content';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
-import Eyebrow from '../ui/Eyebrow.astro';
 import GridMark from '../ui/GridMark.astro';
 import LogoMarquee from '../ui/LogoMarquee.astro';
 import StatGrid from '../ui/StatGrid.astro';
 
 interface Props {
   id?: string;
-  label: string;
   heading: string;
   stats: Stat[];
 }
-const { id = 'testimonials', label, heading, stats } = Astro.props;
+const { id = 'testimonials', heading, stats } = Astro.props;
 const testimonials = (
   await getCollection('testimonials', ({ data }) => !data.hidden)
 ).sort((a, b) => a.data.order - b.data.order);
@@ -44,9 +42,6 @@ const testimonials = (
     <div class="relative pb-35">
       <SectionFrame inverted top={false} />
       <Container class="@container">
-        <Eyebrow id={`${id}-label`} inverted quiet>
-          {label}
-        </Eyebrow>
         <div id="results">
           <StatGrid stats={stats} />
         </div>
