@@ -115,6 +115,7 @@
   --text-section--letter-spacing: var(--tracking-headline);
   --text-section--font-weight: 200;
   --text-hero-phone: min(12cqi, 3.25rem);
+  --text-mission-phone: min(8.8cqi, 3.25rem);
   --text-hero-lead-phone: clamp(0.6875rem, 3.85cqi, 1.125rem);
   --text-hero-lead-phone--line-height: 1.45;
   --text-headline: calc(var(--text-section) * 1.167);
@@ -415,6 +416,11 @@
   clip-path: inset(-100vh -100vw -100vh 0);
 }
 
+@custom-variant still-scene {
+  @media (width < 64rem), (hover: none) and (pointer: coarse) {
+    @slot;
+  }
+}
 @custom-variant field-error (&:has([aria-invalid='true']));
 @custom-variant issues-error (:where([data-issues-error]) &);
 @custom-variant has-issues (:where([data-site-preview]:has([name='issues']:checked)) &);

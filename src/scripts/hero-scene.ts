@@ -1,7 +1,7 @@
 import { lab } from './lab';
 import savedCamera from './hero-camera.json';
 import savedSteps from './home-steps.json';
-import { reducedMotion } from './env';
+import { reducedMotion, stillScene } from './env';
 import { FRAGMENT, VERTEX } from './hero-shader';
 
 const SMOOTHING_MS = 320;
@@ -21,6 +21,11 @@ const ENTRY = {
   stars: { x: 0, y: 0, rotation: 0, zoom: 1 },
   opacity: 0,
 };
+const PLANET_RADIUS = 0.95;
+const CRESCENT = { x: 0.167, y: -0.09, radius: 0.676, facing: 137 };
+const CRESCENT_SUNRISE = { from: 0.02, to: 0.12 };
+const CRESCENT_DRIFT = 0.06;
+const STILL_STARS = { x: 0, y: 0, rotation: 0, zoom: 1 };
 
 export interface CameraPose {
   x: number;
@@ -184,6 +189,25 @@ function blend(a: Shot, b: Shot, t: number, fade = t): Shot {
       rotation: lerp(a.stars.rotation, b.stars.rotation, t),
       zoom: lerp(a.stars.zoom ?? 1, b.stars.zoom ?? 1, t),
     },
+  };
+}
+
+function crescentPose(width: number, height: number, reveal: number) {
+  const base = Math.min(width, height * 0.75) / height;
+  const aspect = width / height;
+  const zoom = (CRESCENT.radius * base) / PLANET_RADIUS;
+  const drift = CRESCENT_DRIFT * (1 - reveal);
+  const viewX = (aspect / 2 + (CRESCENT.x + drift) * base) / zoom;
+  const viewY = ((CRESCENT.y - drift) * base - 0.5) / zoom;
+  const rotation = 180 + lerp(37.7, 3, CRESCENT_SUNRISE.to) - CRESCENT.facing;
+  const cos = Math.cos((rotation * Math.PI) / 180);
+  const sin = Math.sin((rotation * Math.PI) / 180);
+  return {
+    x: aspect / 2 + 0.13 - (cos * viewX - sin * viewY),
+    y: 0.75 - (sin * viewX + cos * viewY),
+    rotation,
+    zoom,
+    sunrise: lerp(CRESCENT_SUNRISE.from, CRESCENT_SUNRISE.to, reveal),
   };
 }
 
@@ -382,6 +406,50 @@ export function initHeroScene(
     ...(content?.querySelectorAll<HTMLElement>('[data-hero-clip]') ?? []),
   ];
   const footer = fixed ? document.getElementById('contact') : null;
+  const resetStill = () => {
+    zoneActive = false;
+    hero?.removeAttribute('data-scene');
+    hero?.removeAttribute('data-sky');
+    content?.style.removeProperty('--shift');
+    content?.style.removeProperty('--fade');
+    clipped.forEach((element) => element.style.removeProperty('clip-path'));
+    document.documentElement.style.setProperty('--grid-invert', '1');
+  };
+
+  const renderStill = (now: number) => {
+    if (!renderer) return;
+    started ||= now;
+    if (entry < 0) entry = now;
+    const elapsed =
+      entry > 0 && !reducedMotion.matches
+        ? Math.min(now - entry, INTRO_MS)
+        : INTRO_MS;
+    entering = elapsed < INTRO_MS;
+    if (!entering && scale < 1) {
+      scale = 1;
+      renderer.resize(scale);
+    }
+    const k = elapsed / INTRO_MS;
+    const alpha = easings['ease-in'](clamp01(elapsed / ENTRY_FADE_MS));
+    layer?.style.setProperty('opacity', alpha.toFixed(3));
+    fade = '';
+    renderer.draw(
+      1 - Math.pow(1 - k, 3),
+      elapsed / 1000,
+      0,
+      0,
+      crescentPose(
+        canvas.clientWidth,
+        canvas.clientHeight,
+        easings['ease-out'](k),
+      ),
+      STILL_STARS,
+    );
+    mirror?.(alpha);
+    canvas.toggleAttribute('data-ready', true);
+    if (entering) schedule();
+  };
+
   const measure = () => {
     if (parked) {
       progress = 0;
@@ -446,6 +514,10 @@ export function initHeroScene(
 
   const render = (now: number) => {
     frame = 0;
+    if (stillScene.matches) {
+      renderStill(now);
+      return;
+    }
     if (renderer) started ||= now;
     const still = reducedMotion.matches || !visible;
     const ease = still
@@ -573,7 +645,7 @@ export function initHeroScene(
   };
 
   const update = () => {
-    measure();
+    if (!stillScene.matches) measure();
     schedule();
   };
 
@@ -590,7 +662,12 @@ export function initHeroScene(
     window.addEventListener(
       'pointermove',
       (event) => {
-        if (skyOnly || reducedMotion.matches || event.pointerType !== 'mouse')
+        if (
+          stillScene.matches ||
+          skyOnly ||
+          reducedMotion.matches ||
+          event.pointerType !== 'mouse'
+        )
           return;
         pointer.targetX = (event.clientX / window.innerWidth) * 2 - 1;
         pointer.targetY = (event.clientY / window.innerHeight) * 2 - 1;
@@ -602,7 +679,7 @@ export function initHeroScene(
 
   let skyTimer = 0;
   document.addEventListener('scene-sky', (event) => {
-    if (fixed) return;
+    if (fixed || stillScene.matches) return;
     const next = (event as CustomEvent<boolean>).detail;
     clearTimeout(skyTimer);
     const apply = () => {
@@ -613,9 +690,27 @@ export function initHeroScene(
     if (next) apply();
     else skyTimer = window.setTimeout(apply, 350);
   });
-  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!stillScene.matches) update();
+    },
+    { passive: true },
+  );
+  stillScene.addEventListener('change', () => {
+    entry = 0;
+    last = 0;
+    if (stillScene.matches) resetStill();
+    else {
+      skyOnly = fixed;
+      sky = +fixed;
+      hero?.toggleAttribute('data-sky', fixed);
+    }
+    update();
+  });
   window.addEventListener('resize', update, { passive: true });
   document.addEventListener('visibilitychange', update);
   reducedMotion.addEventListener('change', update);
+  if (stillScene.matches) resetStill();
   update();
 }

@@ -28,10 +28,13 @@ const {
 <section
   data-hero
   data-scene-steps={steps ? '' : undefined}
-  class="group from-space-950 to-space-900 fixed inset-0 bg-linear-to-br"
+  class="group from-space-950 to-space-900 fixed inset-0 still-scene:absolute still-scene:bottom-auto still-scene:h-svh bg-linear-to-br"
 >
   <div class="h-full overflow-hidden">
-    <div data-scene-layer class="absolute inset-0">
+    <div
+      data-scene-layer
+      class="absolute inset-0 still-scene:fixed still-scene:bottom-auto still-scene:h-lvh"
+    >
       <canvas
         data-hero-canvas
         aria-hidden="true"
@@ -39,7 +42,7 @@ const {
       ></canvas>
     </div>
     <Container class="pointer-events-none absolute inset-0 z-10 group-data-scene:invisible">
-      <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 w-px"></div>
+      <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 still-scene:bg-white/10 w-px"></div>
     </Container>
     <div
       data-hero-content
@@ -57,7 +60,7 @@ const {
           lead={lead}
           emphasis={emphasis}
           emphasisClass="font-semibold"
-          class="max-w-headline headline-display max-sm:text-hero-phone max-sm:font-normal leading-headline relative text-white"
+          class="max-w-headline headline-display max-sm:text-hero-phone max-sm:font-light leading-headline relative text-white"
         />
         <p class="max-w-lead text-lead lg:max-w-lead-hero lg:text-lead-hero 4xl:text-lead-hero-xl text-frost mt-4 font-light max-sm:text-hero-lead-phone max-sm:tracking-tight max-sm:font-normal max-sm:text-balance lg:text-balance">
           {description}
@@ -95,7 +98,7 @@ const {
           ></div>
           <div
             data-hero-clip
-            class="bg-grid/5 absolute top-0 left-gutter right-bleed h-px"
+            class="bg-grid/5 still-scene:bg-white/5 absolute top-0 left-gutter right-bleed h-px"
           ></div>
         </Container>
         {logos && (
