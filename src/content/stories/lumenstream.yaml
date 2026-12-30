@@ -47,7 +47,7 @@ solutions:
     heading:
       - { text: "A website that\n" }
       - { text: 'earns trust', strong: true }
-    body: 'We built a modern website that reflects LumenStream’s credibility, clarity, and ambition. A round-the-clock sales rep, positioning LumenStream as the go-to partner for effortless energy-efficiency upgrades.'
+    body: 'We built a modern website that reflects LumenStream’s credibility, clarity, and ambition. A tireless salesperson, positioning LumenStream as the go-to partner for effortless energy-efficiency upgrades.'
     picture:
       image: ../../assets/case-studies/lumenstream/process-laptop.webp
       alt: 'The new LumenStream homepage on a laptop next to a coffee cup: “Smarter lighting that pays for itself”'
@@ -55,7 +55,7 @@ solutions:
     heading:
       - { text: "Consistently\n" }
       - { text: 'applied everywhere', strong: true }
-    body: 'We carried the identity into LumenStream’s marketing collateral. Each piece leads with one simple idea, so buyers can grasp the offer at a glance, before they ever visit the website.'
+    body: 'We carried the identity into LumenStream’s marketing collateral. Each piece leads with one simple idea, so buyers can grasp the offer at a glance, before visiting the website.'
     picture:
       image: ../../assets/case-studies/lumenstream/process-phone.webp
       alt: 'A LumenStream social media story on a phone held in one hand: “Get Lighting as a Service”'
@@ -100,6 +100,7 @@ brand:
     - image: ../../assets/case-studies/lumenstream/brand-station.webp
       alt: 'LumenStream ad on a station platform: “Smarter lighting, zero money down”'
 quote:
+  pretty: true
   parts:
     - {
         text: '“The rebrand and new website are incredibly impactful and truly reflect who we are. ',

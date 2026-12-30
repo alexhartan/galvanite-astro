@@ -42,6 +42,25 @@ const shareImage = await getImage({
   description={data.description}
   image={shareImage.src}
 >
+  <script is:inline slot="head">
+    addEventListener('pagereveal', (e) => {
+      const root = document.documentElement;
+      let enter = null;
+      try {
+        enter = sessionStorage.getItem('case-enter');
+        sessionStorage.removeItem('case-enter');
+      } catch {}
+      if (!e.viewTransition) return;
+      if (!enter) {
+        e.viewTransition.skipTransition();
+        return;
+      }
+      root.setAttribute('data-case-enter', '');
+      e.viewTransition.finished.finally(() =>
+        root.removeAttribute('data-case-enter'),
+      );
+    });
+  </script>
   <SiteHeader slot="header" clear />
   <StarBackdrop />
   <StoryHero {...data.hero} />

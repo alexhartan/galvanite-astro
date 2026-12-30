@@ -4,8 +4,10 @@ type SwapEvent = Event & {
 };
 
 const RETURN_KEY = 'case-return';
+const ENTER_KEY = 'case-enter';
 const NAME = 'case-hero';
 let photo: HTMLElement | null = null;
+const cover = document.querySelector<HTMLElement>('.vt-case');
 
 const isHome = (url?: string) =>
   !url || new URL(url).pathname === import.meta.env.BASE_URL;
@@ -24,12 +26,14 @@ window.addEventListener('pageswap', (event) => {
   if (!swap.viewTransition) return;
   if (photo) {
     photo.style.viewTransitionName = NAME;
+    try {
+      sessionStorage.setItem(ENTER_KEY, '1');
+    } catch {}
     return;
   }
-  if (
-    document.querySelector('.vt-case') &&
-    isHome(swap.activation?.entry?.url)
-  ) {
+  if (cover && isHome(swap.activation?.entry?.url)) {
+    const { top, bottom } = cover.getBoundingClientRect();
+    if (bottom > 0 && top < innerHeight) cover.style.viewTransitionName = NAME;
     try {
       sessionStorage.setItem(RETURN_KEY, location.pathname);
     } catch {}
@@ -38,5 +42,6 @@ window.addEventListener('pageswap', (event) => {
 
 window.addEventListener('pageshow', () => {
   photo?.style.removeProperty('view-transition-name');
+  cover?.style.removeProperty('view-transition-name');
   photo = null;
 });

@@ -8,7 +8,15 @@ type Props = CollectionEntry<'stories'>['data']['quote'] & {
   id?: string;
   plain?: boolean;
 };
-const { id = 'quote', plain = false, parts, name, role, photo } = Astro.props;
+const {
+  id = 'quote',
+  plain = false,
+  parts,
+  name,
+  role,
+  photo,
+  pretty,
+} = Astro.props;
 const short = parts.map(({ text }) => text).join('').length < 160;
 ---
 
@@ -33,7 +41,8 @@ const short = parts.map(({ text }) => text).join('').length < 160;
     <figure class="lg:col-span-7 lg:col-start-4">
       <blockquote
         class:list={[
-          'text-ocean text-xl leading-snug tracking-snug text-balance lg:leading-snug',
+          'text-ocean text-xl leading-snug tracking-snug lg:leading-snug',
+          pretty ? 'text-pretty' : 'text-balance',
           short ? 'lg:text-3xl' : 'lg:text-2xl',
         ]}
       >

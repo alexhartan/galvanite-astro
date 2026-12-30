@@ -4,9 +4,11 @@ import { Picture } from 'astro:assets';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 import Container from '../ui/Container.astro';
+import CtaButton from '../ui/CtaButton.astro';
 
 type Props = CollectionEntry<'stories'>['data']['next'];
 const { eyebrow, heading, body, note, href, picture } = Astro.props;
+const url = `${import.meta.env.BASE_URL}${href}`;
 ---
 
 <Section id="next" labelledby="next-heading">
@@ -17,11 +19,10 @@ const { eyebrow, heading, body, note, href, picture } = Astro.props;
   <SectionFrame edge={false} />
   <div class="border-line relative border-t">
     <Container class="py-32 lg:pt-40 lg:pb-42">
-      <a
-        href={`${import.meta.env.BASE_URL}${href}`}
+      <div
         data-case-hover
         style="--case-reveal-out: 500ms; --case-reveal-ease: var(--ease-in-out-soft)"
-        class="group group/case case-motion-none focus-ring grid items-center gap-x-14 gap-y-8 rounded-2xl focus-visible:outline-ocean lg:grid-cols-12"
+        class="group group/case case-motion-none relative grid items-center gap-x-14 gap-y-8 lg:grid-cols-12"
       >
         <div class="relative isolate aspect-3/2 overflow-clip rounded-2xl lg:col-span-6">
           <Picture
@@ -56,12 +57,25 @@ const { eyebrow, heading, body, note, href, picture } = Astro.props;
         </div>
         <div class="text-balance lg:col-span-5">
           <p class="text-azure-deep caps text-xs">{eyebrow}</p>
-          <h2 id="next-heading" class="text-assess text-ocean mt-2 font-normal">
+          <h2 id="next-heading" class="text-next text-ocean mt-2 font-medium">
             {heading}
           </h2>
           <p class="text-graphite/80 text-answer mt-6">{body}</p>
+          <CtaButton
+            href={url}
+            link="h-11 px-8"
+            class="relative z-10 mt-7 w-fit"
+          >
+            View Case Study
+          </CtaButton>
         </div>
-      </a>
+        <a
+          href={url}
+          tabindex="-1"
+          aria-hidden="true"
+          class="absolute inset-0"
+        ></a>
+      </div>
     </Container>
   </div>
 </Section>
