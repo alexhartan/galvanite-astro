@@ -87,7 +87,7 @@ brand:
   heading:
     - { text: "Easy to recognize,\n" }
     - { text: 'wherever it shows up', strong: true }
-  body: 'The new identity, reinforced through every touchpoint. Customers, partners and investors experience the same company, when it shows up consistently across channels.'
+  body: 'The new story and the new identity, reinforced through every touchpoint. Customers, partners and investors experience the same confident company, when it shows up consistently across channels.'
   pictures:
     - image: ../../assets/case-studies/lumenstream/brand-polo.webp
       alt: 'Front and back of a navy LumenStream polo shirt with yellow trim'
@@ -128,7 +128,7 @@ outcome:
   heading:
     - { text: "The numbers,\n" }
     - { text: 'two months in', strong: true }
-  body: 'Since the rebrand, LumenStream has seen sustained growth, helping clients modernize their lighting, unlock savings and cut carbon emissions.'
+  body: 'Since the rebrand, LumenStream has seen sustained growth, helping clients modernize their lighting, cut carbon emissions, and save money from day one.'
   stats:
     - { value: '+262%', label: Organic search traffic }
     - { value: '+125%', label: Organic engagement rate }

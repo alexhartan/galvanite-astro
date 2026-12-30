@@ -31,7 +31,14 @@ const { heading, body, picture, stats } = Astro.props;
         >
           <RichText parts={heading} strongClass="font-bold" />
         </h2>
-        <p class="text-frost/90 mt-6 text-sm max-w-lg text-balance">{body}</p>
+        <p
+          class:list={[
+            'text-frost/90 mt-6 max-w-lg text-sm text-balance',
+            stats && 'lg:max-w-sm',
+          ]}
+        >
+          {body}
+        </p>
       </div>
       {picture && (
         <Picture
@@ -49,19 +56,29 @@ const { heading, body, picture, stats } = Astro.props;
         />
       )}
       {stats && (
-        <dl class="group relative z-10 grid gap-8 px-8 pt-10 pb-12 lg:w-1/2 lg:px-15 lg:py-0">
-          {stats.map(({ value, label }, index) => (
+        <div class="group relative z-10 px-8 pt-10 pb-12 lg:w-1/2 lg:px-32 lg:py-0">
+          <div class="relative">
+            <dl class="grid gap-8">
+              {stats.map(({ value, label }, index) => (
+                <div
+                  class="stat-cycle flex flex-col-reverse"
+                  style={`--slot: ${index}`}
+                >
+                  <dt class="text-glacier caps mt-3 border-t border-transparent pt-3 text-xs font-normal motion-reduce:border-white/15">
+                    {label}
+                  </dt>
+                  <dd class="text-outcome font-normal">{value}</dd>
+                </div>
+              ))}
+            </dl>
             <div
-              class="stat-cycle flex flex-col-reverse"
-              style={`--slot: ${index}`}
+              aria-hidden="true"
+              class="stat-track caps absolute inset-x-0 h-px overflow-clip bg-white/15 text-xs motion-reduce:hidden"
             >
-              <dt class="text-frost caps mt-3 border-t border-white/15 pt-3 text-xs">
-                {label}
-              </dt>
-              <dd class="text-outcome font-light">{value}</dd>
+              <div class="stat-timer bg-frost size-full origin-left" />
             </div>
-          ))}
-        </dl>
+          </div>
+        </div>
       )}
     </div>
   </Container>
