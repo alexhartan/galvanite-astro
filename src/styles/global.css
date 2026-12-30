@@ -84,6 +84,11 @@
   --text-benefit: clamp(1rem, 1.033vw, 1.28rem);
   --text-benefit--line-height: 1.04;
   --text-benefit--letter-spacing: var(--tracking-snug);
+  --text-benefit-phone: 1.2rem;
+  --text-benefit-phone--line-height: 1.04;
+  --text-benefit-phone--letter-spacing: var(--tracking-snug);
+  --text-benefit-copy-phone: 0.91875rem;
+  --text-benefit-copy-phone--line-height: 1.43;
   --text-benefit-lg: calc(var(--text-benefit) * 1.2);
   --text-benefit-lg--line-height: 1.04;
   --text-benefit-lg--letter-spacing: var(--tracking-snug);
@@ -103,6 +108,13 @@
   --text-card--letter-spacing: var(--tracking-title);
   --text-price: clamp(1.5rem, 1.85vw, 2.2rem);
   --text-price--line-height: var(--leading-heading);
+  --text-price-phone: 1.8rem;
+  --text-price-phone--line-height: var(--leading-heading);
+  --text-price-lg-phone: 2.064rem;
+  --text-price-lg-phone--line-height: var(--leading-heading);
+  --text-duration-phone: 0.89375rem;
+  --text-tier-phone: 1.375rem;
+  --text-tier-phone--line-height: 1.3;
   --text-price-lg: clamp(1.72rem, 2.135vw, 2.475rem);
   --text-price-lg--line-height: var(--leading-heading);
   --text-assess: clamp(1.875rem, 2.5vw, 3rem);
@@ -151,6 +163,10 @@
   --text-intent-xl--letter-spacing: var(--tracking-display);
   --text-contact: calc(var(--text-intent) * 0.88);
   --text-contact--letter-spacing: var(--tracking-headline);
+  --text-contact-phone: calc((100cqi - 3rem) / 8.7);
+  --text-contact-phone--letter-spacing: var(--tracking-display);
+  --text-contact-copy-phone: clamp(0.6875rem, 3.65cqi, 0.7875rem);
+  --text-contact-copy-phone--line-height: 1.43;
   --text-contact-tablet: clamp(2.25rem, 5.2cqi, 2.65rem);
   --text-contact-tablet--letter-spacing: var(--tracking-display);
   --text-contact-lg: calc(var(--text-intent-lg) * 0.88);
@@ -181,6 +197,7 @@
   --container-headline: 8.5em;
   --container-lead: 30rem;
   --container-lead-hero: 32em;
+  --container-contact-phone: min(27.5ch, 65cqi);
   --container-stat-label: 14.5625rem;
   --container-mission: 14.5em;
   --container-compare-note: min(24rem, calc((100vw - 52.667rem) / 2));
@@ -230,6 +247,7 @@
   --animate-marquee: marquee 185s linear infinite;
   --animate-marquee-phone: marquee 135s linear infinite;
   --animate-marquee-slow: marquee 224s linear infinite;
+  --animate-marquee-slow-phone: marquee 192s linear infinite;
   --animate-marquee-quotes: marquee 144s linear infinite;
   --animate-marquee-quotes-phone: marquee 90s linear infinite;
   --animate-marquee-gallery: marquee 80s linear infinite;
@@ -1484,6 +1502,9 @@
   align-items: center;
   justify-content: center;
   font-size: max(0.75rem, 3cqw);
+  @variant max-sm {
+    font-size: 0.65625rem;
+  }
 }
 
 @utility report-reveal {
