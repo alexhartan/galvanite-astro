@@ -15,22 +15,22 @@ hero:
 before:
   eyebrow: The Context
   heading:
-    - { text: "The product had momentum.\n" }
-    - { text: "The website was\nholding it back.", strong: true }
+    - { text: "Great product,\n" }
+    - { text: 'underwhelming website', strong: true }
   body:
-    - 'Julia Neagu and Freddie Vargus built the evaluation systems behind GitHub Copilot, and saw how manual and fragile that work was. They founded Quotient to make AI agents reliably better over time, automatically.'
-    - 'Customers were getting results, but the website made the company look smaller than it was. The messaging wasn’t focused, enterprise sales were harder than they needed to be, and most leads still came from outbound.'
+    - 'Having built the evaluation systems behind GitHub Copilot, Julia Neagu and Freddie Vargus set out to solve a specific challenge: making AI agents reliably improve over time, automatically.'
+    - 'The product was delivering results, but the website wasn’t reflecting the company’s potential. The messaging lacked focus, enterprise sales were harder than they needed to be, and most leads still came from outbound.'
   shots:
     - image: ../../assets/case-studies/quotient-ai/problem.jpg
       alt: 'A person viewing the old Quotient AI homepage on a laptop: “Catch AI failures before your users do”'
       caption: Quotient AI old website
 challenge:
-  eyebrow: The brand strategy
+  eyebrow: The Key Insight
   heading:
     - { text: "Deep research,\n" }
     - { text: 'clear at a glance', strong: true }
-  lead: 'After the brand strategy workshops, one thing became clear: Quotient’s roots run deep in practical, research-driven rigor, but engineering leaders had to dig to find it.'
-  conclusion: 'As a result, the direction became simple: show, don’t tell.'
+  lead: 'The brand strategy workshops revealed Quotient’s strength, which was its practical, research-driven rigor. The website needed to make that expertise accessible, so that engineering leaders got clarity, not complexity, and confidence from the first glance.'
+  conclusion: 'The direction was clear: show, don’t tell.'
   picture:
     image: ../../assets/case-studies/quotient-ai/strategy.jpg
     alt: 'The Quotient AI brand strategy workshop board on a laptop, with the overview, brand attributes and customer profile'
@@ -47,7 +47,7 @@ solutions:
     heading:
       - { text: "An identity that\n" }
       - { text: 'looks the part', strong: true }
-    body: 'Quotient was selling to enterprise players, so the brand had to stand alongside them. The new identity gave them that credibility, and stays consistent from the homepage down to the team’s badges.'
+    body: 'Quotient was selling to enterprise customers, so the brand had to stand alongside them. The new identity gave them that credibility, and stays consistent from the homepage down to the team’s badges.'
     picture:
       image: ../../assets/case-studies/quotient-ai/process-badge.webp
       alt: 'A Quotient AI identity pass for Julia Neagu, Founder and CEO, on a lanyard'
@@ -112,13 +112,13 @@ impact:
   heading: The Impact
   items:
     - title: One ecosystem, one story
-      summary: 'Buyers had one place to learn about the product, the research behind it and the results it delivers.'
+      summary: 'The website became the Quotient hub, the place where buyers could learn about the product, the research behind it and the results it delivers.'
       art: voice
     - title: Updates took minutes
-      summary: 'The team could publish content and make changes in minutes, without developer support.'
+      summary: 'The team could publish content and make changes in minutes, safely inside the CMS, without developer support.'
       art: updates
     - title: Interest from acquirers
-      summary: 'Shortly after launch, several companies reached out about an acquisition, and the website became the landing page for their due diligence.'
+      summary: 'Shortly after, several companies reached out about an acquisition, and the website became the ideal place for their due diligence.'
       art: growth
 outcome:
   heading:
