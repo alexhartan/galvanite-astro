@@ -1,4 +1,5 @@
 const SIDE_BY_SIDE = 1120;
+const MIN_HEIGHT = 300;
 
 export function initBooking(dialog: HTMLDialogElement) {
   const href = dialog.dataset.bookingHref;
@@ -22,6 +23,13 @@ export function initBooking(dialog: HTMLDialogElement) {
     frame.append(iframe);
   };
 
+  addEventListener('message', ({ origin, data }) => {
+    if (origin !== new URL(href).origin) return;
+    if (data?.event !== 'calendly.page_height') return;
+    const height = parseFloat(data.payload?.height);
+    if (height > MIN_HEIGHT)
+      frame.style.setProperty('--frame-height', `${height}px`);
+  });
   document.addEventListener(
     'click',
     (event) => {
