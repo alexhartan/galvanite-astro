@@ -1,4 +1,4 @@
-import { onScrollFrame, reducedMotion } from './env';
+import { handheld, onScrollFrame, reducedMotion } from './env';
 
 for (const element of document.querySelectorAll<HTMLElement>(
   '[data-parallax]',
@@ -6,14 +6,16 @@ for (const element of document.querySelectorAll<HTMLElement>(
   const rate = Number(element.dataset.parallax) || 0.25;
   const fromEnter = element.dataset.parallaxFrom === 'enter';
   const clamp = element.hasAttribute('data-parallax-clamp');
+  const desktopOnly = element.hasAttribute('data-parallax-desktop');
   const selector = element.dataset.parallaxFrame;
   const frame =
     (selector ? element.closest<HTMLElement>(selector) : null) ??
     element.parentElement ??
     element;
   onScrollFrame(() => {
-    if (reducedMotion.matches) {
-      element.style.setProperty('--shift', '0px');
+    if (reducedMotion.matches || (desktopOnly && handheld.matches)) {
+      if (element.style.getPropertyValue('--shift') !== '0px')
+        element.style.setProperty('--shift', '0px');
       return;
     }
     const box = frame.getBoundingClientRect();
