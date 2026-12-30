@@ -54,7 +54,7 @@ const tiles: {
 
 <div
   class:list={[
-    'bg-radial-[ellipse_50%_133%_at_50%_0%] from-space-800 via-space-900 to-space-950 depth-card relative aspect-2/3 overflow-clip rounded-3xl sm:aspect-video lg:aspect-1600/648',
+    'bg-radial-[ellipse_50%_133%_at_50%_0%] from-space-800 via-space-900 to-space-950 depth-card relative aspect-square overflow-clip rounded-3xl sm:aspect-video lg:aspect-1600/648',
     className,
   ]}
 >
@@ -67,7 +67,7 @@ const tiles: {
     aria-hidden="true"
     class="from-azure-deep/45 pointer-events-none absolute inset-0 bg-radial to-transparent to-70%"
   ></div>
-  <div class="depth-stage absolute inset-x-0 top-2/5 bottom-0 @container-size sm:inset-0">
+  <div class="depth-stage absolute inset-0 @container-size">
     {tiles.map(({ src, x, y, size, depth }) => (
       <div
         data-parallax={depth ? (Math.sqrt(depth) * 0.3).toFixed(3) : undefined}
@@ -121,7 +121,7 @@ const tiles: {
               </svg>
             </button>
             <div id="contact-copy" class="depth-copy" inert>
-              <p class="text-graphite/80 text-copy-sm max-w-[27.5ch] font-normal text-balance sm:text-copy-xs lg:text-copy-sm 2xl:text-copy-base sm:handheld:text-answer">
+              <p class="text-graphite/80 text-contact-copy-phone max-w-contact-phone sm:max-w-[27.5ch] font-normal text-balance sm:text-copy-xs lg:text-copy-sm 2xl:text-copy-base sm:handheld:text-answer">
                 {greeting} {text}
                 {emphasis && ' '}
                 {emphasis && <strong class="font-semibold">{emphasis}</strong>}
@@ -132,8 +132,8 @@ const tiles: {
       </div>
     ))}
   </div>
-  <div class="pointer-events-none relative p-8 lg:p-12">
-    <h3 class="text-contact sm:text-contact-tablet lg:text-contact-lg 4xl:text-contact-xl leading-display font-light whitespace-pre-line text-white">
+  <div class="pointer-events-none relative p-6 sm:p-8 lg:p-12">
+    <h3 class="text-contact-phone sm:text-contact-tablet lg:text-contact-lg 4xl:text-contact-xl leading-display font-light max-sm:whitespace-nowrap sm:whitespace-pre-line text-white">
       {heading}
     </h3>
   </div>

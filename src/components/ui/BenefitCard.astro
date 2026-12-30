@@ -6,7 +6,7 @@ interface Props {
 const { title, summary } = Astro.props;
 ---
 
-<article class="group relative flex flex-col pb-10">
+<article class="group relative flex flex-col pb-10 max-sm:pb-5">
   <div
     aria-hidden="true"
     class="from-tint to-transparent pointer-events-none absolute inset-0 bg-linear-to-b opacity-0 transition-opacity group-hover:opacity-100 motion-ui"
@@ -21,16 +21,16 @@ const { title, summary } = Astro.props;
   >
     <div class="bg-signal absolute inset-x-0 bottom-0 h-1 translate-y-[calc(100%+1px)] mix-blend-multiply transition-transform group-hover:translate-y-0 motion-slow" />
   </div>
-  <div aria-hidden="true" class="relative h-30 overflow-hidden">
-    <div class="absolute bottom-0 left-0 h-45 w-75 origin-bottom-left -translate-x-0.5 translate-y-px scale-60">
+  <div aria-hidden="true" class="relative h-30 max-sm:h-22.5 overflow-hidden">
+    <div class="absolute bottom-0 left-0 h-45 w-75 origin-bottom-left -translate-x-0.5 max-sm:-translate-x-5.5 translate-y-px scale-60">
       <slot />
     </div>
   </div>
-  <div class="relative px-10 pt-6 transition-transform pointer-fine:group-hover:-translate-y-lift motion-ui">
-    <h3 class="text-azure-deep text-benefit lg:text-benefit-lg 4xl:text-benefit-xl group-hover:text-ink font-semibold whitespace-pre-line transition-colors motion-ui">
+  <div class="relative px-10 max-sm:px-5 pt-6 transition-transform pointer-fine:group-hover:-translate-y-lift motion-ui">
+    <h3 class="text-azure-deep text-benefit max-sm:text-benefit-phone lg:text-benefit-lg 4xl:text-benefit-xl group-hover:text-ink font-semibold whitespace-pre-line transition-colors motion-ui">
       {title}
     </h3>
-    <p class="text-graphite mt-2 text-sm text-balance transition-opacity pointer-fine:opacity-70 pointer-fine:group-hover:opacity-100 motion-ui">
+    <p class="text-graphite mt-2 text-sm max-sm:text-benefit-copy-phone max-sm:opacity-90 text-balance transition-opacity pointer-fine:opacity-70 pointer-fine:group-hover:opacity-100 motion-ui">
       {summary}
     </p>
   </div>

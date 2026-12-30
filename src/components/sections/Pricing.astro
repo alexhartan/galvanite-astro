@@ -23,7 +23,7 @@ const standard = {
   box: 'transition-opacity lg:opacity-90 lg:hover:opacity-100 lg:focus-within:opacity-100 motion-ui',
   name: 'text-white',
   muted: 'text-white/80',
-  price: 'text-price text-frost mt-price font-medium',
+  price: 'text-price max-sm:text-price-phone text-frost mt-price font-medium',
   mark: 'text-sky',
   rule: 'max-lg:border-b border-line-dark',
   item: 'text-frost pointer-fine:opacity-70',
@@ -37,7 +37,8 @@ const tiers = {
     box: 'bg-white z-10 overflow-clip rounded-lg',
     name: 'text-ocean',
     muted: 'text-ink',
-    price: 'text-price-lg text-ink mt-price-featured font-semibold',
+    price:
+      'text-price-lg max-sm:text-price-lg-phone text-ink mt-price-featured font-semibold',
     mark: 'text-signal',
     rule: 'border-b border-line -mx-8 px-8',
     item: 'text-ocean pointer-fine:opacity-85',
@@ -62,7 +63,7 @@ const tiers = {
           lead={heading}
           class="text-assess text-center font-semibold"
         />
-        <div class="lg:grid-rows-offer mt-14 grid gap-6 lg:grid-cols-3 lg:gap-0">
+        <div class="lg:grid-rows-offer mt-14 max-sm:mt-6 grid gap-6 lg:grid-cols-3 lg:gap-0">
           {engagements.map(({ data }, index) => {
             const tier = tiers[data.tier];
             const first = index === 0;
@@ -84,7 +85,7 @@ const tiers = {
                   )}
                   <h3
                     class:list={[
-                      'text-2xl font-semibold tracking-tight',
+                      'text-2xl max-sm:text-tier-phone font-semibold tracking-tight',
                       tier.name,
                     ]}
                   >
@@ -106,7 +107,10 @@ const tiers = {
                     )}
                     {data.price}
                     <span
-                      class:list={['mt-3 block text-link-sm caps', tier.label]}
+                      class:list={[
+                        'mt-3 block text-link-sm max-sm:text-duration-phone caps',
+                        tier.label,
+                      ]}
                     >
                       {data.duration}
                     </span>
