@@ -33,7 +33,7 @@ const motion = 'motion-ui duration-350 ease-premium';
           <StatIcon
             name={icon}
             class:list={[
-              'text-white desktop:group-hover:text-spark group-focus-visible:text-spark absolute top-14 max-sm:top-6 left-8 size-15 transition desktop:group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
+              'text-white handheld:text-frost desktop:group-hover:text-spark group-focus-visible:text-spark absolute top-14 max-sm:top-6 left-8 size-15 transition desktop:group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
               motion,
             ]}
           />
@@ -63,14 +63,14 @@ const motion = 'motion-ui duration-350 ease-premium';
           >
             <span
               class:list={[
-                'text-stat text-frost desktop:group-hover:text-white group-focus-visible:text-white motion-ui ease-premium origin-bottom-left leading-none font-normal transition-[color,scale] duration-525 desktop:group-hover:scale-115 group-focus-visible:scale-115',
+                'text-stat text-frost handheld:text-white desktop:group-hover:text-white group-focus-visible:text-white motion-ui ease-premium origin-bottom-left leading-none font-normal transition-[color,scale] duration-525 desktop:group-hover:scale-115 group-focus-visible:scale-115',
               ]}
             >
               {value}
             </span>
             <span
               class:list={[
-                'text-stat-label max-w-stat-label text-stat-muted max-lg:text-frost/90 desktop:group-hover:text-frost group-focus-visible:text-frost block font-medium text-balance transition-colors',
+                'text-stat-label max-w-stat-label text-stat-muted desktop:group-hover:text-frost group-focus-visible:text-frost block font-medium text-balance transition-colors',
                 motion,
               ]}
             >
@@ -86,6 +86,13 @@ const motion = 'motion-ui duration-350 ease-premium';
 <script>
   import { handheld, reducedMotion } from '../../scripts/env';
   import { initGem } from '../../scripts/gem';
+
+  document.querySelectorAll('[data-stat] a').forEach((link) =>
+    link.addEventListener('click', (event) => {
+      if ((event as PointerEvent).pointerType === 'touch')
+        event.preventDefault();
+    }),
+  );
 
   if (!reducedMotion.matches) {
     const gem = document.querySelector<SVGGElement>('[data-gem]');

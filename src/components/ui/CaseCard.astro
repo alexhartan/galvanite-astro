@@ -50,7 +50,7 @@ const logoHeight = data.logo
     <div class="case-media">
       <div
         aria-hidden="true"
-        class="from-space-950/95 absolute inset-x-0 bottom-0 hidden h-1/2 rounded-b-xl bg-linear-to-t from-40% to-transparent pointer-coarse:block"
+        class="from-space-950/48 absolute inset-x-0 bottom-0 hidden h-1/2 rounded-b-xl bg-linear-to-t from-40% to-transparent pointer-coarse:block"
       ></div>
       {data.logo && (
         <Image
@@ -69,9 +69,9 @@ const logoHeight = data.logo
             <span
               data-active={i === 0 ? '' : undefined}
               aria-hidden={i === 0 ? undefined : 'true'}
-              class="motion-slow col-start-1 row-start-1 translate-y-2 opacity-0 transition data-active:translate-y-0 data-active:opacity-100 motion-reduce:translate-y-0"
+              class="motion-slow col-start-1 row-start-1 text-balance translate-y-2 opacity-0 transition data-active:translate-y-0 data-active:opacity-100 motion-reduce:translate-y-0"
             >
-              {stat}
+              {stat.replace(/(\d) /g, '$1\u00a0')}
             </span>
           ))}
         </p>

@@ -1099,6 +1099,9 @@
   @variant handheld {
     --text-card: 6.3cqw;
   }
+  @variant max-sm {
+    --case-media: 107cqw;
+  }
   @variant lg {
     --case-pad: calc(var(--spacing) * 10);
   }
