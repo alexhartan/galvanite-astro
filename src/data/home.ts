@@ -1,19 +1,5 @@
 export const booking = 'https://calendly.com/alexhartan/discovery';
 
-export const sections = [
-  { id: 'intro', label: 'Our Mission' },
-  { id: 'work', label: 'Featured Work' },
-  { id: 'testimonials', label: 'Client Wins', dark: true },
-  { id: 'engagements', label: 'Engagements', dark: true },
-  { id: 'why', label: 'Why Galvanite' },
-  { id: 'faq', label: 'FAQ', dark: true },
-] as const;
-
-export type SectionId = (typeof sections)[number]['id'];
-
-export const label = (id: SectionId) =>
-  sections.find((section) => section.id === id)!.label;
-
 export const hero = {
   eyebrow: 'Brand & Web Partner for Data/AI',
   lead: 'Making highly technical products',

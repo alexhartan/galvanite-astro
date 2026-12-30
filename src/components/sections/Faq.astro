@@ -5,13 +5,11 @@ import photo from '../../assets/team/alex-faq.webp';
 import CtaButton from '../ui/CtaButton.astro';
 import Container from '../ui/Container.astro';
 import Section from '../ui/Section.astro';
-import Eyebrow from '../ui/Eyebrow.astro';
 import GridMark from '../ui/GridMark.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 
 interface Props {
   id?: string;
-  label: string;
   heading: string;
   contact: {
     heading: string;
@@ -21,7 +19,7 @@ interface Props {
     href: string;
   };
 }
-const { id = 'faq', label, heading, contact } = Astro.props;
+const { id = 'faq', heading, contact } = Astro.props;
 const faqs = await Promise.all(
   (await getCollection('faqs'))
     .sort((a, b) => a.data.order - b.data.order)
@@ -40,11 +38,10 @@ const answer =
     class="border-line from-tint to-transparent relative border-t bg-linear-to-b"
   >
     <Container>
-      <Eyebrow id={`${id}-label`} quiet>
-        {label}
-      </Eyebrow>
       <div class="pt-24 pb-30 lg:py-40">
-        <h3 class="text-assess text-ocean pb-3 font-normal">{heading}</h3>
+        <h2 id={`${id}-label`} class="text-assess text-ocean pb-3 font-normal">
+          {heading}
+        </h2>
         <div class="relative grid gap-x-8 gap-y-12 lg:grid-cols-12 lg:pr-4">
           <div class="bg-line absolute top-0 -left-edge-bleed h-px w-screen"></div>
           <GridMark class="absolute top-0 left-0" />
@@ -97,9 +94,9 @@ const answer =
               aria-hidden="true"
               class="from-navy via-navy/80 absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-linear-to-t from-15% via-50%"
             ></div>
-            <h4 id={`${id}-contact`} class="text-ask">
+            <h3 id={`${id}-contact`} class="text-ask">
               {contact.heading}
-            </h4>
+            </h3>
             <p class="text-ask">{contact.text}</p>
             <CtaButton href={contact.href} newTab class="mt-4">
               {contact.cta}

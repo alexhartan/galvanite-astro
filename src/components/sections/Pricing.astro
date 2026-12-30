@@ -8,15 +8,13 @@ import SplitHeading from '../ui/SplitHeading.astro';
 import Section from '../ui/Section.astro';
 import SectionFrame from '../ui/SectionFrame.astro';
 import SparkIcon from '../ui/SparkIcon.astro';
-import Eyebrow from '../ui/Eyebrow.astro';
 
 interface Props {
   id?: string;
-  label: string;
   heading: string;
   ctaHref?: string;
 }
-const { id = 'engagements', label, heading, ctaHref = booking } = Astro.props;
+const { id = 'engagements', heading, ctaHref = booking } = Astro.props;
 const engagements = (await getCollection('engagements')).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -55,12 +53,10 @@ const tiers = {
   <SectionFrame inverted top={false} />
   <div data-guide class="relative">
     <Container class="pb-32 lg:pb-48">
-      <Eyebrow id={`${id}-label`} inverted quiet>
-        {label}
-      </Eyebrow>
       <div class="pt-24 lg:pt-32">
         <SplitHeading
-          as="h3"
+          as="h2"
+          id={`${id}-label`}
           lead={heading}
           class="text-assess text-center font-semibold"
         />
@@ -84,14 +80,14 @@ const tiers = {
                       Most popular
                     </p>
                   )}
-                  <h4
+                  <h3
                     class:list={[
                       'text-2xl font-semibold tracking-tight',
                       tier.name,
                     ]}
                   >
                     {data.name}
-                  </h4>
+                  </h3>
                   <p
                     class:list={[
                       'mt-1.5 text-answer max-sm:text-sm text-balance',

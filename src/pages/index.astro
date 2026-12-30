@@ -8,7 +8,6 @@ import Intro from '../components/sections/Intro.astro';
 import Pricing from '../components/sections/Pricing.astro';
 import SelfCheck from '../components/sections/SelfCheck.astro';
 import SceneTuner from '../components/ui/SceneTuner.astro';
-import SectionLink from '../components/ui/SectionLink.astro';
 import SiteFooter from '../components/sections/SiteFooter.astro';
 import SiteHeader from '../components/sections/SiteHeader.astro';
 import WhyGalvanite from '../components/sections/WhyGalvanite.astro';
@@ -17,25 +16,11 @@ import {
   faq,
   footer,
   hero,
-  label,
   mission,
   pricing,
-  sections,
   why,
   wins,
-  type SectionId,
 } from '../data/home';
-
-const link = (id: SectionId) => {
-  const index = sections.findIndex((section) => section.id === id);
-  const { label, dark } = { dark: false, ...sections[index]! };
-  return {
-    href: `#${id}`,
-    label,
-    dark,
-    position: sections.length - 1 - index,
-  };
-};
 ---
 
 <BaseLayout
@@ -72,19 +57,14 @@ const link = (id: SectionId) => {
   </script>
   <SiteHeader slot="header" />
   <Hero {...hero} steps />
-  <SectionLink {...link('work')} />
-  <Intro label={label('intro')} {...mission}>
-    <FeaturedWork label={label('work')} sceneStart />
+  <Intro {...mission}>
+    <FeaturedWork sceneStart />
   </Intro>
-  <SectionLink {...link('testimonials')} />
-  <ClientWins label={label('testimonials')} {...wins} />
-  <SectionLink {...link('engagements')} />
-  <Pricing label={label('engagements')} {...pricing} />
-  <SectionLink {...link('why')} />
-  <WhyGalvanite label={label('why')} {...why} />
+  <ClientWins {...wins} />
+  <Pricing {...pricing} />
+  <WhyGalvanite {...why} />
   <SelfCheck {...check} />
-  <SectionLink {...link('faq')} />
-  <Faq label={label('faq')} {...faq} />
+  <Faq {...faq} />
   <SiteFooter slot="footer" {...footer} />
   {(import.meta.env.DEV || import.meta.env.BASE_URL !== '/') && <SceneTuner />}
 </BaseLayout>
