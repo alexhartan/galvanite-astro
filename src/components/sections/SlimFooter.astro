@@ -1,5 +1,6 @@
 ---
 import Container from '../ui/Container.astro';
+import Copyright from '../ui/Copyright.astro';
 import LogoWordmark from '../ui/LogoWordmark.astro';
 
 interface Props {
@@ -17,7 +18,7 @@ const { copyright } = Astro.props;
       <LogoWordmark class="h-4.5 w-auto sm:h-7" />
     </a>
     <p class="text-frost/80 tracking-open text-xs font-extralight whitespace-nowrap sm:text-sm">
-      {copyright}
+      <Copyright text={copyright} />
     </p>
   </Container>
 </footer>

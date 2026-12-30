@@ -27,7 +27,8 @@ const standard = {
   price: 'text-price text-frost mt-price font-medium',
   mark: 'text-sky',
   rule: 'max-lg:border-b border-line-dark',
-  item: 'text-frost',
+  item: 'text-frost pointer-fine:opacity-70',
+  label: 'text-sky',
 };
 const tiers = {
   standard,
@@ -39,7 +40,8 @@ const tiers = {
     price: 'text-price-lg text-ink mt-price-featured font-semibold',
     mark: 'text-signal',
     rule: 'border-b border-line -mx-8 px-8',
-    item: 'text-ocean',
+    item: 'text-ocean pointer-fine:opacity-85',
+    label: 'text-azure-deep',
   },
 };
 ---
@@ -78,7 +80,7 @@ const tiers = {
               >
                 <div class="relative px-8 pt-11">
                   {data.tier === 'featured' && (
-                    <p class="to-ocean-50 text-sky absolute inset-x-0 top-0 bg-linear-to-r from-white text-xs px-4 py-2 text-right font-semibold caps">
+                    <p class="to-ocean-50 text-azure-deep absolute inset-x-0 top-0 bg-linear-to-r from-white text-xs px-4 py-2 text-right font-semibold caps">
                       Most popular
                     </p>
                   )}
@@ -103,7 +105,7 @@ const tiers = {
                     )}
                     {data.price}
                     <span
-                      class:list={['text-sky mt-3 block text-link-sm caps']}
+                      class:list={['mt-3 block text-link-sm caps', tier.label]}
                     >
                       {data.duration}
                     </span>
@@ -115,7 +117,7 @@ const tiers = {
                     {data.features.map((feature) => (
                       <li
                         class:list={[
-                          'pointer-fine:opacity-70 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 flex gap-2 text-feature transition-opacity motion-ui',
+                          'pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 flex gap-2 text-feature transition-opacity motion-ui',
                           tier.item,
                         ]}
                       >

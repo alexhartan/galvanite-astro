@@ -1,0 +1,14 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+©<span data-year>{new Date().getFullYear()}</span> {text}
+<script>
+  const year = String(new Date().getFullYear());
+  for (const item of document.querySelectorAll('[data-year]')) {
+    item.textContent = year;
+  }
+</script>

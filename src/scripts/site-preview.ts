@@ -87,6 +87,10 @@ export function initSitePreview(form: HTMLFormElement) {
   const shot = form.querySelector<HTMLImageElement>('[data-shot]');
   const message = form.querySelector<HTMLElement>('[data-url-message]');
   const report = form.querySelector<HTMLElement>('[data-report]');
+  const issuesMessage = form.querySelector<HTMLElement>(
+    '[data-issues-message]',
+  );
+  const emailMessage = form.querySelector<HTMLElement>('[data-email-message]');
   const email = form.querySelector<HTMLInputElement>('[name="email"]');
   if (!url || !screen || !laptop || !shot || !message) return;
 
@@ -177,7 +181,12 @@ export function initSitePreview(form: HTMLFormElement) {
     }
   };
 
-  boxes.forEach((box) => box.addEventListener('change', layout));
+  boxes.forEach((box) =>
+    box.addEventListener('change', () => {
+      layout();
+      if (issuesMessage && box.checked) issuesMessage.hidden = true;
+    }),
+  );
   layout();
   let tries = 0;
   let timer = 0;
@@ -244,6 +253,7 @@ export function initSitePreview(form: HTMLFormElement) {
     ) {
       const valid = email.checkValidity() && email.value.trim() !== '';
       email.setAttribute('aria-invalid', String(!valid));
+      if (emailMessage) emailMessage.hidden = valid;
       if (!valid) email.focus();
       else void send(event.submitter);
       return;
@@ -256,7 +266,19 @@ export function initSitePreview(form: HTMLFormElement) {
     }
     setError(false);
     form.dataset.submitted = '';
-    if (!boxes.some((box) => box.checked)) form.dataset.nudge = '';
+    if (!boxes.some((box) => box.checked)) {
+      form.dataset.nudge = '';
+      if (issuesMessage) {
+        issuesMessage.hidden = false;
+        issuesMessage.scrollIntoView({
+          block: 'center',
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+        });
+      }
+      boxes[0]?.focus({ preventScroll: true });
+    }
     window.clearTimeout(timer);
     tries = 0;
     target = /^https?:\/\//i.test(value) ? value : `https://${value}`;
@@ -274,7 +296,8 @@ export function initSitePreview(form: HTMLFormElement) {
       .split(/[/?#]/)[0];
     email.placeholder = `email@${domain || 'yourwebsite.com'}`;
   });
-  email?.addEventListener('input', () =>
-    email.setAttribute('aria-invalid', 'false'),
-  );
+  email?.addEventListener('input', () => {
+    email.setAttribute('aria-invalid', 'false');
+    if (emailMessage) emailMessage.hidden = true;
+  });
 }
