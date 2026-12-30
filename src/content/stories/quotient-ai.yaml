@@ -29,7 +29,7 @@ challenge:
   heading:
     - { text: "Deep research,\n" }
     - { text: 'clear at a glance', strong: true }
-  lead: 'The brand strategy workshops revealed Quotient’s strength, which was its practical, research-driven rigor. The website needed to make that expertise accessible, so that engineering leaders got clarity, not complexity, and confidence from the first glance.'
+  lead: 'The brand strategy workshops revealed Quotient’s real strength: practical, research-driven rigor. The website needed to make that expertise accessible, so that engineering leaders got clarity, not complexity, and confidence from the first glance.'
   conclusion: 'The direction was clear: show, don’t tell.'
   picture:
     image: ../../assets/case-studies/quotient-ai/strategy.jpg
