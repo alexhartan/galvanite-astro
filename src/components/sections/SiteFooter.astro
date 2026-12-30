@@ -34,7 +34,7 @@ const { statement, cta, links, copyright } = Astro.props;
       <GridMark inverted class="absolute -top-px left-gutter" />
     </Container>
     <Container class="@container pt-20 pb-22">
-      <p class="text-headline lg:text-footer headline text-balance text-white lg:w-1/2 lg:text-wrap">
+      <p class="text-headline lg:text-footer font-extralight text-balance text-white lg:w-1/2 lg:text-wrap">
         {statement.map(({ text, strong }) =>
           strong ? <strong class="font-medium">{text}</strong> : text,
         )}

@@ -18,7 +18,7 @@ const { id, label, heading } = Astro.props;
     <Container class="pt-20 pb-28 lg:pt-28 lg:pb-40">
       <Eyebrow id={`${id}-label`}>{label}</Eyebrow>
       <div class="mx-auto w-full lg:w-2/3 xl:w-1/2">
-        <h2 class="text-section headline text-ocean">{heading}</h2>
+        <h2 class="text-section text-ocean">{heading}</h2>
         <div class="text-graphite/80 prose-links prose-body mt-8 text-base text-pretty">
           <slot />
         </div>

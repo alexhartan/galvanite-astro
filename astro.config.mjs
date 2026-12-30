@@ -18,14 +18,14 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Hanken Grotesk',
-      cssVariable: '--font-hanken-grotesk',
+      name: 'DM Sans',
+      cssVariable: '--font-dm-sans',
       fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
       options: {
         variants: [
           {
-            src: ['./src/assets/fonts/hanken-grotesk-latin-wght-normal.woff2'],
-            weight: '100 900',
+            src: ['./src/assets/fonts/dm-sans-latin-wght-normal.woff2'],
+            weight: '100 1000',
             style: 'normal',
             display: 'swap',
             unicodeRange: [
@@ -33,31 +33,13 @@ export default defineConfig({
             ],
           },
           {
-            src: [
-              './src/assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2',
-            ],
-            weight: '100 900',
+            src: ['./src/assets/fonts/dm-sans-latin-ext-wght-normal.woff2'],
+            weight: '100 1000',
             style: 'normal',
             display: 'swap',
             unicodeRange: [
               'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
             ],
-          },
-        ],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Prata',
-      cssVariable: '--font-prata',
-      fallbacks: ['ui-serif', 'Georgia', 'serif'],
-      options: {
-        variants: [
-          {
-            src: ['./src/assets/fonts/prata-latin-400-normal.woff2'],
-            weight: '400',
-            style: 'normal',
-            display: 'swap',
           },
         ],
       },

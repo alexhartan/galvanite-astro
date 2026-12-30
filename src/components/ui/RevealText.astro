@@ -39,7 +39,7 @@ for (const { text, strong } of parts) {
         {item.runs.map(({ strong, letters }) => {
           const Tag = strong ? 'strong' : 'span';
           return (
-            <Tag>
+            <Tag class:list={[strong && 'font-medium']}>
               {letters.map(({ char, index }) => (
                 <span class="reveal-letter" style={`--i: ${index}`}>
                   {char}
