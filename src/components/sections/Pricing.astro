@@ -37,7 +37,7 @@ const tiers = {
     muted: 'text-ink',
     price: 'text-price-lg text-ink mt-price-featured font-semibold',
     mark: 'text-signal',
-    rule: 'border-b border-line -mx-8 px-8 max-sm:-mx-4 max-sm:px-4',
+    rule: 'border-b border-line -mx-8 px-8 max-lg:-mx-4 max-lg:px-4',
     item: 'text-ocean pointer-fine:opacity-85',
     label: 'text-sky font-semibold',
   },
@@ -74,7 +74,7 @@ const tiers = {
                   tier.box,
                 ]}
               >
-                <div class="relative px-8 max-sm:px-4 pt-11">
+                <div class="relative px-8 max-lg:px-4 pt-11">
                   {data.tier === 'featured' && (
                     <p class="to-ocean-50 text-sky absolute inset-x-0 top-0 bg-linear-to-r from-white text-xs px-4 py-2 text-right font-bold caps">
                       Most popular
@@ -111,7 +111,7 @@ const tiers = {
                   </p>
                   {guide}
                 </div>
-                <div class="relative px-8 max-sm:px-4">
+                <div class="relative px-8 max-lg:px-4">
                   <ul class="space-y-1.5 py-6" role="list">
                     {data.features.map((feature) => (
                       <li
