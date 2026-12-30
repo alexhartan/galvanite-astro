@@ -40,7 +40,7 @@ We share data only with the services that help us run this site and answer you:
 
 - **Web3Forms** delivers the assessment form to our inbox.
 - **WordPress.com** creates the preview image of the website address you enter in the form. It receives that address and your IP address.
-- **Calendly** handles call bookings.
+- **Calendly** handles call bookings. Its calendar loads only when you open it. Calendly then receives your IP address and may set its own cookies.
 - **Google** provides Google Analytics, if you accept it.
 - **Cloudflare** hosts the site.
 - **Our email provider** stores the messages you send us.

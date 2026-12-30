@@ -49,7 +49,7 @@ const {
         data-hero-clip
         class="@container pt-nav opacity-(--fade) flex flex-1 flex-col justify-center max-lg:pt-hero lg:pb-4"
       >
-        <p class="text-sky mb-3.5 text-sm leading-snug font-normal lg:mb-5 caps">
+        <p class="text-sky mb-3.5 text-sm max-sm:text-copy-sm leading-snug font-normal lg:mb-5 caps">
           {eyebrow}
         </p>
         <SplitHeading
@@ -57,9 +57,9 @@ const {
           lead={lead}
           emphasis={emphasis}
           emphasisClass="font-semibold"
-          class="max-w-headline headline-display leading-headline relative text-white"
+          class="max-w-headline headline-display max-sm:text-hero-phone max-sm:font-normal leading-headline relative text-white"
         />
-        <p class="max-w-lead text-lead lg:max-w-lead-hero lg:text-lead-hero 4xl:text-lead-hero-xl text-frost mt-4 font-light lg:text-balance">
+        <p class="max-w-lead text-lead lg:max-w-lead-hero lg:text-lead-hero 4xl:text-lead-hero-xl text-frost mt-4 font-light max-sm:text-hero-lead-phone max-sm:tracking-tight max-sm:font-normal max-sm:text-balance lg:text-balance">
           {description}
         </p>
         <div class="relative mt-6 flex flex-wrap gap-3">
@@ -75,8 +75,8 @@ const {
             <CtaButton
               href={secondary.href}
               variant="secondary"
-              class="max-sm:flex-1"
-              link="h-12 px-4 whitespace-nowrap sm:px-8 max-lg:bg-space-950/65"
+              class="max-sm:flex-1 rounded-md max-lg:bg-space-950/65"
+              link="h-12 px-4 whitespace-nowrap sm:px-8"
             >
               {secondary.label}
             </CtaButton>
