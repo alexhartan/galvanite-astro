@@ -51,7 +51,7 @@ const checks = (await getCollection('checks')).sort(
         novalidate
         data-site-preview
         data-access-key={accessKey}
-        class="group/assess grid gap-x-20 lg:grid-cols-2"
+        class="group/assess grid gap-x-10 sm:grid-cols-2 lg:gap-x-20"
       >
         <hgroup class="pb-6">
           <p class="text-azure-deep caps text-xs">{eyebrow}</p>
@@ -61,23 +61,26 @@ const checks = (await getCollection('checks')).sort(
           >
             {heading}
           </h2>
-          <p class="text-graphite/80 text-answer mt-3 text-balance max-lg:hidden">
+          <p class="text-graphite/80 text-answer mt-3 text-balance max-sm:hidden">
             {intro}
           </p>
-          <p class="text-graphite/80 text-answer mt-3 text-balance lg:hidden">
+          <p class="text-graphite/80 text-answer mt-3 text-balance sm:hidden">
             {introMobile}
           </p>
         </hgroup>
-        <div class="relative pt-2 lg:col-start-1">
+        <div class="relative pt-2 sm:col-start-1">
           <div class="bg-line absolute top-0 -left-edge-bleed h-px w-screen"></div>
           <div class="bg-line absolute top-0 -bottom-52 left-0 w-px max-lg:hidden"></div>
           <GridMark class="absolute top-0 left-0" />
           <fieldset>
             <legend class="sr-only">Select the issues that ring true</legend>
-            <ul class="grid pl-5 sm:grid-cols-2" role="list">
+            <ul
+              class="grid grid-cols-2 sm:pl-5 sm:handheld:grid-cols-1"
+              role="list"
+            >
               {checks.map(({ id: key, data }, index) => (
                 <li>
-                  <label class="group flex h-full cursor-pointer items-center gap-4 py-4 pr-5">
+                  <label class="group flex h-full cursor-pointer items-center gap-4 py-4 pr-5 max-sm:items-start max-sm:gap-3 max-sm:pr-3">
                     <Checkbox name="issues" value={key} nudge={index * 90} />
                     <span class="text-graphite/80 group-hover:text-graphite group-has-checked:text-ocean motion-ui text-sm leading-snug font-medium text-balance transition-colors">
                       {data.statement}
@@ -95,7 +98,7 @@ const checks = (await getCollection('checks')).sort(
           >
             {issuesError}
           </p>
-          <div data-report class="report-reveal mt-4 pl-5 lg:pr-17">
+          <div data-report class="report-reveal mt-4 sm:pl-5 lg:pr-17">
             <div data-report-fields>
               <div class="mb-4">
                 <MessageField
@@ -161,7 +164,7 @@ const checks = (await getCollection('checks')).sort(
           id={`${id}-url`}
           prompt={prompt}
           issues={checks.map(({ id: key, data }) => ({ key, tag: data.tag }))}
-          class="laptop-pull max-lg:mt-12 lg:col-start-2 lg:row-start-2 lg:self-start"
+          class="laptop-pull max-sm:mt-12 sm:col-start-2 sm:row-start-2 sm:max-lg:mt-16 sm:self-start"
         />
       </form>
     </Container>
