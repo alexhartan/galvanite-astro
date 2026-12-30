@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.galvanite.com/sitemap-index.xml
+Sitemap: https://www.galvanite.io/sitemap-index.xml

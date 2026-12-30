@@ -1,0 +1,16 @@
+/sitemap.xml /sitemap-index.xml 301
+/discovery https://calendly.com/alexhartan/discovery 302
+/discovery/ https://calendly.com/alexhartan/discovery 302
+/about / 302
+/about/ / 302
+/the-edge / 302
+/the-edge/ / 302
+/blog / 302
+/blog/* / 302
+/case-study/aampe /#work 302
+/case-study/aampe/ /#work 302
+/case-study/day-by-day /#work 302
+/case-study/day-by-day/ /#work 302
+/case-study/start2coin /#work 302
+/case-study/start2coin/ /#work 302
+/thank-you/* / 302

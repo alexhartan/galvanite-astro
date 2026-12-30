@@ -2,14 +2,30 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const base = process.env.SITE_BASE ?? '/';
+const internalPages = {
+  name: 'internal-pages',
+  hooks: {
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command !== 'dev' && base === '/') return;
+      for (const page of ['lab', 'sandbox'])
+        injectRoute({
+          pattern: `/${page}`,
+          entrypoint: `./src/internal/${page}.astro`,
+        });
+    },
+  },
+};
+
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://www.galvanite.com',
-  base: process.env.SITE_BASE ?? '/',
+  site: process.env.SITE_URL ?? 'https://www.galvanite.io',
+  base,
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
   prefetch: { defaultStrategy: 'hover' },
   integrations: [
+    internalPages,
     sitemap({
       filter: (page) => !page.includes('/lab/') && !page.includes('/sandbox/'),
     }),
