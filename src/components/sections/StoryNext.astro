@@ -49,18 +49,21 @@ const url = `${import.meta.env.BASE_URL}${href}`;
               <path d="M18.91 17.68h13.77v13.77M32.68 17.68l-15 15" />
             </svg>
           </span>
-          <div class="from-space-950/0 to-space-950/80 pointer-coarse:via-space-950/90 pointer-coarse:to-space-950 ease-in-out-soft case-open:ease-out-soft case-open:opacity-100 case-open:duration-700 absolute inset-x-0 bottom-0 flex h-26 items-end bg-linear-to-b px-7 pb-4 opacity-0 transition-opacity duration-500 pointer-coarse:opacity-100">
-            <p class="case-reveal pointer-coarse:opacity-100 pointer-coarse:translate-0 text-lg font-semibold text-white">
-              {note}
+          <div class="from-space-950/0 to-space-950/80 pointer-coarse:via-space-950/45 pointer-coarse:to-space-950/50 ease-in-out-soft case-open:ease-out-soft case-open:opacity-100 case-open:duration-700 absolute inset-x-0 bottom-0 flex h-26 items-end bg-linear-to-b px-7 pb-4 opacity-0 transition-opacity duration-500 pointer-coarse:opacity-100">
+            <p class="case-reveal pointer-coarse:opacity-100 pointer-coarse:translate-0 text-lg handheld:text-note text-balance font-semibold text-white">
+              {note.replace(/(\d) /g, '$1\u00a0')}
             </p>
           </div>
         </div>
         <div class="text-balance lg:col-span-5">
           <p class="text-azure-deep caps text-xs">{eyebrow}</p>
-          <h2 id="next-heading" class="text-next text-ocean mt-2 font-medium">
+          <h2
+            id="next-heading"
+            class="text-next max-sm:text-next-phone text-ocean mt-2 font-medium"
+          >
             {heading}
           </h2>
-          <p class="text-graphite/80 text-answer mt-6">{body}</p>
+          <p class="text-graphite/80 text-answer mt-3.5">{body}</p>
           <CtaButton
             href={url}
             link="h-11 px-8"

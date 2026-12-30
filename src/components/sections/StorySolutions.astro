@@ -54,7 +54,7 @@ const { items } = Astro.props;
             )}
             <div
               aria-hidden="true"
-              class="from-space-950 via-space-950/75 via-60% to-space-950/30 absolute inset-0 bg-linear-to-b lg:hidden"
+              class="from-space-950 via-space-950/75 via-60% to-space-950/30 absolute inset-0 bg-linear-to-t lg:hidden"
             />
             <div
               aria-hidden="true"
@@ -101,10 +101,8 @@ const { items } = Astro.props;
             direction === 'prev' ? 'Previous solution' : 'Next solution'
           }
           class:list={[
-            'focus-ring pointer-events-auto absolute cursor-pointer bottom-7.5 hidden size-11 items-center justify-center text-white opacity-60 transition-opacity duration-150 ease-out-soft hover:opacity-100 disabled:pointer-events-none disabled:opacity-0 in-data-pin:flex lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2',
-            direction === 'prev'
-              ? 'left-5.5 lg:left-6.5'
-              : 'right-5.5 lg:right-6.5',
+            'focus-ring pointer-events-auto absolute cursor-pointer hidden size-11 items-center justify-center text-white opacity-60 transition-opacity duration-150 ease-out-soft hover:opacity-100 disabled:pointer-events-none disabled:opacity-0 lg:in-data-pin:flex top-1/2 -translate-y-1/2',
+            direction === 'prev' ? 'left-6.5' : 'right-6.5',
           ]}
         >
           <svg

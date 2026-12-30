@@ -126,6 +126,11 @@
   --text-next: calc(var(--text-assess) * 0.825);
   --text-next--line-height: var(--leading-heading);
   --text-next--letter-spacing: var(--tracking-headline);
+  --text-next-phone: calc(var(--text-next) * 1.15);
+  --text-next-phone--line-height: var(--leading-heading);
+  --text-next-phone--letter-spacing: var(--tracking-headline);
+  --text-note: 0.9rem;
+  --text-note--line-height: 1.4;
   --text-section: clamp(2.1875rem, 3vw, 3.625rem);
   --text-section--line-height: var(--leading-heading);
   --text-section--letter-spacing: var(--tracking-headline);
@@ -137,6 +142,9 @@
   --text-headline: calc(var(--text-section) * 1.167);
   --text-headline--line-height: var(--leading-heading);
   --text-headline--letter-spacing: var(--tracking-display);
+  --text-headline-phone: min(7.4vw, var(--text-headline));
+  --text-headline-phone--line-height: var(--leading-heading);
+  --text-headline-phone--letter-spacing: var(--tracking-display);
   --text-outcome-label: calc(var(--text-copy-base) * 0.88);
   --text-outcome: calc(var(--text-headline) * 1.188);
   --text-outcome--line-height: var(--leading-heading);
@@ -205,6 +213,7 @@
   --spacing-gutter: 1.5rem;
   --spacing-nav: 5.5rem;
   --spacing-hero: clamp(6rem, 26.5svh, 14rem);
+  --spacing-footer-logo: calc(2.5rem * 2 / 3);
   --spacing-raise: 20svh;
   --spacing-copy: calc(40svh - 2rem);
   --spacing-lift: 0.175rem;
@@ -753,6 +762,12 @@
 }
 
 @utility solution-pin {
+  @variant max-lg {
+    --spacing-copy: max(8rem, 100svh - 15rem);
+  }
+  @variant max-sm {
+    --spacing-copy: max(8rem, 100svh - max(16rem, 28rem - 45vw));
+  }
   &[data-pin] {
     position: relative;
     height: calc(100svh + (var(--count) - 1) * 75svh);

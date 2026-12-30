@@ -17,7 +17,7 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
       <p class="text-azure-deep caps text-xs">{eyebrow}</p>
       <h1
         id="story-heading"
-        class="text-headline text-ocean mt-2.5 font-medium text-balance"
+        class="text-headline max-sm:text-headline-phone text-ocean mt-2.5 font-medium text-balance"
       >
         {heading}
       </h1>
@@ -32,7 +32,7 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
     <Container class="pb-32 lg:pb-44">
       <div
         data-cover
-        class="vt-case relative aspect-video overflow-clip rounded-2xl"
+        class="vt-case relative aspect-video handheld:aspect-auto overflow-clip rounded-2xl"
       >
         <Picture
           src={cover.image}
@@ -45,8 +45,9 @@ const { eyebrow, heading, lead, cover, facts } = Astro.props;
           fetchpriority="high"
           data-parallax="0.2"
           data-parallax-clamp
+          data-parallax-desktop
           data-parallax-frame="[data-cover]"
-          class="absolute inset-x-0 -top-1/10 h-6/5 w-full translate-y-(--shift) object-cover"
+          class="absolute inset-x-0 -top-1/10 h-6/5 w-full translate-y-(--shift) object-cover handheld:static handheld:h-auto"
         />
       </div>
       <dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
