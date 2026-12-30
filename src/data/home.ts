@@ -83,6 +83,8 @@ export const check = {
     'Check everything that applies, add your website URL below, and get your free Brand and Website Assessment delivered to your inbox.',
   prompt: 'Add your website URL',
   message: 'Anything else?',
+  issuesError: 'Please select at least one to get your report.',
+  emailError: 'Please enter a valid email, like name@company.com',
   sent: 'Thank you! Your assessment will soon be delivered to your inbox.',
   failed: 'Something went wrong. Please try again, or write to',
   contact: 'alex@galvanite.io',
@@ -121,5 +123,5 @@ export const footer = {
     { label: 'Contact', href: 'mailto:alex@galvanite.io' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/galvanite' },
   ],
-  copyright: '©2026 Galvanite. All rights reserved.',
+  copyright: 'Galvanite. All rights reserved.',
 };

@@ -1,5 +1,6 @@
 ---
 import Container from '../ui/Container.astro';
+import Copyright from '../ui/Copyright.astro';
 import CtaButton from '../ui/CtaButton.astro';
 import GridGallery from '../ui/GridGallery.astro';
 import GridMark from '../ui/GridMark.astro';
@@ -17,7 +18,7 @@ const { statement, cta, links, copyright } = Astro.props;
 
 <footer
   id="contact"
-  class="max-lg:bg-space-950/65 relative z-10 overflow-clip text-white"
+  class="max-xl:bg-space-950/65 relative z-10 overflow-clip text-white"
 >
   <SectionFrame inverted top={false} edge={false} />
   <Container class="pt-20 pb-3">
@@ -68,7 +69,7 @@ const { statement, cta, links, copyright } = Astro.props;
         </ul>
       </nav>
       <p class="text-frost/80 tracking-open text-sm font-extralight">
-        {copyright}
+        <Copyright text={copyright} />
       </p>
     </Container>
   </div>

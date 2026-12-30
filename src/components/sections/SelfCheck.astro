@@ -17,6 +17,8 @@ interface Props {
   intro: string;
   introMobile: string;
   message: string;
+  issuesError: string;
+  emailError: string;
   sent: string;
   failed: string;
   contact: string;
@@ -30,6 +32,8 @@ const {
   intro,
   introMobile,
   message,
+  issuesError,
+  emailError,
   sent,
   failed,
   contact,
@@ -83,6 +87,14 @@ const checks = (await getCollection('checks')).sort(
               ))}
             </ul>
           </fieldset>
+          <p
+            data-issues-message
+            role="alert"
+            hidden
+            class="text-alert mt-2 pl-5 text-sm"
+          >
+            {issuesError}
+          </p>
           <div data-report class="report-reveal mt-4 pl-5 lg:pr-17">
             <div data-report-fields>
               <div class="mb-4">
@@ -103,7 +115,17 @@ const checks = (await getCollection('checks')).sort(
                 inputmode="email"
                 action="Get the Report"
                 loading="Sending..."
+                describedby={`${id}-email-error`}
               />
+              <p
+                id={`${id}-email-error`}
+                data-email-message
+                role="alert"
+                hidden
+                class="text-alert mt-2 text-sm"
+              >
+                {emailError}
+              </p>
               <label class="group mt-2.5 flex min-h-11 w-fit cursor-pointer items-center gap-2.5">
                 <Checkbox name="audit" value="yes" size="sm" checked />
                 <span class="text-ocean text-base font-normal">

@@ -74,7 +74,7 @@ transformation:
       - Poor user experience and conversions
   after:
     label: After
-    image: ../../assets/case-studies/lumenstream/new-lumenstream.png
+    image: ../../assets/case-studies/lumenstream/new-lumenstream.webp
     alt: 'The new LumenStream homepage: “Smarter lighting that pays for itself”'
     items:
       - The payoff, clear from the headline

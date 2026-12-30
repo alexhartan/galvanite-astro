@@ -75,7 +75,10 @@ const box =
             <Picture
               src={before.image}
               alt={before.alt}
-              widths={[960, 1440, before.image.width]}
+              widths={[
+                ...[960, 1440].filter((w) => w < before.image.width),
+                before.image.width,
+              ]}
               class="size-full object-cover object-top-left"
               {...picture}
             />
