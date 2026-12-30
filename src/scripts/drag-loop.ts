@@ -1,3 +1,5 @@
+import { handheld } from './env';
+
 const DRAG_PX = 5;
 const MAX_SPEED = 2400;
 const FRICTION = 2.5;
@@ -71,9 +73,13 @@ export function initDragLoop(track: HTMLElement) {
         () => track.removeEventListener('click', suppress, { capture: true }),
         0,
       );
-    }
+    } else if (event.type === 'pointerup' && handheld.matches)
+      track.toggleAttribute('data-held', true);
     drag = null;
   };
+  document.addEventListener('pointerdown', ({ target }) => {
+    if (!track.contains(target as Node)) track.removeAttribute('data-held');
+  });
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
   track.addEventListener('dragstart', (event) => event.preventDefault());

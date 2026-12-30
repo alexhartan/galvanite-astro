@@ -1,7 +1,7 @@
 import { lab } from './lab';
 import savedCamera from './hero-camera.json';
 import savedSteps from './home-steps.json';
-import { reducedMotion, stillScene } from './env';
+import { reducedMotion, handheld } from './env';
 import { FRAGMENT, VERTEX } from './hero-shader';
 
 const SMOOTHING_MS = 320;
@@ -514,7 +514,7 @@ export function initHeroScene(
 
   const render = (now: number) => {
     frame = 0;
-    if (stillScene.matches) {
+    if (handheld.matches) {
       renderStill(now);
       return;
     }
@@ -645,7 +645,7 @@ export function initHeroScene(
   };
 
   const update = () => {
-    if (!stillScene.matches) measure();
+    if (!handheld.matches) measure();
     schedule();
   };
 
@@ -663,7 +663,7 @@ export function initHeroScene(
       'pointermove',
       (event) => {
         if (
-          stillScene.matches ||
+          handheld.matches ||
           skyOnly ||
           reducedMotion.matches ||
           event.pointerType !== 'mouse'
@@ -679,7 +679,7 @@ export function initHeroScene(
 
   let skyTimer = 0;
   document.addEventListener('scene-sky', (event) => {
-    if (fixed || stillScene.matches) return;
+    if (fixed || handheld.matches) return;
     const next = (event as CustomEvent<boolean>).detail;
     clearTimeout(skyTimer);
     const apply = () => {
@@ -693,14 +693,14 @@ export function initHeroScene(
   window.addEventListener(
     'scroll',
     () => {
-      if (!stillScene.matches) update();
+      if (!handheld.matches) update();
     },
     { passive: true },
   );
-  stillScene.addEventListener('change', () => {
+  handheld.addEventListener('change', () => {
     entry = 0;
     last = 0;
-    if (stillScene.matches) resetStill();
+    if (handheld.matches) resetStill();
     else {
       skyOnly = fixed;
       sky = +fixed;
@@ -711,6 +711,6 @@ export function initHeroScene(
   window.addEventListener('resize', update, { passive: true });
   document.addEventListener('visibilitychange', update);
   reducedMotion.addEventListener('change', update);
-  if (stillScene.matches) resetStill();
+  if (handheld.matches) resetStill();
   update();
 }

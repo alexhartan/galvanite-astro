@@ -2,7 +2,7 @@ export const reducedMotion = window.matchMedia(
   '(prefers-reduced-motion: reduce)',
 );
 
-export const stillScene = window.matchMedia(
+export const handheld = window.matchMedia(
   '(width < 64rem), (hover: none) and (pointer: coarse)',
 );
 

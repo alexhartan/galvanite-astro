@@ -21,7 +21,11 @@ const motion = 'motion-ui duration-350 ease-premium';
   />
   <ul role="list" class="grid sm:grid-cols-3">
     {stats.map(({ icon, value, label, href }, index) => (
-      <li data-stat class="relative" style={`--delay: ${index * 200}ms`}>
+      <li
+        data-stat
+        class="relative max-sm:not-first:border-t max-sm:border-line-dark"
+        style={`--delay: ${index * 200}ms`}
+      >
         <a
           href={`${import.meta.env.BASE_URL}${href}`}
           class="group kpi-glow focus-visible:outline-white relative isolate flex h-full cursor-pointer flex-col overflow-clip rounded-lg px-8 pt-31.25 pb-10 max-sm:pt-24 max-sm:pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 lg:px-12.5"
@@ -29,15 +33,15 @@ const motion = 'motion-ui duration-350 ease-premium';
           <StatIcon
             name={icon}
             class:list={[
-              'text-white group-hover:text-spark group-focus-visible:text-spark absolute top-14 max-sm:top-6 left-8 size-15 transition group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
+              'text-white desktop:group-hover:text-spark group-focus-visible:text-spark absolute top-14 max-sm:top-6 left-8 size-15 transition desktop:group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5 lg:left-12.5',
               motion,
             ]}
           />
           <span
             aria-hidden="true"
-            class="stat-badge group/badge absolute top-6 right-6 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100"
+            class="stat-badge group/badge absolute top-6 right-6 opacity-0 desktop:group-hover:opacity-100 group-focus-visible:opacity-100 handheld:opacity-100"
           >
-            <span class="motion-ui ease-premium -mr-1 pl-4 text-xs leading-3.5 font-semibold whitespace-nowrap opacity-0 transition-opacity duration-375 group-hover/badge:opacity-100">
+            <span class="motion-ui ease-premium -mr-1 pl-4 text-xs leading-3.5 font-semibold whitespace-nowrap opacity-0 transition-opacity duration-375 desktop:group-hover/badge:opacity-100">
               Featured
               <br />
               Case Study
@@ -45,7 +49,7 @@ const motion = 'motion-ui duration-350 ease-premium';
             <svg viewBox="0 0 40 40" fill="none" class="size-10 shrink-0">
               <path
                 d="M14.9833 14L26 14V25.0167M26 14L14 26"
-                class="motion-ui ease-premium transform-fill origin-center scale-80 transition-[scale] duration-300 group-hover/badge:scale-100"
+                class="motion-ui ease-premium transform-fill origin-center scale-80 transition-[scale] duration-300 desktop:group-hover/badge:scale-100"
                 stroke="currentColor"
                 stroke-width="1.5"
               />
@@ -53,20 +57,20 @@ const motion = 'motion-ui duration-350 ease-premium';
           </span>
           <span
             class:list={[
-              'flex flex-col gap-2 transition-transform group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5',
+              'flex flex-col gap-2 transition-transform desktop:group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5',
               motion,
             ]}
           >
             <span
               class:list={[
-                'text-stat text-frost group-hover:text-white group-focus-visible:text-white motion-ui ease-premium origin-bottom-left leading-none font-normal transition-[color,scale] duration-525 group-hover:scale-115 group-focus-visible:scale-115',
+                'text-stat text-frost desktop:group-hover:text-white group-focus-visible:text-white motion-ui ease-premium origin-bottom-left leading-none font-normal transition-[color,scale] duration-525 desktop:group-hover:scale-115 group-focus-visible:scale-115',
               ]}
             >
               {value}
             </span>
             <span
               class:list={[
-                'text-stat-label max-w-stat-label text-stat-muted max-lg:text-frost/90 group-hover:text-frost group-focus-visible:text-frost block font-medium text-balance transition-colors',
+                'text-stat-label max-w-stat-label text-stat-muted max-lg:text-frost/90 desktop:group-hover:text-frost group-focus-visible:text-frost block font-medium text-balance transition-colors',
                 motion,
               ]}
             >
@@ -80,7 +84,7 @@ const motion = 'motion-ui duration-350 ease-premium';
 </div>
 
 <script>
-  import { reducedMotion } from '../../scripts/env';
+  import { handheld, reducedMotion } from '../../scripts/env';
   import { initGem } from '../../scripts/gem';
 
   if (!reducedMotion.matches) {
@@ -99,6 +103,7 @@ const motion = 'motion-ui duration-350 ease-premium';
     document.querySelectorAll<HTMLElement>('[data-stat]').forEach((stat) => {
       stat.dataset.stat = 'wait';
       const animate = () => {
+        if (handheld.matches) return;
         if (stat.contains(gem)) motion?.spin();
         else if (
           stat.querySelector('[data-bolt]') &&
@@ -116,6 +121,7 @@ const motion = 'motion-ui duration-350 ease-premium';
       });
       stat.addEventListener('mouseenter', animate);
       stat.addEventListener('mousemove', ({ clientX, clientY }) => {
+        if (handheld.matches) return;
         const { left, top, width, height } = stat.getBoundingClientRect();
         const place = (offset: number, size: number) =>
           ((offset / size) * 2 - 1).toFixed(3);

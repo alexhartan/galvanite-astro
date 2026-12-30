@@ -64,21 +64,24 @@ const testimonials = (
         <div
           role="region"
           aria-label="Testimonials"
-          class="relative -mx-edge-bleed sm:mask-fade-x max-sm:scroll-pl-edge-bleed max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:overscroll-x-contain sm:overflow-clip sm:motion-reduce:overflow-x-auto"
+          class="relative -mx-edge-bleed sm:mask-fade-x overflow-clip motion-reduce:overflow-x-auto max-lg:scrollbar-none"
         >
           <div
             data-drag-loop
-            class="sm:motion-safe:animate-marquee-quotes hover-pause ml-edge-bleed flex w-max sm:motion-safe:cursor-grab sm:motion-safe:touch-pan-y sm:motion-safe:select-none sm:motion-safe:active:cursor-grabbing"
+            class="motion-safe:animate-marquee-quotes max-sm:motion-safe:animate-marquee-quotes-phone hover-pause ml-edge-bleed flex w-max motion-safe:cursor-grab motion-safe:touch-pan-y motion-safe:select-none motion-safe:active:cursor-grabbing"
           >
             {[0, 1].map((copy) => (
               <ul
-                class:list={['flex shrink-0', copy === 1 && 'max-sm:hidden']}
+                class:list={[
+                  'flex shrink-0',
+                  copy === 1 && 'max-sm:motion-reduce:hidden',
+                ]}
                 aria-hidden={copy === 1 ? 'true' : undefined}
               >
                 {testimonials.map(({ data }) => (
-                  <li class="w-slide sm:w-slide-sm lg:w-slide-lg mr-6 shrink-0 snap-start sm:mr-20 lg:mr-32">
+                  <li class="w-slide sm:w-slide-sm lg:w-slide-lg mr-6 shrink-0 sm:mr-20 lg:mr-32">
                     <figure class="group pt-14 pb-14 sm:pr-10 transition-opacity pointer-fine:opacity-90 pointer-fine:hover:opacity-100 lg:pr-16 motion-ui">
-                      <blockquote class="text-frost group-hover:text-white text-quote font-light text-balance transition-colors motion-ui">
+                      <blockquote class="text-frost group-hover:text-white text-quote max-sm:text-quote-phone font-light text-balance transition-colors motion-ui">
                         <p>{data.quote}</p>
                       </blockquote>
                       <figcaption class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-6">
