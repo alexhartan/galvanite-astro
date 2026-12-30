@@ -17,7 +17,7 @@ const pages = new Set((await getCollection('stories')).map(({ id }) => id));
 <div
   id={id}
   data-scene-start={sceneStart ? '' : undefined}
-  class="relative lg:pb-92.5 3xl:pb-115 handheld:pb-32"
+  class="relative lg:pb-92.5 3xl:pb-115 sm:handheld:pb-32 max-sm:pb-25.5"
 >
   <div
     data-parallax="0.25"

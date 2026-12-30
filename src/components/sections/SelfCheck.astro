@@ -68,7 +68,7 @@ const checks = (await getCollection('checks')).sort(
             {introMobile}
           </p>
         </hgroup>
-        <div class="relative pt-2 sm:col-start-1">
+        <div class="relative pt-2 max-sm:order-1 sm:col-start-1">
           <div class="bg-line absolute top-0 -left-edge-bleed h-px w-screen"></div>
           <div class="bg-line absolute top-0 -bottom-52 left-0 w-px max-lg:hidden"></div>
           <GridMark class="absolute top-0 left-0" />
@@ -164,7 +164,7 @@ const checks = (await getCollection('checks')).sort(
           id={`${id}-url`}
           prompt={prompt}
           issues={checks.map(({ id: key, data }) => ({ key, tag: data.tag }))}
-          class="laptop-pull max-sm:mt-12 sm:col-start-2 sm:row-start-2 sm:max-lg:mt-16 sm:self-start"
+          class="laptop-pull max-sm:mt-6 max-sm:mb-12 sm:col-start-2 sm:row-start-2 sm:max-lg:mt-16 sm:self-start"
         />
       </form>
     </Container>
