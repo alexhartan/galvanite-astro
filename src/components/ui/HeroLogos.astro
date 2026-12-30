@@ -11,10 +11,13 @@ const clients = await getClients();
 
 <div data-hero-logos aria-label="Clients" role="group">
   <div class={className}>
-    <div data-logo-track class="motion-safe:animate-marquee flex w-max">
+    <div
+      data-logo-track
+      class="motion-safe:animate-marquee max-sm:motion-safe:animate-marquee-phone flex w-max"
+    >
       {[0, 1, 2, 3].map((copy) => (
         <ul
-          class="flex shrink-0 items-center gap-16 pr-16"
+          class="flex shrink-0 items-center gap-16 max-sm:gap-4 pr-16 max-sm:pr-4"
           aria-hidden={copy > 0 ? 'true' : undefined}
         >
           {clients.map(({ data: { name, logo, highlight } }) => (

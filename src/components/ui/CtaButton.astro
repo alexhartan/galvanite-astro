@@ -5,6 +5,7 @@ interface Props {
   link?: string;
   loading?: string;
   variant?: 'primary' | 'secondary';
+  compact?: boolean;
   newTab?: boolean;
   tabindex?: number;
 }
@@ -14,12 +15,16 @@ const {
   link = 'h-12',
   loading,
   variant = 'primary',
+  compact = false,
   newTab,
   tabindex,
 } = Astro.props;
 const Tag = href ? 'a' : 'button';
 const primary = variant === 'primary';
 const motion = 'ease-out-soft duration-300 motion-reduce:transition-none';
+const size = compact
+  ? 'sm:handheld:h-12 sm:handheld:px-8 sm:handheld:text-base'
+  : 'handheld:h-12 handheld:text-base';
 const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
 ---
 
@@ -45,6 +50,7 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
           'bg-signal text-space-900 group-hover/cta:bg-navy group-hover/cta:text-white',
           motion,
           link,
+          size,
         ]}
         data-cta-surface
       >
@@ -122,6 +128,7 @@ const arrow = `size-3.75 shrink-0 transition-transform ${motion}`;
           'flex w-full items-center justify-center transition-[opacity,translate] in-aria-busy:-translate-y-2 in-aria-busy:opacity-0',
           motion,
           link,
+          size,
         ]}
       >
         <slot />
