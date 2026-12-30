@@ -142,9 +142,8 @@
   --text-headline: calc(var(--text-section) * 1.167);
   --text-headline--line-height: var(--leading-heading);
   --text-headline--letter-spacing: var(--tracking-display);
-  --text-headline-phone: min(7.4vw, var(--text-headline));
-  --text-headline-phone--line-height: var(--leading-heading);
-  --text-headline-phone--letter-spacing: var(--tracking-display);
+  --text-lead-phone: 1.0625rem;
+  --text-lead-phone--line-height: 1.42;
   --text-outcome-label: calc(var(--text-copy-base) * 0.88);
   --text-outcome: calc(var(--text-headline) * 1.188);
   --text-outcome--line-height: var(--leading-heading);
