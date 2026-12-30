@@ -1,4 +1,6 @@
 ---
+import { booking } from '../data/home';
+import BookingDialog from '../components/ui/BookingDialog.astro';
 import { Font } from 'astro:assets';
 import ConsentBanner from '../components/ui/ConsentBanner.astro';
 import '../styles/global.css';
@@ -78,6 +80,7 @@ const schema = {
       <slot />
     </main>
     <slot name="footer" />
+    <BookingDialog href={booking} />
     {!noindex && <ConsentBanner />}
   </body>
 </html>
