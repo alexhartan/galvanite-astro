@@ -59,7 +59,7 @@ The site uses an encrypted connection (HTTPS). We limit access to your data to t
 
 ## How long we keep it
 
-We keep form entries, bookings and emails for as long as we need them to answer you and follow up on our conversation, or for as long as the law requires if you become a client. After that we delete them. You can ask us to delete them sooner.
+We keep form entries, bookings and emails for 12 months after our last contact with you, then delete them. If you become a client, we keep them for as long as our work together and the law require. You can ask us to delete them sooner.
 
 Google Analytics deletes data linked to individual visitors after 14 months at most. Our hosting provider keeps server logs for a limited time under its own terms.
 
