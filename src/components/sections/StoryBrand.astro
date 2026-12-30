@@ -15,7 +15,7 @@ const { eyebrow, heading, body, pictures } = Astro.props;
   <div class="relative">
     <SectionFrame top={false} edge={false} />
     <div data-guide class="relative">
-      <Container class="pt-24 pb-6 lg:pt-28">
+      <Container class="pt-24 max-sm:pt-16 pb-6 lg:pt-28">
         <div class="grid gap-x-8 gap-y-6 lg:grid-cols-2 lg:items-end">
           <StoryHeading id="brand-heading" eyebrow={eyebrow} parts={heading} />
           <p class="text-graphite/80 text-answer text-pretty">{body}</p>
@@ -23,7 +23,7 @@ const { eyebrow, heading, body, pictures } = Astro.props;
       </Container>
     </div>
   </div>
-  <div class="border-line relative border-t pt-12 pb-28 lg:pb-36">
+  <div class="border-line relative border-t pt-12 max-sm:pt-8 pb-28 max-sm:pb-16 lg:pb-36">
     <Container class="pointer-events-none absolute inset-x-0 top-0">
       <GridMark class="left-gutter absolute top-0" />
     </Container>
