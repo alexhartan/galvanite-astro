@@ -23,7 +23,7 @@ const ENTRY = {
 };
 const PLANET_RADIUS = 0.95;
 const CRESCENT = { x: 0.167, y: -0.09, radius: 0.676, facing: 137 };
-const CRESCENT_SUNRISE = { from: 0.02, to: 0.12 };
+const CRESCENT_SUNRISE = { from: 0.04, to: 0.17 };
 const CRESCENT_DRIFT = 0.06;
 const STILL_STARS = { x: 0, y: 0, rotation: 0, zoom: 1 };
 

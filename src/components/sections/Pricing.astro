@@ -19,6 +19,7 @@ const engagements = (await getCollection('engagements')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const standard = {
+  inset: 'max-lg:px-4',
   box: 'transition-opacity lg:opacity-90 lg:hover:opacity-100 lg:focus-within:opacity-100 motion-ui',
   name: 'text-white',
   muted: 'text-white/80',
@@ -32,12 +33,13 @@ const tiers = {
   standard,
   premium: { ...standard, mark: 'text-signal' },
   featured: {
+    inset: '',
     box: 'bg-white z-10 overflow-clip rounded-lg',
     name: 'text-ocean',
     muted: 'text-ink',
     price: 'text-price-lg text-ink mt-price-featured font-semibold',
     mark: 'text-signal',
-    rule: 'border-b border-line -mx-8 px-8 max-lg:-mx-4 max-lg:px-4',
+    rule: 'border-b border-line -mx-8 px-8',
     item: 'text-ocean pointer-fine:opacity-85',
     label: 'text-sky font-semibold',
   },
@@ -74,7 +76,7 @@ const tiers = {
                   tier.box,
                 ]}
               >
-                <div class="relative px-8 max-lg:px-4 pt-11">
+                <div class:list={['relative px-8 pt-11', tier.inset]}>
                   {data.tier === 'featured' && (
                     <p class="to-ocean-50 text-sky absolute inset-x-0 top-0 bg-linear-to-r from-white text-xs px-4 py-2 text-right font-bold caps">
                       Most popular
@@ -111,7 +113,7 @@ const tiers = {
                   </p>
                   {guide}
                 </div>
-                <div class="relative px-8 max-lg:px-4">
+                <div class:list={['relative px-8', tier.inset]}>
                   <ul class="space-y-1.5 py-6" role="list">
                     {data.features.map((feature) => (
                       <li
