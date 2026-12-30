@@ -1316,9 +1316,9 @@
 }
 
 @utility report-dialog {
-  width: min(var(--dialog-width, 36rem), 100% - 2rem);
+  width: min(var(--dialog-width, 36rem), 100% - var(--dialog-gap, 2rem));
   max-width: none;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - var(--dialog-gap, 2rem));
   margin: auto;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -1367,11 +1367,17 @@
 }
 
 @utility booking-dialog {
-  --dialog-width: 72rem;
+  --dialog-width: 100%;
+  --dialog-gap: 0px;
+  height: 100dvh;
 }
 
 @utility booking-frame {
-  height: min(44rem, 100dvh - 6rem);
+  width: min(72rem, 100%);
+  height: min(44rem, 100%);
+  @variant max-lg {
+    height: min(var(--frame-height, 44rem), 100%);
+  }
 }
 
 @layer base {

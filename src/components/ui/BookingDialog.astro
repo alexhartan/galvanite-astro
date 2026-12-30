@@ -8,44 +8,34 @@ const { href } = Astro.props;
 <dialog
   data-booking-dialog
   data-booking-href={href}
-  aria-labelledby="booking-title"
-  class="report-dialog booking-dialog rounded-surface bg-white p-0"
+  aria-label="Book a call with Alex"
+  class="report-dialog booking-dialog bg-transparent px-4 pt-14 pb-4 lg:p-0 open:grid"
 >
-  <div class="border-line flex items-center gap-2 border-b whitespace-nowrap sm:gap-4 py-1.5 pr-1.5 pl-6">
-    <h2 id="booking-title" class="text-ocean mr-auto text-lg font-medium">
-      30-minute call
-    </h2>
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener"
-      class="text-azure-deep hover:text-ocean focus-visible:outline-ocean focus-ring motion-ui flex min-h-11 items-center text-sm font-medium transition-colors"
+  <button
+    type="button"
+    data-booking-close
+    aria-label="Close"
+    class="focus-visible:outline-white motion-ui focus-ring absolute top-1.5 right-2 z-10 flex size-11 cursor-pointer items-center justify-center text-white transition-opacity hover:opacity-70 lg:top-4 lg:right-4"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      class="size-6"
     >
-      Open in new tab
-    </a>
-    <button
-      type="button"
-      data-booking-close
-      aria-label="Close"
-      class="text-ocean/50 hover:text-ocean focus-visible:outline-ocean motion-ui focus-ring flex size-11 cursor-pointer items-center justify-center transition-colors"
-    >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        class="size-6"
-      >
-        <path d="M4 4l16 16M20 4 4 20"></path>
-      </svg>
-    </button>
-  </div>
-  <div data-booking-frame class="booking-frame relative">
+      <path d="M4 4l16 16M20 4 4 20"></path>
+    </svg>
+  </button>
+  <div
+    data-booking-frame
+    class="booking-frame relative place-self-center overflow-clip rounded-lg"
+  >
     <p
       role="status"
-      class="text-graphite/80 absolute inset-0 flex items-center justify-center gap-2 text-base"
+      class="absolute inset-0 flex items-center justify-center gap-2 text-base text-white"
     >
       <span
         aria-hidden="true"
