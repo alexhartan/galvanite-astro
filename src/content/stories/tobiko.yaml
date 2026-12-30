@@ -30,7 +30,7 @@ before:
       alt: 'The old SQLGlot documentation site'
       caption: SQLGlot old website
 challenge:
-  eyebrow: The migration challenge
+  eyebrow: The Key Insight
   heading:
     - { text: "New users were\n" }
     - { text: 'hesitant to switch', strong: true }

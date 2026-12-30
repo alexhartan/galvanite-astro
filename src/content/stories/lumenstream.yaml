@@ -25,7 +25,7 @@ before:
       alt: 'Alistair Brown leaning on a railing at the Belfast waterfront'
       caption: 'Alistair Brown, founder of LumenStream'
 challenge:
-  eyebrow: The brand strategy
+  eyebrow: The Key Insight
   heading:
     - { text: "A valuable offer,\n" }
     - { text: 'made crystal clear', strong: true }
