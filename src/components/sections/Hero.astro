@@ -42,7 +42,7 @@ const {
       ></canvas>
     </div>
     <Container class="pointer-events-none absolute inset-0 z-10 group-data-scene:invisible">
-      <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 handheld:bg-white/10 w-px"></div>
+      <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 handheld:bg-white/10 w-px intro-draw-y"></div>
     </Container>
     <div
       data-hero-content
@@ -52,20 +52,39 @@ const {
         data-hero-clip
         class="@container pt-nav opacity-(--fade) flex flex-1 flex-col justify-center max-lg:pt-hero lg:pb-4"
       >
-        <p class="text-sky mb-3.5 text-sm max-sm:text-copy-sm leading-snug font-normal lg:mb-5 caps">
-          {eyebrow}
+        <p class="text-sky mb-3.5 text-sm max-sm:text-copy-sm leading-snug font-normal lg:mb-5 caps intro-mask [--delay:150ms]">
+          <span class="intro-rise block">{eyebrow}</span>
         </p>
         <SplitHeading
           as="h1"
+          intro
           lead={lead}
           emphasis={emphasis}
           emphasisClass="font-semibold"
-          class="max-w-headline headline-display max-sm:text-hero-phone max-sm:font-light leading-headline relative text-white"
+          class="max-w-headline headline-display max-sm:text-hero-phone max-sm:font-light leading-headline relative text-white [--delay:250ms]"
         />
-        <p class="max-w-lead text-lead lg:max-w-lead-hero lg:text-lead-hero 4xl:text-lead-hero-xl text-frost mt-4 font-light max-sm:text-hero-lead-phone max-sm:tracking-tight max-sm:font-normal max-sm:text-balance lg:text-balance">
+        <script is:inline>
+          {
+            let row = -1;
+            let col = 0;
+            let top;
+            for (const word of document.currentScript.previousElementSibling.querySelectorAll(
+              '[data-word]',
+            )) {
+              if (top === undefined || Math.abs(word.offsetTop - top) > 8) {
+                top = word.offsetTop;
+                row++;
+                col = 0;
+              }
+              word.style.setProperty('--row', row);
+              word.style.setProperty('--col', col++);
+            }
+          }
+        </script>
+        <p class="max-w-lead text-lead lg:max-w-lead-hero lg:text-lead-hero 4xl:text-lead-hero-xl text-frost mt-4 font-light max-sm:text-hero-lead-phone max-sm:tracking-tight max-sm:font-normal max-sm:text-balance lg:text-balance intro-lift [--delay:800ms]">
           {description}
         </p>
-        <div class="relative mt-6 flex flex-wrap gap-3">
+        <div class="relative mt-6 flex flex-wrap gap-3 intro-lift [--delay:800ms]">
           <CtaButton
             loading="Scheduling..."
             href={booking}
@@ -98,12 +117,12 @@ const {
           ></div>
           <div
             data-hero-clip
-            class="bg-grid/5 handheld:bg-white/5 absolute top-0 left-gutter right-bleed h-px"
+            class="bg-grid/5 handheld:bg-white/5 absolute top-0 left-gutter right-bleed h-px intro-draw-x [--delay:650ms]"
           ></div>
         </Container>
         {logos && (
           <div data-hero-clip class="relative pt-4 pb-6">
-            <Container class="relative">
+            <Container class="relative intro-fade [--delay:1050ms] [--fade-time:2.2s]">
               <p class="text-frost opacity-50 text-2xs leading-snug font-medium caps">
                 Trusted by technical teams at:
               </p>

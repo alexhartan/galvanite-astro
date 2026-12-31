@@ -28,6 +28,8 @@ export function initMarquee(root: HTMLElement) {
   let boost = 0;
   let paused = false;
   let visible = false;
+  let shifted = false;
+  let parked = false;
   let last = 0;
   let frame = 0;
   let scrollY = window.scrollY;
@@ -52,10 +54,21 @@ export function initMarquee(root: HTMLElement) {
       delete track.dataset.x;
     }
     wrap();
-    track.style.setProperty('--x', `${(x + enter).toFixed(2)}px`);
+    const waiting =
+      Boolean(enter) && !(enterAt && performance.now() >= enterAt);
+    const park = waiting && handheld.matches;
+    if (park !== parked) {
+      parked = park;
+      track.style.opacity = park ? '0.001' : '';
+      track.style.pointerEvents = park ? 'none' : '';
+    }
+    track.style.translate = `${(x + (park ? enterTo : enter)).toFixed(2)}px`;
+    const pull = park ? 0 : squeeze;
+    if (!pull && !shifted) return;
+    shifted = pull > 0;
     slides.forEach((slide, index) => {
-      slide.style.translate = squeeze
-        ? `${((lab.reverse ? slides.length / 2 - 1 - index : -index) * gap * squeeze).toFixed(2)}px 0`
+      slide.style.translate = pull
+        ? `${((lab.reverse ? slides.length / 2 - 1 - index : -index) * gap * pull).toFixed(2)}px 0`
         : '';
     });
   };
@@ -170,7 +183,9 @@ export function initMarquee(root: HTMLElement) {
   measure();
   const box = root.getBoundingClientRect();
   if (!reducedMotion.matches && box.top > window.innerHeight) {
-    const width = track.parentElement?.clientWidth ?? 0;
+    const view = track.parentElement!;
+    const width =
+      view.clientWidth + (parseFloat(getComputedStyle(view).marginRight) || 0);
     if (lab.reverse) {
       enter = enterFrom = -2 * loop;
       enterTo = -width / 3 - loop;
@@ -205,4 +220,16 @@ export function initMarquee(root: HTMLElement) {
     visible = Boolean(entry?.isIntersecting);
     start();
   }).observe(root);
+  new IntersectionObserver(
+    ([entry]) => {
+      const near = Boolean(entry?.isIntersecting);
+      root.toggleAttribute('data-near', near);
+      if (!near) return;
+      for (const image of root.querySelectorAll('img')) {
+        image.loading = 'eager';
+        image.decode().catch(() => {});
+      }
+    },
+    { rootMargin: '100% 0px' },
+  ).observe(root);
 }
