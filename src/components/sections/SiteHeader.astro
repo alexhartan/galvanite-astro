@@ -4,6 +4,7 @@ import CtaButton from '../ui/CtaButton.astro';
 import Container from '../ui/Container.astro';
 import GridMark from '../ui/GridMark.astro';
 import Logo from '../ui/Logo.astro';
+import WorkMenu from '../ui/WorkMenu.astro';
 
 interface Props {
   ctaHref?: string;
@@ -36,6 +37,10 @@ const links = [
   )}
   <div
     aria-hidden="true"
+    class="bg-space-950 absolute inset-0 -z-10 opacity-0 transition-opacity group-has-[#work-menu:popover-open]:opacity-100 motion-ui"
+  ></div>
+  <div
+    aria-hidden="true"
     class="absolute inset-0 -z-10 bg-white opacity-0 transition-opacity group-data-light:opacity-100 motion-ui group-data-case:delay-350 group-data-case:duration-600 group-data-case:ease-premium group-data-case-out:duration-600 group-data-case-out:ease-premium motion-reduce:transition-none"
   ></div>
   <Container class="relative h-full">
@@ -50,14 +55,18 @@ const links = [
     <div class="absolute top-0 right-gutter -mt-0.5 sm:handheld:-mt-1 flex items-center gap-6 md:gap-5 lg:gap-12 ease-premium transition-opacity duration-600 group-data-case:opacity-0 motion-reduce:transition-none">
       <nav aria-label="Main" class="pointer-events-auto max-md:hidden">
         <ul role="list" class="flex gap-5 lg:gap-12">
-          {links.map(({ href, label }) => (
-            <li>
-              <a
-                href={href}
-                class="text-frost hover:text-white group-data-light:text-ink/70 group-data-light:hover:text-ink focus-visible:outline-current motion-ui focus-ring flex min-h-11 items-center text-sm font-medium transition-colors"
-              >
-                {label}
-              </a>
+          {links.map(({ href, label }, index) => (
+            <li class="group/work">
+              {index === 0 ? (
+                <WorkMenu label={label} />
+              ) : (
+                <a
+                  href={href}
+                  class="text-frost hover:text-white group-data-light:text-ink/70 group-data-light:hover:text-ink focus-visible:outline-current motion-ui focus-ring flex min-h-11 items-center text-sm font-medium transition-colors"
+                >
+                  {label}
+                </a>
+              )}
             </li>
           ))}
         </ul>

@@ -1,0 +1,164 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Container from './Container.astro';
+import GridMark from './GridMark.astro';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+const cases = await Promise.all(
+  (await getCollection('caseStudies'))
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async ({ id, data }) => {
+      const story = await getEntry('stories', id);
+      if (!story) return [];
+      const { cover, facts } = story.data.hero;
+      const line = (value = '') => value.replace('\n', ' ');
+      return {
+        href: `${import.meta.env.BASE_URL}case-study/${id}/`,
+        client: data.client,
+        product: line(facts.find(({ label }) => label === 'Product')?.value),
+        result: line(facts.find(({ strong }) => strong)?.value),
+        image: cover.image,
+      };
+    }),
+);
+---
+
+<button
+  type="button"
+  popovertarget="work-menu"
+  class="text-frost hover:text-white group-data-light:text-ink/70 group-data-light:hover:text-ink group-has-[:popover-open]/work:text-white group-data-light:group-has-[:popover-open]/work:text-ink focus-visible:outline-current motion-ui focus-ring flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium transition-colors"
+>
+  {label}
+  <svg
+    viewBox="0 0 12 12"
+    fill="none"
+    class="motion-ui size-3 transition-transform group-has-[:popover-open]/work:rotate-180"
+    aria-hidden="true"
+  >
+    <path
+      d="m2.5 4.5 3.5 3.5 3.5-3.5"
+      stroke="currentColor"
+      stroke-width="1.5"
+    ></path>
+  </svg>
+</button>
+<div
+  id="work-menu"
+  popover
+  class="work-menu bg-space-950 group-data-light:border-line border-line-dark top-nav fixed inset-x-0 bottom-auto m-0 -mt-px w-full max-w-none overflow-visible border-x-0 border-y p-0 text-white group-data-light:bg-white group-data-light:text-ink max-md:hidden"
+>
+  <Container class="relative py-10">
+    <div
+      aria-hidden="true"
+      class="left-gutter group-data-light:bg-line absolute inset-y-0 w-px bg-white/10"
+    ></div>
+    <GridMark
+      inverted
+      class="left-gutter group-data-light:text-ink/30 absolute -top-px"
+    />
+    <div class="relative">
+      <ul
+        role="list"
+        class="desktop:aspect-200/81 desktop:w-5/9 grid auto-rows-fr"
+      >
+        {cases.flat().map(({ href, client, product, result, image }, index) => (
+          <li
+            data-work-row
+            data-current={index === 0 ? '' : undefined}
+            class="group/row"
+          >
+            <a
+              href={href}
+              aria-current={Astro.url.pathname === href ? 'page' : undefined}
+              data-astro-prefetch
+              class="focus-visible:outline-current focus-ring flex h-full flex-col"
+            >
+              <span
+                data-menu-item
+                class="grid grow grid-cols-5 items-center gap-4 py-4"
+                style={`--delay: ${80 + index * 60}ms`}
+              >
+                <span class="text-section desktop:opacity-60 motion-ui col-span-3 transition-opacity group-data-current/row:opacity-100">
+                  {client}
+                </span>
+                <span class="col-span-2 text-sm leading-snug">
+                  <span class="block opacity-75">{product}</span>
+                  <span class="desktop:opacity-75 motion-ui block font-medium transition-opacity group-data-current/row:opacity-100">
+                    {result}
+                  </span>
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                class="group-data-light:bg-line bg-line-dark block h-px"
+              >
+                <span class="motion-slow desktop:block hidden h-px origin-left scale-x-0 bg-current opacity-40 transition-transform group-data-current/row:scale-x-100" />
+              </span>
+              <span
+                aria-hidden="true"
+                class="work-preview desktop:block absolute top-0 right-0 hidden aspect-video w-2/5 overflow-clip rounded-xl bg-black"
+              >
+                <Picture
+                  src={image}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  widths={[480, 720, 1040]}
+                  sizes="(min-width: 83rem) 32rem, 40vw"
+                  quality={78}
+                  class="size-full object-contain object-bottom"
+                />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</div>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('#work-menu');
+  const item = menu?.closest('li');
+  if (menu && item) {
+    const rows = [...menu.querySelectorAll<HTMLElement>('[data-work-row]')];
+    let openedAt = 0;
+    const loadPreviews = () =>
+      menu
+        .querySelectorAll('img')
+        .forEach((image) => (image.loading = 'eager'));
+    item.addEventListener('pointerenter', loadPreviews);
+    item.addEventListener('focusin', loadPreviews);
+    item.addEventListener('focusout', ({ relatedTarget }) => {
+      if (relatedTarget && !item.contains(relatedTarget as Node))
+        menu.togglePopover(false);
+    });
+    menu.addEventListener('click', ({ target }) => {
+      if ((target as Element).closest('a')) menu.togglePopover(false);
+    });
+    menu.addEventListener('toggle', () => (openedAt = window.scrollY));
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (
+          menu.matches(':popover-open') &&
+          Math.abs(window.scrollY - openedAt) > 80
+        )
+          menu.togglePopover(false);
+      },
+      { passive: true },
+    );
+    for (const row of rows) {
+      const select = () =>
+        rows.forEach((other) =>
+          other.toggleAttribute('data-current', other === row),
+        );
+      row.addEventListener('pointerenter', select);
+      row.addEventListener('focusin', select);
+    }
+  }
+</script>
