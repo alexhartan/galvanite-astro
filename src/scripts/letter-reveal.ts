@@ -8,7 +8,18 @@ export function initReveal(element: HTMLElement) {
   if (reducedMotion.matches) return;
   let observer: IntersectionObserver | undefined;
   let frame = 0;
-  const paint = (p: number) => element.style.setProperty('--p', p.toFixed(4));
+  const letters = [...element.querySelectorAll<HTMLElement>('.reveal-letter')];
+  const shown: string[] = [];
+  const paint = (p: number) => {
+    const span = lab.revealWave;
+    const head = p * (letters.length + span);
+    letters.forEach((letter, index) => {
+      const t = Math.min(Math.max((head - index) / span, 0), 1).toFixed(3);
+      if (t === shown[index]) return;
+      shown[index] = t;
+      letter.style.setProperty('--t', t);
+    });
+  };
   const play = () => {
     cancelAnimationFrame(frame);
     const start = performance.now();

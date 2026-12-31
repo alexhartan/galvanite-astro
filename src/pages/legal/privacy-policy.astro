@@ -37,6 +37,7 @@ const updated = data.updated.toLocaleDateString('en-US', {
         >
           {data.title}
         </h1>
+        <p class="text-graphite/80 mt-5 max-w-3xl text-pretty">{data.intro}</p>
       </div>
     </Container>
     <div class="border-line relative border-t">
@@ -44,7 +45,7 @@ const updated = data.updated.toLocaleDateString('en-US', {
         <GridMark class="left-gutter absolute top-0" />
       </Container>
       <Container class="pt-12 pb-28 lg:pb-36">
-        <div class="text-graphite/80 [&_a]:text-azure-deep [&_:is(h2,h3)]:text-ocean [&_:is(h2,h3)]:scroll-mt-28 max-w-3xl space-y-4 text-pretty lg:ml-auto [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-semibold [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+        <div class="text-graphite/80 [&_a]:text-azure-deep [&_:is(h2,h3)]:text-ocean [&_:is(h2,h3)]:scroll-mt-28 max-w-3xl space-y-4 text-pretty [&_a]:underline [&_a]:underline-offset-4 [&_h2:not(:first-child)]:mt-12 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-semibold [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
           <Content />
         </div>
       </Container>

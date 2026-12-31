@@ -45,7 +45,7 @@ import {
         if (!card || !track || !first) return;
         const x = first.offsetLeft - card.offsetLeft;
         track.dataset.x = String(x);
-        track.style.setProperty('--x', `${x}px`);
+        track.style.translate = `${x}px`;
         const photo = card.querySelector('.case-photo');
         if (!photo) return;
         photo.style.viewTransitionName = 'case-hero';

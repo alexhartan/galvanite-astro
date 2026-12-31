@@ -31,7 +31,7 @@ const pages = new Set((await getCollection('stories')).map(({ id }) => id));
           <div class="clip-left">
             <div
               data-track
-              class="flex w-max translate-x-(--x,0) cursor-grab touch-pan-y gap-18 select-none active:cursor-grabbing lg:gap-30 handheld:gap-9"
+              class="case-layer flex w-max cursor-grab touch-pan-y gap-18 select-none active:cursor-grabbing lg:gap-30 handheld:gap-9"
             >
               {[false, true].map((copy) =>
                 cases.map(({ id, data }, index) => (
@@ -44,7 +44,7 @@ const pages = new Set((await getCollection('stories')).map(({ id }) => id));
                     }
                     index={index}
                     copy={copy}
-                    class="w-slide sm:w-slide-sm lg:w-slide-lg"
+                    class="case-layer w-slide sm:w-slide-sm lg:w-slide-lg"
                   />
                 )),
               )}

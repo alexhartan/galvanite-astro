@@ -107,7 +107,10 @@ Both motion utilities stop transitions when the user prefers reduced motion.
 | `report-dialog` | dialog size, backdrop and open/close transition (`@starting-style`, falls back to no animation) |
 | `reveal-on-hover` | at lg: hidden until the parent `.group` is hovered or focused |
 | `reveal-*` | scroll reveal choreography, driven by `data-reveal-state` |
+| `intro-mask`, `intro-rise` | hero load reveal: each word fades in and rises half its height inside its own mask; `--row` and `--col` set the stagger, so words on one row move together |
+| `intro-lift`, `intro-fade`, `intro-draw-x`, `intro-draw-y` | the rest of the hero reveal: the lead and buttons fade in and rise 0.5rem together, the logos only fade in, guide lines draw in. Set the start with `--delay` and the `intro-fade` length with `--fade-time` (1.1s). Off with reduced motion |
 | `details-expand` | animated `<details>` (progressive enhancement) |
+| `case-layer` | keeps the case study track and cards on their own graphics layers while `data-near` is set (phones and tablets), so the marquee moves without redrawing |
 | `clip-left`, `bleed-x`, `bleed-r`, `mask-fade-x`, `mask-fade-x-soft`, `mask-fade-y` | layout hacks for marquees and full-bleed backgrounds |
 
 ## Primitives

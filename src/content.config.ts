@@ -216,6 +216,7 @@ const legal = defineCollection({
     title: z.string(),
     description: z.string(),
     updated: z.date(),
+    intro: z.string(),
   }),
 });
 
