@@ -189,6 +189,14 @@ Rules for recreation:
 - When reporting comparison results, be specific about what's wrong, e.g. "heading is 32px but reference shows ~24px", "gap between cards is 16px but should be 24px".
 - Mobile-first still applies. If only a desktop reference is given, ask whether to infer the mobile layout or wait for a mobile reference.
 
+## Branches and publishing
+
+- `main` is the live site: every merge to it deploys to `www.galvanite.io` within minutes.
+- `staging` deploys to `https://staging.galvanite-astro.pages.dev`. Start work from `staging` and open every pull request against `staging`, never against `main`.
+- Merge `staging` into `main` only when the user says "publish". Use a merge commit, not a squash, so the two branches keep a shared history.
+- When the user says "publish this now", send only that fix to `main`, then merge `main` back into `staging`.
+- After a change reaches `staging`, give the user the staging link to check.
+
 ## Workflow
 
 - When changing existing code, show or edit only the affected sections. Do not restructure layouts without asking.
