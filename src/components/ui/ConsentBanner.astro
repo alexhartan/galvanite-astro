@@ -6,7 +6,7 @@ import CtaButton from './CtaButton.astro';
   data-consent-banner
   aria-label="Cookie consent"
   hidden
-  class="border-line-dark bg-space-950 ease-out-soft fixed inset-x-4 bottom-4 z-40 rounded-lg border p-5 text-sm transition-[opacity,translate] duration-500 motion-reduce:transition-none sm:right-auto sm:w-80 starting:translate-y-2 starting:opacity-0"
+  class="border-line-dark bg-space-950 ease-out-soft fixed inset-x-0 bottom-0 z-40 p-5 text-sm transition-[opacity,translate] duration-500 motion-reduce:transition-none sm:right-auto sm:bottom-4 sm:left-4 sm:w-80 sm:rounded-lg sm:border starting:translate-y-2 starting:opacity-0"
 >
   <p class="text-frost">
     We use analytics cookies to see how this site is used. They stay off unless
@@ -20,12 +20,14 @@ import CtaButton from './CtaButton.astro';
   </p>
   <div class="mt-4 grid grid-cols-2 gap-2">
     <div data-consent="denied">
-      <CtaButton variant="secondary" link="h-11 px-5 text-sm">
+      <CtaButton variant="transparent" link="h-11 px-5 text-sm">
         Decline
       </CtaButton>
     </div>
     <div data-consent="granted">
-      <CtaButton link="h-11 px-5 text-sm">Accept</CtaButton>
+      <CtaButton variant="secondary" link="h-11 px-5 text-sm">
+        Accept
+      </CtaButton>
     </div>
   </div>
 </section>
