@@ -2,9 +2,8 @@
 title: Privacy Policy
 description: What personal data Galvanite collects on this website, why, who receives it, and how to use your rights under GDPR.
 updated: 2026-12-30
+intro: This policy explains what personal data we collect when you visit galvanite.io, send us the assessment form, book a call or email us. It does not cover client projects, which have their own agreements.
 ---
-
-This policy explains what personal data we collect when you visit galvanite.io, send us the assessment form, book a call or email us. It does not cover client projects, which have their own agreements.
 
 ## Who we are
 

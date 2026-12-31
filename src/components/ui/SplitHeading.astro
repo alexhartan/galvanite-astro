@@ -7,6 +7,7 @@ interface Props {
   class?: string;
   leadClass?: string;
   emphasisClass?: string;
+  intro?: boolean;
 }
 const {
   as: Tag = 'h2',
@@ -16,15 +17,50 @@ const {
   class: className,
   leadClass,
   emphasisClass,
+  intro = false,
 } = Astro.props;
+const leadWords = lead.split(' ');
+const emphasisWords = emphasis?.split(' ') ?? [];
 ---
 
 <Tag id={id} class={className}>
-  {leadClass ? <span class={leadClass}>{lead}</span> : lead}
-  {emphasis && (
+  {intro ? (
     <>
-      {' '}
-      <strong class={emphasisClass}>{emphasis}</strong>
+      {leadWords.map((word, index) => (
+        <>
+          <span
+            data-word
+            class="intro-mask inline-block"
+            style={`--col: ${index}`}
+          >
+            <span class="intro-rise inline-block">{word}</span>
+          </span>{' '}
+        </>
+      ))}
+      <strong class={emphasisClass}>
+        {emphasisWords.map((word, index) => (
+          <>
+            {index > 0 && ' '}
+            <span
+              data-word
+              class="intro-mask inline-block"
+              style={`--col: ${leadWords.length + index}`}
+            >
+              <span class="intro-rise inline-block">{word}</span>
+            </span>
+          </>
+        ))}
+      </strong>
+    </>
+  ) : (
+    <>
+      {leadClass ? <span class={leadClass}>{lead}</span> : lead}
+      {emphasis && (
+        <>
+          {' '}
+          <strong class={emphasisClass}>{emphasis}</strong>
+        </>
+      )}
     </>
   )}
 </Tag>
