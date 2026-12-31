@@ -98,8 +98,10 @@
   --text-person: 0.9375rem;
   --text-person--line-height: 1.4;
   --text-role: 0.71875rem;
+  --text-role-phone: 0.6875rem;
+  --text-check-phone: clamp(0.75rem, 3.33vw, 0.8125rem);
   --text-3xl: 1.9rem;
-  --text-quote-phone: 1.1rem;
+  --text-quote-phone: 1.03rem;
   --text-quote-phone--line-height: 1.4;
   --text-quote: 1.375rem;
   --text-quote--line-height: 1.4;
