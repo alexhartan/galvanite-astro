@@ -71,7 +71,7 @@ export const check = {
   message: 'Anything else?',
   issuesError: 'Please select at least one to get your report.',
   emailError: 'Please enter a valid email, like name@company.com',
-  sent: 'Thank you! Your full report will soon be delivered to your inbox.',
+  sent: 'Thank you! Your full report will be delivered to your inbox soon.',
   failed: 'Something went wrong. Please try again, or write to',
   contact: 'alex@galvanite.io',
   accessKey: '41e73341-1e75-4ef5-937f-0bec1e0b57fa',
