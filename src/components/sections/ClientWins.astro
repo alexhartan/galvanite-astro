@@ -74,7 +74,7 @@ const testimonials = (
                 aria-hidden={copy === 1 ? 'true' : undefined}
               >
                 {testimonials.map(({ data }) => (
-                  <li class="w-slide sm:w-slide-sm lg:w-slide-lg mr-6 shrink-0 sm:mr-20 lg:mr-32">
+                  <li class="w-slide sm:w-slide-sm lg:w-slide-lg mr-12 shrink-0 sm:mr-20 lg:mr-32">
                     <figure class="group pt-14 pb-14 sm:pr-10 transition-opacity pointer-fine:opacity-90 pointer-fine:hover:opacity-100 lg:pr-16 motion-ui">
                       <blockquote class="text-frost group-hover:text-white text-quote max-sm:text-quote-phone font-light text-balance transition-colors motion-ui">
                         <p>{data.quote}</p>
@@ -93,7 +93,7 @@ const testimonials = (
                           <p class="text-person font-semibold tracking-wider uppercase">
                             {data.name}
                           </p>
-                          <p class="text-sky text-role max-lg:text-xs mt-1 font-medium tracking-wider uppercase">
+                          <p class="text-sky text-role sm:max-lg:text-xs max-sm:text-role-phone mt-1 font-medium tracking-wider uppercase">
                             {data.role}
                           </p>
                         </div>
