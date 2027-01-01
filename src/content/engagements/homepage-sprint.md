@@ -2,7 +2,7 @@
 name: Homepage Sprint
 order: 1
 tier: standard
-audience: For early-stage startups whose homepage undersells their product.
+audience: A two-week intensive sprint focused on helping early-stage startups whose homepage undersells the product.
 price: '$7,000'
 duration: 2-3 weeks
 features:

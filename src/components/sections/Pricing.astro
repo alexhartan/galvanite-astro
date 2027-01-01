@@ -22,7 +22,7 @@ const standard = {
   inset: 'max-lg:px-4',
   box: 'transition-opacity lg:opacity-90 lg:hover:opacity-100 lg:focus-within:opacity-100 motion-ui',
   name: 'text-white',
-  muted: 'text-white/80',
+  muted: 'text-white/80 lg:text-white/90',
   price: 'text-price max-sm:text-price-phone text-frost mt-price font-medium',
   mark: 'text-sky',
   rule: 'max-lg:border-b border-line-dark',
@@ -36,7 +36,7 @@ const tiers = {
     inset: '',
     box: 'bg-white z-10 overflow-clip rounded-lg',
     name: 'text-ocean',
-    muted: 'text-ink',
+    muted: 'text-ink lg:text-ink/90',
     price:
       'text-price-lg max-sm:text-price-lg-phone text-ink mt-price-featured font-semibold',
     mark: 'text-signal',
@@ -77,7 +77,7 @@ const tiers = {
                   tier.box,
                 ]}
               >
-                <div class:list={['relative px-8 pt-11', tier.inset]}>
+                <div class:list={['relative px-8 pt-13', tier.inset]}>
                   {data.tier === 'featured' && (
                     <p class="to-ocean-50 text-sky absolute inset-x-0 top-0 bg-linear-to-r from-white text-xs px-4 py-2 text-right font-bold caps">
                       Most popular
@@ -85,7 +85,7 @@ const tiers = {
                   )}
                   <h3
                     class:list={[
-                      'text-2xl max-sm:text-tier-phone font-semibold tracking-tight',
+                      'text-tier max-sm:text-tier-phone lg:-mr-6 font-semibold tracking-tight',
                       tier.name,
                     ]}
                   >
@@ -93,7 +93,7 @@ const tiers = {
                   </h3>
                   <p
                     class:list={[
-                      'mt-1.5 text-answer max-sm:text-sm text-balance',
+                      'mt-1.5 text-answer max-sm:text-sm lg:text-base lg:font-light text-balance',
                       tier.muted,
                     ]}
                   >

@@ -1,8 +1,8 @@
 ---
-name: Positioning & Marketing Website
+name: Positioning & Website Revamp
 order: 2
 tier: featured
-audience: For teams whose website no longer matches their product and their ambitions.
+audience: Sharp positioning and a full new website, for teams whose product has outgrown how the market sees it.
 price: '$15,000'
 duration: 4-6 weeks
 features:
