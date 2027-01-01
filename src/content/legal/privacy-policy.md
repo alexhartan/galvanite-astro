@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: What personal data Galvanite collects on this website, why, who receives it, and how to use your rights under GDPR.
-updated: 2026-12-30
+updated: 2027-01-01
 intro: This policy explains what personal data we collect when you visit galvanite.io, send us the assessment form, book a call or email us. It does not cover client projects, which have their own agreements.
 ---
 
@@ -11,11 +11,13 @@ Galvanite is run by SC GalvaWeb SRL, Str. Dr. Victor Gomoiu, Bl K8, Ap 3, Romani
 
 ## What we collect and why
 
+Personal data is any information that can identify you, directly or combined with other details. Most of it comes from you. The rest is collected automatically when you use the site, as described below.
+
 - **Assessment form**: your website address, the issues you select, your work email, your message and whether you want a free technical audit. We use this to prepare your assessment and reply to you. The legal basis is taking steps at your request before a possible contract.
 - **Booking a call**: the details you enter on Calendly, such as your name, email and chosen time. We use them to arrange and prepare the call, on the same legal basis.
 - **Email**: your address and what you write to us. We use it to answer you, based on our legitimate interest in handling enquiries.
-- **Analytics**: pages viewed, clicks, approximate location, and browser and device type. We collect this only if you accept analytics cookies, so the legal basis is your consent.
-- **Server logs**: your IP address and browser details, which our hosting provider processes to deliver the site and keep it secure. The legal basis is our legitimate interest in a safe, working website.
+- **Analytics**: pages viewed, clicks, scrolling, time on the page, the page that led you here, approximate location, language, and browser, operating system and device type. We collect this only if you accept analytics cookies, so the legal basis is your consent.
+- **Server logs**: your IP address, browser details, the pages requested and the date and time, which our hosting provider processes to deliver the site and keep it secure. The legal basis is our legitimate interest in a safe, working website.
 - **Job enquiries**: your CV and anything else you send if you ask to work with us. We use it only to consider your application, at your request.
 
 You choose what to send us. Without a website address and an email we cannot prepare your assessment, and without your booking details we cannot hold the call.
@@ -80,7 +82,9 @@ If you think we handled your data incorrectly, you can complain to the Romanian 
 
 ## California residents
 
-Wherever you live, you can ask what personal data we collect, use and share, and ask us to correct or delete it. We do not sell personal information or share it for cross-context behavioural advertising. The site does not respond to Do Not Track signals, because analytics stay off unless you accept them.
+The categories of personal information we collect are contact details, online identifiers such as your IP address, activity on this site, approximate location, and what you tell us about your business or work. The sections above explain where each comes from, why we use it, who receives it and how long we keep it.
+
+Wherever you live, you can ask what personal data we collect, use and share, and ask us to correct or delete it. We will not treat you differently for asking. We do not sell personal information or share it for cross-context behavioural advertising. The site does not respond to Do Not Track signals, because analytics stay off unless you accept them.
 
 ## Children
 
@@ -88,8 +92,16 @@ This site is for businesses. We do not knowingly collect data from anyone under 
 
 ## Links to other sites
 
-Our site links to other websites, such as Calendly and LinkedIn. Their own privacy policies apply there.
+Our site links to other websites, such as Calendly and LinkedIn. We do not control those sites and are not responsible for their content or how they handle your data. Their own privacy policies apply there.
+
+## Governing law
+
+Romanian law and GDPR apply to this policy. This does not take away any protection you have under the law of the country where you live.
 
 ## Changes to this policy
 
-If we change this policy, we publish the new version here and update the date at the top.
+If we change this policy, we publish the new version here and update the date at the top. If a change significantly affects how we use your data, we will say so clearly on this site before it takes effect.
+
+## Contact us
+
+For any question about this policy or your data, email [hello@galvanite.io](mailto:hello@galvanite.io) or write to SC GalvaWeb SRL at the address at the top of this page.
