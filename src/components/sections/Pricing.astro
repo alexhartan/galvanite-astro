@@ -22,7 +22,7 @@ const standard = {
   inset: 'max-lg:px-4',
   box: 'transition-opacity lg:opacity-90 lg:hover:opacity-100 lg:focus-within:opacity-100 motion-ui',
   name: 'text-white',
-  muted: 'text-white/80',
+  muted: 'text-white/80 lg:text-white/90',
   price: 'text-price max-sm:text-price-phone text-frost mt-price font-medium',
   mark: 'text-sky',
   rule: 'max-lg:border-b border-line-dark',
@@ -36,7 +36,7 @@ const tiers = {
     inset: '',
     box: 'bg-white z-10 overflow-clip rounded-lg',
     name: 'text-ocean',
-    muted: 'text-ink',
+    muted: 'text-ink lg:text-ink/90',
     price:
       'text-price-lg max-sm:text-price-lg-phone text-ink mt-price-featured font-semibold',
     mark: 'text-signal',
@@ -93,7 +93,7 @@ const tiers = {
                   </h3>
                   <p
                     class:list={[
-                      'mt-1.5 text-answer max-sm:text-sm text-balance',
+                      'mt-1.5 text-answer max-sm:text-sm lg:text-base lg:font-light text-balance',
                       tier.muted,
                     ]}
                   >
