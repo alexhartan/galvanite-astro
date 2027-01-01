@@ -6,6 +6,7 @@
   --color-space-950: #070a16;
   --color-space-900: #141a3c;
   --color-space-800: #1f3166;
+  --color-dusk: #264b80;
   --color-abyss: #04091b;
   --color-navy: #05112e;
   --color-midnight: #1b2540;
@@ -49,6 +50,7 @@
 
   --tracking-display: -0.05em;
   --tracking-headline: -0.035em;
+  --tracking-headline-light: -0.057em;
   --tracking-title: -0.03em;
   --tracking-snug: -0.02em;
   --tracking-open: 0.02em;
@@ -2028,6 +2030,95 @@
   @media (prefers-reduced-motion: reduce) {
     &,
     & [data-menu-item] {
+      transition: none;
+    }
+  }
+}
+
+@utility work-menu {
+  clip-path: inset(0 0 100%);
+  transition:
+    clip-path 350ms var(--ease-premium),
+    display 350ms allow-discrete,
+    overlay 350ms allow-discrete;
+  & [data-menu-item] {
+    opacity: 0;
+    translate: 0 0.5rem;
+    transition:
+      opacity 500ms var(--ease-premium) var(--delay, 0ms),
+      translate 500ms var(--ease-premium) var(--delay, 0ms);
+  }
+  &::backdrop {
+    top: var(--spacing-nav);
+    background-color: color-mix(
+      in oklab,
+      var(--color-space-950) 60%,
+      transparent
+    );
+    opacity: 0;
+    transition:
+      opacity 350ms var(--ease-out-soft),
+      display 350ms allow-discrete,
+      overlay 350ms allow-discrete;
+  }
+  &:popover-open {
+    clip-path: inset(0);
+    transition-duration: 500ms;
+  }
+  &:popover-open::backdrop {
+    opacity: 1;
+  }
+  &:popover-open [data-menu-item] {
+    opacity: 1;
+    translate: 0;
+  }
+  @starting-style {
+    &:popover-open {
+      clip-path: inset(0 0 100%);
+    }
+    &:popover-open::backdrop {
+      opacity: 0;
+    }
+    &:popover-open [data-menu-item] {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::backdrop,
+    & [data-menu-item] {
+      transition: none;
+    }
+  }
+}
+
+@utility work-glow {
+  background-image: radial-gradient(
+    farthest-side at 50% 150%,
+    var(--color-dusk),
+    transparent
+  );
+}
+
+@utility work-preview {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease-in-out-soft);
+  & img {
+    scale: 1.04;
+    transition: scale 1.2s var(--ease-premium);
+  }
+  [data-current] > a > & {
+    opacity: 1;
+    pointer-events: auto;
+    & img {
+      scale: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & img {
       transition: none;
     }
   }
