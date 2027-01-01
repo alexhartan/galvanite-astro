@@ -79,6 +79,8 @@
   --text-copy-sm--line-height: 1.43;
   --text-copy-base: 0.9rem;
   --text-copy-base--line-height: 1.5;
+  --text-copy-md: 0.95rem;
+  --text-copy-md--line-height: 1.5;
   --text-lead: clamp(1.125rem, 1.25vw, 1.5rem);
   --text-lead--line-height: 1.42;
   --text-benefit: clamp(1rem, 1.033vw, 1.28rem);
@@ -1699,57 +1701,57 @@
   0% {
     box-shadow:
       0 0 0 calc(var(--ring) * 0)
-        color-mix(in srgb, var(--color-sky) 46%, transparent),
+        color-mix(in srgb, var(--color-glacier) 46%, transparent),
       0 0 0 calc(var(--ring) * 8)
-        color-mix(in srgb, var(--color-sky) 40%, transparent),
+        color-mix(in srgb, var(--color-glacier) 40%, transparent),
       0 0 0 calc(var(--ring) * 19.6)
-        color-mix(in srgb, var(--color-sky) 20%, transparent),
+        color-mix(in srgb, var(--color-glacier) 20%, transparent),
       0 0 0 calc(var(--ring) * 41.4)
-        color-mix(in srgb, var(--color-sky) 10%, transparent);
+        color-mix(in srgb, var(--color-glacier) 10%, transparent);
   }
   25% {
     box-shadow:
       0 0 0 calc(var(--ring) * 1.706)
-        color-mix(in srgb, var(--color-sky) 44.8%, transparent),
+        color-mix(in srgb, var(--color-glacier) 44.8%, transparent),
       0 0 0 calc(var(--ring) * 10.43)
-        color-mix(in srgb, var(--color-sky) 36.2%, transparent),
+        color-mix(in srgb, var(--color-glacier) 36.2%, transparent),
       0 0 0 calc(var(--ring) * 23.98)
-        color-mix(in srgb, var(--color-sky) 17%, transparent),
+        color-mix(in srgb, var(--color-glacier) 17%, transparent),
       0 0 0 calc(var(--ring) * 47.81)
-        color-mix(in srgb, var(--color-sky) 7.31%, transparent);
+        color-mix(in srgb, var(--color-glacier) 7.31%, transparent);
   }
   50% {
     box-shadow:
       0 0 0 calc(var(--ring) * 3.616)
-        color-mix(in srgb, var(--color-sky) 43.6%, transparent),
+        color-mix(in srgb, var(--color-glacier) 43.6%, transparent),
       0 0 0 calc(var(--ring) * 13.09)
-        color-mix(in srgb, var(--color-sky) 30.5%, transparent),
+        color-mix(in srgb, var(--color-glacier) 30.5%, transparent),
       0 0 0 calc(var(--ring) * 29.3)
-        color-mix(in srgb, var(--color-sky) 14.6%, transparent),
+        color-mix(in srgb, var(--color-glacier) 14.6%, transparent),
       0 0 0 calc(var(--ring) * 54.68)
-        color-mix(in srgb, var(--color-sky) 4.5%, transparent);
+        color-mix(in srgb, var(--color-glacier) 4.5%, transparent);
   }
   75% {
     box-shadow:
       0 0 0 calc(var(--ring) * 5.718)
-        color-mix(in srgb, var(--color-sky) 42%, transparent),
+        color-mix(in srgb, var(--color-glacier) 42%, transparent),
       0 0 0 calc(var(--ring) * 16.1)
-        color-mix(in srgb, var(--color-sky) 24.6%, transparent),
+        color-mix(in srgb, var(--color-glacier) 24.6%, transparent),
       0 0 0 calc(var(--ring) * 35.22)
-        color-mix(in srgb, var(--color-sky) 12.3%, transparent),
+        color-mix(in srgb, var(--color-glacier) 12.3%, transparent),
       0 0 0 calc(var(--ring) * 62.07)
-        color-mix(in srgb, var(--color-sky) 1.94%, transparent);
+        color-mix(in srgb, var(--color-glacier) 1.94%, transparent);
   }
   100% {
     box-shadow:
       0 0 0 calc(var(--ring) * 8)
-        color-mix(in srgb, var(--color-sky) 40%, transparent),
+        color-mix(in srgb, var(--color-glacier) 40%, transparent),
       0 0 0 calc(var(--ring) * 19.6)
-        color-mix(in srgb, var(--color-sky) 20%, transparent),
+        color-mix(in srgb, var(--color-glacier) 20%, transparent),
       0 0 0 calc(var(--ring) * 41.4)
-        color-mix(in srgb, var(--color-sky) 10%, transparent),
+        color-mix(in srgb, var(--color-glacier) 10%, transparent),
       0 0 0 calc(var(--ring) * 70)
-        color-mix(in srgb, var(--color-sky) 0%, transparent);
+        color-mix(in srgb, var(--color-glacier) 0%, transparent);
   }
 }
 
