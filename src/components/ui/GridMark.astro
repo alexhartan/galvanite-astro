@@ -2,14 +2,16 @@
 interface Props {
   class?: string;
   inverted?: boolean;
+  intro?: boolean;
 }
-const { class: className, inverted = false } = Astro.props;
+const { class: className, inverted = false, intro = false } = Astro.props;
 ---
 
 <svg
   class:list={[
     'block size-2.75 -translate-1.25',
     inverted ? 'text-white/26.25' : 'text-grid/26.25',
+    intro && 'overflow-visible',
     className,
   ]}
   viewBox="0 0 11 11"
@@ -18,5 +20,12 @@ const { class: className, inverted = false } = Astro.props;
   shape-rendering="crispEdges"
   aria-hidden="true"
 >
-  <path d="M5.5 0v11M0 5.5h11"></path>
+  {intro ? (
+    <>
+      <path d="M5.5-9v29" class="intro-cross" />
+      <path d="M-9 5.5h29" class="intro-cross" />
+    </>
+  ) : (
+    <path d="M5.5 0v11M0 5.5h11" />
+  )}
 </svg>
