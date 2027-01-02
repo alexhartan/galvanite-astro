@@ -42,7 +42,7 @@ const {
       ></canvas>
     </div>
     <Container class="pointer-events-none absolute inset-0 z-10 group-data-scene:invisible">
-      <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 handheld:bg-white/10 w-px intro-draw-y"></div>
+      <div class="absolute top-nav bottom-0 left-gutter bg-grid/10 handheld:bg-white/10 w-px origin-bottom intro-converge [--draw:1_0] [--toward:to_top]"></div>
     </Container>
     <div
       data-hero-content
@@ -109,20 +109,20 @@ const {
         <Container class="pointer-events-none absolute inset-0">
           <div
             data-hero-clip
-            class="backdrop-blur-bar absolute inset-y-0 left-gutter right-bleed"
+            class="intro-surface [--delay:1050ms] backdrop-blur-bar absolute inset-y-0 left-gutter right-bleed"
           ></div>
           <div
             data-hero-clip
-            class="bg-space-950/25 absolute inset-y-0 left-gutter right-bleed"
+            class="intro-surface [--delay:1050ms] bg-space-950/25 absolute inset-y-0 left-gutter right-bleed"
           ></div>
           <div
             data-hero-clip
-            class="bg-grid/5 handheld:bg-white/5 absolute top-0 left-gutter right-bleed h-px intro-draw-x [--delay:650ms]"
+            class="bg-grid/5 handheld:bg-white/5 absolute top-0 left-gutter right-bleed h-px intro-surface [--delay:1050ms]"
           ></div>
         </Container>
         {logos && (
           <div data-hero-clip class="relative pt-4 pb-6">
-            <Container class="relative intro-fade [--delay:1050ms] [--fade-time:2.2s]">
+            <Container class="relative intro-surface [--delay:1050ms]">
               <p class="text-frost opacity-50 text-2xs leading-snug font-medium caps">
                 Trusted by technical teams at:
               </p>

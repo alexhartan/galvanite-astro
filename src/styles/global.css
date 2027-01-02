@@ -1068,13 +1068,6 @@
   }
 }
 
-@utility intro-fade {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: intro-fade var(--fade-time, 1.1s) var(--ease-out-soft)
-      var(--delay, 0ms) backwards;
-  }
-}
-
 @utility intro-lift {
   @media (prefers-reduced-motion: no-preference) {
     animation:
@@ -1083,19 +1076,41 @@
   }
 }
 
-@utility intro-draw-x {
-  transform-origin: left;
+@utility intro-surface {
   @media (prefers-reduced-motion: no-preference) {
-    animation: intro-draw 1.4s var(--ease-out-expo) var(--delay, 0ms) backwards;
-    --draw: 0 1;
+    --lift: 1.5rem;
+    animation:
+      intro-fade 0.5s var(--ease-in) var(--delay, 0ms) backwards,
+      intro-lift 0.5s var(--ease-out) var(--delay, 0ms) backwards;
   }
 }
 
-@utility intro-draw-y {
-  transform-origin: top;
+@utility intro-converge {
   @media (prefers-reduced-motion: no-preference) {
-    animation: intro-draw 1.4s var(--ease-out-expo) var(--delay, 0ms) backwards;
-    --draw: 1 0;
+    animation: intro-converge 600ms var(--ease-in-out-soft) 150ms backwards;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: inherit;
+      mask-image: linear-gradient(var(--toward), transparent 40%, black);
+      opacity: 0;
+      animation: intro-trail 1s linear 150ms backwards;
+    }
+  }
+}
+
+@utility intro-cross {
+  stroke-dasharray: 0 9 11 9;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: intro-cross 370ms linear 730ms backwards;
+  }
+}
+
+@utility intro-drop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: intro-drop 750ms var(--ease-out-soft)
+      calc(950ms + var(--col, 0) * 40ms) backwards;
   }
 }
 
@@ -1121,14 +1136,46 @@
 
 @keyframes intro-lift {
   from {
-    translate: 0 0.5rem;
+    translate: 0 var(--lift, 0.5rem);
   }
 }
 
-@keyframes intro-draw {
+@keyframes intro-converge {
   from {
     scale: var(--draw);
   }
+}
+
+@keyframes intro-trail {
+  from,
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-cross {
+  from {
+    stroke: color-mix(in oklab, var(--color-white) 52.5%, transparent);
+    stroke-dasharray: 0 14.5 0 14.5;
+    animation-timing-function: var(--ease-out-soft);
+  }
+  45% {
+    stroke: color-mix(in oklab, var(--color-white) 52.5%, transparent);
+    stroke-dasharray: 0 0 29 0;
+    animation-timing-function: var(--ease-in-out-soft);
+  }
+}
+
+@keyframes intro-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+[data-intro-skip] :is(.intro-converge, .intro-cross, .intro-drop),
+[data-intro-skip] .intro-converge::after {
+  animation: none;
 }
 
 @utility motion-ui {

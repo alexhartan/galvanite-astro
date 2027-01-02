@@ -9,8 +9,12 @@ import WorkMenu from '../ui/WorkMenu.astro';
 interface Props {
   ctaHref?: string;
   clear?: boolean;
+  intro?: boolean;
 }
-const { ctaHref = booking, clear = false } = Astro.props;
+const { ctaHref = booking, clear = false, intro = false } = Astro.props;
+const drop = intro && 'intro-drop';
+const line =
+  'intro-converge [--draw:0_1] bg-line-dark group-data-light:bg-line absolute top-full h-px transition-colors motion-ui';
 const links = [
   { href: `${import.meta.env.BASE_URL}#work`, label: 'Work' },
   { href: `${import.meta.env.BASE_URL}#testimonials`, label: 'Results' },
@@ -21,7 +25,10 @@ const links = [
 
 <header
   data-nav
-  class="group pointer-events-none fixed inset-x-0 top-0 z-30 h-nav border-b border-line-dark transition-colors data-light:border-line pt-5.5 motion-ui has-[#work-menu:popover-open]:z-50"
+  class:list={[
+    'group pointer-events-none fixed inset-x-0 top-0 z-30 h-nav border-b transition-colors pt-5.5 motion-ui has-[#work-menu:popover-open]:z-50',
+    intro ? 'border-transparent' : 'border-line-dark data-light:border-line',
+  ]}
 >
   {!clear && (
     <div
@@ -44,11 +51,32 @@ const links = [
     class="absolute inset-0 -z-10 bg-white opacity-0 transition-opacity group-data-light:opacity-100 motion-ui group-data-case:delay-350 group-data-case:duration-600 group-data-case:ease-premium group-data-case-out:duration-600 group-data-case-out:ease-premium motion-reduce:transition-none"
   ></div>
   <Container class="relative h-full">
+    {intro && (
+      <div aria-hidden="true">
+        <div class="absolute top-0 bottom-0 left-gutter">
+          <div
+            class:list={[
+              line,
+              'right-0 w-edge-bleed origin-left [--toward:to_right]',
+            ]}
+          ></div>
+        </div>
+        <div
+          class:list={[
+            line,
+            'left-gutter right-bleed origin-right [--toward:to_left]',
+          ]}
+        ></div>
+      </div>
+    )}
     <a
       href={import.meta.env.BASE_URL}
       aria-label="Galvanite home"
       data-nav-logo
-      class="pointer-events-auto -m-0.5 max-sm:-ml-1 inline-flex hang:-translate-x-10 size-11 items-center justify-center text-white transition-colors group-data-light:text-ink focus-visible:outline-current rounded-surface motion-ui focus-ring"
+      class:list={[
+        'pointer-events-auto -m-0.5 max-sm:-ml-1 inline-flex hang:-translate-x-10 size-11 items-center justify-center text-white transition-colors group-data-light:text-ink focus-visible:outline-current rounded-surface motion-ui focus-ring',
+        drop,
+      ]}
     >
       <Logo class="size-10 max-sm:size-9" />
     </a>
@@ -56,7 +84,7 @@ const links = [
       <nav aria-label="Main" class="pointer-events-auto max-md:hidden">
         <ul role="list" class="flex gap-5 lg:gap-12">
           {links.map(({ href, label }, index) => (
-            <li class="group/work">
+            <li class:list={['group/work', drop]} style={`--col: ${index + 1}`}>
               {index === 0 ? (
                 <WorkMenu label={label} />
               ) : (
@@ -75,7 +103,7 @@ const links = [
         loading="Scheduling..."
         href={ctaHref}
         compact
-        class="pointer-events-auto"
+        class={`pointer-events-auto [--col:5] ${drop || ''}`}
         link="h-11 px-5 text-sm"
       >
         Book a Call
@@ -84,7 +112,10 @@ const links = [
         type="button"
         popovertarget="site-menu"
         aria-label="Open menu"
-        class="group-data-light:text-ink focus-visible:outline-current motion-ui focus-ring pointer-events-auto -mr-2.5 -ml-2 flex size-11 cursor-pointer items-center justify-center text-white transition-colors md:hidden"
+        class:list={[
+          'group-data-light:text-ink focus-visible:outline-current motion-ui focus-ring pointer-events-auto -mr-2.5 -ml-2 flex size-11 cursor-pointer items-center justify-center text-white transition-colors md:hidden [--col:5]',
+          drop,
+        ]}
       >
         <svg viewBox="0 0 24 24" fill="none" class="size-6" aria-hidden="true">
           <path d="M3 9h18M3 15h18" stroke="currentColor" stroke-width="1.5" />
@@ -157,6 +188,7 @@ const links = [
     </div>
     <GridMark
       inverted
+      intro={intro}
       class="group-data-light:text-ink/30 absolute top-full left-gutter transition-colors motion-ui"
     />
   </Container>
