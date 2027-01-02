@@ -13,5 +13,5 @@ features:
   - 'CMS that’s easy to update and maintain'
   - 'SEO, AEO and performance optimization'
   - 'Agent-ready brand resources'
-  - 'Priority post-launch support'
+  - '60-day priority post-launch support'
 ---
