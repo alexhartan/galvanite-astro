@@ -11,4 +11,5 @@ features:
   - 'Custom build in Astro or Next.js'
   - 'SEO, AEO and accessibility essentials'
   - 'Simple CMS and handoff for easy updates'
+  - '30-day post-launch support'
 ---

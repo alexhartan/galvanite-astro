@@ -3,6 +3,4 @@ order: 6
 question: 'What happens after launch?'
 ---
 
-Your team can edit pages and publish content in a simple CMS, without a developer. You get a training session in the first week, a walkthrough video, and custom prompts for your AI agent so bigger updates stay safe.
-
-I will be available for 30 days of fixes, and for bigger improvements later, I am one email away.
+In the first week, your team will get all the working files, plus a recorded training session, plus custom prompts for your AI agent so updates stay on-brand. From there, your team can edit pages and publish content in a simple CMS without dev support. Priority support for the first 1-2 months, and for larger updates later, I’m one email away.

@@ -108,7 +108,8 @@ Both motion utilities stop transitions when the user prefers reduced motion.
 | `reveal-on-hover` | at lg: hidden until the parent `.group` is hovered or focused |
 | `reveal-*` | scroll reveal choreography, driven by `data-reveal-state` |
 | `intro-mask`, `intro-rise` | hero load reveal: each word fades in and rises half its height inside its own mask; `--row` and `--col` set the stagger, so words on one row move together |
-| `intro-lift`, `intro-fade`, `intro-draw-x`, `intro-draw-y` | the rest of the hero reveal: the lead and buttons fade in and rise 0.5rem together, the logos only fade in, guide lines draw in. Set the start with `--delay` and the `intro-fade` length with `--fade-time` (1.1s). Off with reduced motion |
+| `intro-lift`, `intro-surface` | the rest of the hero reveal: the lead and buttons fade in and rise 0.5rem together; the whole logo bar fades in (ease-in) and rises 1.5rem (ease-out) in 0.5s. Set the start with `--delay`. Off with reduced motion |
+| `intro-converge`, `intro-cross`, `intro-drop` | homepage grid reveal, in step with the headline reveal (0.15s to 1.9s): the two nav lines and the hero guide line run in from the screen edges with a tip at twice their own opacity (`--draw`, `--toward`) and meet at 0.75s; the crosshair draws out from that dot as two 29px lines and settles to 11px; the logo, links and button drop in from 0.95s, staggered by `--col`. Turned on with the `intro` prop of `SiteHeader`; skipped with `data-intro-skip` on `<html>` (links to a section, return from a case study) and with reduced motion |
 | `details-expand` | animated `<details>` (progressive enhancement) |
 | `case-layer` | keeps the case study track and cards on their own graphics layers while `data-near` is set (phones and tablets), so the marquee moves without redrawing |
 | `clip-left`, `bleed-x`, `bleed-r`, `mask-fade-x`, `mask-fade-x-soft`, `mask-fade-y` | layout hacks for marquees and full-bleed backgrounds |

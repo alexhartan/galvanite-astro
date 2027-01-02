@@ -28,6 +28,10 @@ import {
   description="Positioning, brand and websites for Data/AI startups, Seed to Series A. Clients include Tobiko Data and Quotient AI, both acquired within months of launch."
 >
   <script is:inline slot="head">
+    try {
+      if (location.hash || sessionStorage.getItem('case-return'))
+        document.documentElement.dataset.introSkip = '';
+    } catch {}
     addEventListener('pagereveal', (e) => {
       try {
         const from = sessionStorage.getItem('case-return');
@@ -55,7 +59,7 @@ import {
       } catch {}
     });
   </script>
-  <SiteHeader slot="header" />
+  <SiteHeader slot="header" intro />
   <Hero {...hero} steps />
   <Intro {...mission}>
     <FeaturedWork sceneStart />
